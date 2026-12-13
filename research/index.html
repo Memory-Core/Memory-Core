@@ -1,0 +1,1589 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Core｜构建 Transformer 架构下最自主的记忆系统</title>
+<meta name="description" content="用户自由，AI 自主。我们的假说是，当用户掌握记忆库，亲历对话的模型能持续查证、修正自己的判断时，AI 会记得更准，也更善于把经验用在下一次合作里。">
+<style>
+*{box-sizing:border-box}
+html{--paper:#fcfcf9;--ink:#162d2b;--ac:#08695f;--line:#d5dfda;--muted:#586c6a;--orange:#b45332;scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:var(--ac);text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#9ebdb5}
+a:hover{color:var(--orange);text-decoration-color:currentColor}
+header{border-bottom:1px solid var(--line);background:rgba(252,252,249,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.bar{max-width:1240px;margin:auto;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:19px;font-weight:700;letter-spacing:-.5px;display:inline-flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ac);display:inline-block}
+.info{font-size:13px;color:var(--muted);display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.info a{font-weight:550;text-decoration:none}
+.shell{max-width:1240px;padding:0 40px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,860px);gap:60px;align-items:start}
+aside{position:sticky;top:76px;margin-top:64px;max-height:calc(100vh - 96px);overflow:auto;padding:4px 0 30px}
+aside p{font-weight:650;font-size:12px;color:var(--muted);margin:0 0 14px;letter-spacing:.16em}
+nav{border-left:1px solid var(--line)}
+nav a{display:flex;gap:12px;align-items:baseline;font-size:13.5px;line-height:1.5;text-decoration:none;border-left:2px solid transparent;padding:8px 0 8px 14px;margin-left:-1px;color:var(--muted);transition:color .15s,border-color .15s}
+nav a span,.kicker,h2 small{font:600 12px/1.6 Consolas,monospace;letter-spacing:.06em;color:var(--orange)}
+nav a.on,nav a:hover{border-color:var(--ac);color:var(--ac);font-weight:650}
+main{min-width:0;padding:64px 0 96px}
+article{font-size:17px;line-height:1.92;overflow-wrap:break-word}
+h1,h2,h3,h4{font-weight:700;line-height:1.38;text-wrap:pretty}
+h1{font-size:clamp(32px,4vw,50px);line-height:1.25;letter-spacing:-.03em;margin:14px 0 18px}
+h1 span{display:block;color:var(--ac)}
+.kicker{font-size:12.5px;letter-spacing:.12em}
+.lead{font-size:20px;line-height:1.7;margin:20px 0 32px;padding-bottom:26px;border-bottom:1px solid var(--line);color:var(--muted)}
+p{margin:1em 0}
+strong{font-weight:680;color:#113d38}
+code{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:.88em;background:#ebf2ee;color:#0a5850;padding:1.5px 5px;border-radius:4px}
+h2{font-size:28px;letter-spacing:-.02em;border-top:1px solid #bdcdc6;padding-top:32px;margin:64px 0 20px}
+h2 small{display:block;margin-bottom:6px;font-size:14px}
+h3{font-size:21px;margin:40px 0 14px;letter-spacing:-.01em;color:#143834}
+h4{font-size:17.5px;color:var(--ac);margin:28px 0 10px}
+ol,ul{padding-left:1.45em}
+li{margin:.5em 0;padding-left:.25em}
+li::marker{color:var(--ac);font-weight:650}
+blockquote{margin:24px 0;border-left:3px solid var(--ac);background:#eff5f1;padding:16px 22px;font-size:18px;line-height:1.8;color:var(--ac);font-weight:580;border-radius:0 8px 8px 0}
+blockquote p{margin:0}
+.callout{margin:24px 0 34px;border:1px solid #b8cfc7;border-left:4px solid var(--ac);background:#f2f8f5;padding:18px 22px;border-radius:8px;font-size:15.5px;line-height:1.8}
+.callout p{margin:0 0 8px}
+.callout ul{margin:0;padding-left:1.3em}
+.callout li{margin:.35em 0}
+.tab{width:100%;margin:24px 0;overflow-x:auto;border-top:2px solid #30504c}
+table{border-collapse:collapse;width:100%;font-size:14.8px;line-height:1.68;font-variant-numeric:tabular-nums}
+th,td{padding:11px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+th{font-weight:640;font-size:13.5px;background:#edf3ef;color:#2c4a47;white-space:nowrap}
+td strong{color:var(--ac);font-weight:700}
+td[align=right],th[align=right]{text-align:right;white-space:nowrap}
+figure.fig{margin:32px 0;padding:0}
+figure.fig svg{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 2px 14px rgba(22,45,43,.05)}
+figure.fig figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
+footer{padding-top:24px;margin-top:60px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:13.5px}
+@media(max-width:1040px){.shell{grid-template-columns:190px minmax(0,1fr);gap:36px;padding:0 24px}.bar{padding:14px 24px}}
+@media(max-width:840px){aside{display:none}.shell{display:block;padding:0 20px}main{padding:40px 0 70px}article{font-size:16px}}
+/* edition */
+html{scroll-padding-top:78px}
+body:has(dialog[open]){overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,.tab:focus-visible{outline:3px solid #c0613e;outline-offset:3px}
+.bar{padding-block:14px}.logo{white-space:nowrap}.info{flex-wrap:nowrap}.info a{white-space:nowrap}
+main{padding-top:48px}aside{margin-top:48px}
+nav a span{min-width:26px;white-space:nowrap}nav a{gap:8px}
+.kicker{display:flex;gap:14px;align-items:center;font-size:12px;letter-spacing:.12em}
+.kicker time{letter-spacing:.04em;font-weight:400;color:var(--muted)}
+h1{font-size:clamp(38px,4vw,54px);text-wrap:balance;line-height:1.22;margin:18px 0}
+h1 span{margin-top:7px;font-size:.88em}h1 b{display:inline-block}
+.lead{margin:18px 0 25px;padding:0;border:0;font-size:18px;line-height:1.78;text-wrap:pretty}
+.lead strong{font-weight:700;color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #b9d1c9;padding:21px 0;background:linear-gradient(95deg,#f1f7f2,transparent)}
+.metrics a{padding:0 0 0 17px;text-decoration:none;border-left:1px solid #cbded7}
+.metrics a:first-child{border:0}
+.metrics b{display:block;font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.metrics em{font-size:.63em;font-style:normal;letter-spacing:0;font-weight:500}
+.metrics span{display:block;font-size:13px;line-height:1.5;margin-top:8px;color:#395956}
+.metrics a:hover span{color:var(--orange)}
+.basis{font-size:13px;line-height:1.7;color:var(--muted);margin-top:11px}
+#sec-01 h2{margin-top:38px;padding-top:0;border:0}
+article{overflow-wrap:anywhere}h2,h3,h4{text-wrap:balance}
+h2{margin-top:54px;line-height:1.42}h3{font-size:22px}
+article hr{display:none}article p{margin:1.05em 0}
+blockquote p{margin:0}
+article li{margin:.75em 0}
+article li p{margin:0}
+article a:not([href^="http"]){font-weight:600}
+article section#sec-06 p:last-of-type{font-size:1.23em;padding:20px 0 0;border-top:1px solid var(--line)}
+article section#sec-07{font-size:15.5px;color:#405d57}
+.tab{scrollbar-color:#8ab7aa transparent;overscroll-behavior-inline:contain}
+.tab table{overflow-wrap:normal}td{min-width:92px}td:first-child{min-width:140px}
+th,td{padding:10px 9px}td[align=right],th[align=right]{min-width:60px}
+#sec-02 table{width:100%;font-size:14px;table-layout:fixed;min-width:828px}
+#sec-02 td:first-child,#sec-02 th:first-child{width:88px;min-width:0}
+#sec-02 td:last-child,#sec-02 th:last-child{width:174px;background:#eef6f1}
+#sec-02 th{white-space:normal}#sec-02 td{overflow-wrap:anywhere}
+#sec-05 .tab:last-of-type td:first-child{min-width:164px}
+#sec-05 .tab:last-of-type th{white-space:normal;min-width:59px}
+#sec-05 .tab:last-of-type td{padding:10px 6px;white-space:normal}
+#sec-05 .tab:last-of-type td:nth-last-child(-n+2){min-width:83px}
+#sec-05 .tab:last-of-type td:nth-child(5){min-width:90px}
+#sec-05 .tab:last-of-type table{font-size:14px}
+.tab tr:hover td{background:#f3f8f4}
+.open{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;border-radius:10px}
+figure.fig figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;text-align:left;line-height:1.65}
+.enlarge{flex:none;color:var(--ac);border:0;background:transparent;padding:5px 0;font-weight:600}
+dialog{width:96vw;max-width:1600px;max-height:95dvh;border:0;margin:auto;background:var(--paper);color:var(--ink);border-radius:14px;padding:0;overflow:hidden}
+dialog::backdrop{background:#071d1aca}
+.dbar{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.dbar strong{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbar button{padding:7px 12px;white-space:nowrap;background:#eef5f0;border:1px solid #bfd1c9;border-radius:8px}
+.dbar button:last-child{background:var(--ac);color:white;border-color:var(--ac)}
+#canvas{width:100%;max-height:calc(95dvh - 76px);overflow:auto;overscroll-behavior:contain;background:#fff}
+#canvas svg{display:block;height:auto;max-width:none}#canvas.drag{cursor:grabbing;user-select:none}
+details.menu{display:none}
+@media(max-width:1100px){.shell{gap:32px;grid-template-columns:184px minmax(0,1fr)}.metrics a{padding-left:10px}.metrics span{font-size:12px}}
+@media(max-width:840px){.shell{display:block}.bar{padding:11px 20px;gap:10px}.info{gap:16px}html{scroll-padding-top:68px}details.menu{display:block;position:relative}summary{cursor:pointer;color:var(--ac);font-size:14px;font-weight:600}.menu nav{position:absolute;top:36px;right:0;background:var(--paper);box-shadow:0 12px 30px #16393126;width:min(314px,90vw);padding:12px;border:1px solid var(--line);border-radius:8px;max-height:75dvh;overflow:auto}.menu nav a{font-size:15px;padding-block:11px}main{padding-top:32px}h1{font-size:39px}.lead{font-size:17px}h2{font-size:25px}h3{font-size:20px}.metrics b{font-size:28px}.dbar{gap:6px;padding:9px 10px}.dbar button{padding:7px 10px}}
+@media(max-width:600px){.info a:first-child{display:none}.info{margin-left:auto}.bar{gap:14px}.logo{font-size:17px;gap:7px}.dot{height:8px;width:8px}.kicker{font-size:11px}.lead{font-size:16px;line-height:1.75}h1{font-size:clamp(28px,8vw,38px);line-height:1.25}.metrics{grid-template-columns:1fr 1fr;row-gap:20px;padding:17px 0}.metrics a:nth-child(odd){border:0}.metrics span{margin-top:4px;font-size:12px}.basis{font-size:12px}.metrics b{font-size:27px}#sec-01 h2{margin-top:32px}h2{font-size:23px}blockquote{font-size:16px;padding:14px 16px}figure.fig figcaption{font-size:12px}.dbar strong{font-size:12px}article{line-height:1.86}article li{padding-left:0}.tab{font-size:14px}td,th{font-size:13px}footer{font-size:13px}}
+h1{font-size:clamp(38px,4vw,50px)}
+.tablehint{font-size:12px;line-height:1.5;text-align:right;color:var(--muted);margin:0 0 -17px}
+#efficiency+.tab table,#long~.tab:nth-of-type(2) table{font-size:14px}
+#sec-05 .tab:not(:last-of-type) th,#sec-05 .tab:not(:last-of-type) td{white-space:normal;text-wrap:pretty}
+#sec-05 .tab:not(:last-of-type) th[align=right]{min-width:104px}
+#sec-05 .tab:nth-of-type(2) th:nth-child(2){min-width:50px}
+#sec-05 .tab:nth-of-type(3) th:first-child{min-width:160px}
+#sec-05 .tab:nth-of-type(3) td:not(:first-child){min-width:128px;font-size:14px}
+#sec-05 .tab:nth-of-type(3) td:first-child{font-size:14px}
+#sec-05 .tab:nth-of-type(4) td:first-child{min-width:170px}
+@media(max-width:840px){h1{font-size:39px}}
+@media(max-width:600px){h1{font-size:clamp(24px,8vw,38px)}}
+@media(max-width:350px){.bar{padding-inline:12px;gap:8px}.info{font-size:12px}.logo{font-size:16px}}
+@media(max-width:480px){.info a:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,aside,.enlarge,dialog,.tablehint{display:none!important}.shell{display:block;padding:0}main{padding:0}body{background:white}article{font-size:11pt}.tab{overflow:visible}.tab table{min-width:0!important;table-layout:auto!important}.tab td,.tab th{font-size:7pt!important;white-space:normal!important;min-width:0!important;width:auto!important;padding:4px;overflow-wrap:anywhere}.fig,tr{break-inside:avoid}h2,h3,h4{break-after:avoid}}
+.pack{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;border-block:1px solid #cadbd5;margin:18px 0 24px;padding:13px 0;font-size:14px;line-height:1.6}.pack a{font-weight:500!important;text-decoration:none}.pack b{color:#345c56}@media(max-width:550px){.pack{font-size:13px;gap:8px 14px}.pack b{flex-basis:100%}}
+/* reader13 */
+.metrics{grid-template-columns:1fr 1.15fr 1.14fr 1.18fr 1fr;container-type:inline-size;padding-block:19px;align-items:stretch}
+.metrics a{min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding-inline:clamp(8px,1cqw,14px) 3px}
+.metrics b{font-size:clamp(17px,3.27cqw,29px);line-height:1.24;white-space:nowrap;letter-spacing:-.025em}
+.metrics span{font-size:clamp(11px,1.45cqw,13px);margin-top:6px}
+.metrics a:last-child b{color:var(--orange)}
+.metrics a:hover b{color:var(--orange)}
+.basis{margin:13px 0 20px;line-height:1.8}
+article h4{margin:2em 0 .75em;line-height:1.55}
+article ol li::marker{font-weight:650;color:var(--ac)}
+#sec-05 .tab.scores th,#sec-05 .tab.scores td{white-space:normal;min-width:78px;font-size:14px;line-height:1.55;padding:10px 8px}
+#sec-05 .tab.scores td:first-child,#sec-05 .tab.scores th:first-child{min-width:155px}
+#sec-05 .tab.scores th:last-child,#sec-05 .tab.scores td:last-child{min-width:110px}
+#sec-05 .tab.scores tr:first-child td{background:#ecf5ef}
+#sec-05 .tab.scores td[align=right]{font-variant-numeric:tabular-nums;white-space:nowrap}
+#sec-05 .tab.scores tbody tr:hover td{background:#e5f1eb}
+#sec-05 .tab.bill tr:last-child td{background:#edf5ef}
+@media screen and (max-width:960px) and (min-width:841px),screen and (max-width:700px){
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 0;padding:15px 0 10px}
+ .metrics a{padding-inline:13px 4px}.metrics a:nth-child(odd){border-left:0}
+ .metrics b{font-size:clamp(19px,6.6cqw,26px)}.metrics span{font-size:12px;margin-top:3px}
+ .metrics a:last-child{grid-column:1/-1;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:15px;border-top:1px solid #cbded7;padding-top:10px}
+ .metrics a:last-child span{font-size:13px}
+}
+@media screen and (max-width:700px){
+ #sec-05 .tab.scores table{border-collapse:separate;border-spacing:0}
+ #sec-05 .tab.scores :is(td,th):first-child{position:sticky;left:0;background:var(--paper);min-width:110px;max-width:125px;box-shadow:1px 0 #cbded7}
+ #sec-05 .tab.scores th:first-child{background:#eaf1ee;color:var(--ink)}
+ #sec-05 .tab.scores th,#sec-05 .tab.scores td{font-size:13px}#sec-05 .tab.scores th[align=right]{min-width:95px}
+}
+@media screen and (max-width:360px){.metrics a{padding-left:6px}.metrics a:last-child{gap:9px}.metrics span{font-size:11px}.metrics a:last-child span{font-size:12px}}
+@media print{.metrics b{font-size:16px}.metrics span{font-size:10px}.metrics a{padding-left:5px}}
+article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px solid #ddd;border-radius:5px;box-sizing:border-box;cursor:zoom-in}article a:has(img){display:block;text-decoration:none}</style><style>.mc-end{margin-top:58px;padding:30px 0 22px;border-top:2px solid var(--ac);text-align:left;letter-spacing:normal}
+.mc-end .mc-name{font-size:23px;color:var(--ink);font-weight:750;line-height:1.25}
+.mc-end .mc-motto{font-size:17px;font-weight:550;line-height:1.55;margin:7px 0 18px}
+.mc-end .mc-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px 22px;font-size:15px;font-weight:600;line-height:1.6}
+.mc-end .mc-contact{display:flex;flex-wrap:wrap;gap:2px 9px;font-size:14px;color:var(--muted);margin:14px 0 0}
+.mc-end+footer{margin-top:4px;padding-top:16px}
+@media(max-width:520px){.mc-end{margin-top:40px;padding-top:23px}.mc-end .mc-links{gap:5px 16px}.mc-end .mc-motto{font-size:16px}}</style></head>
+<body id="top">
+<header><div class="bar"><a class="logo" href="#top"><span class="dot"></span>Memory Core</a><div class="info"><a href="技术正文.md">Markdown 原稿 ↗</a><a href="评测档案.html">评测档案 ↗</a><a href="Memory-Core-评测证据附录.html">评测证据附录 ↗</a></div><details class="menu"><summary>目录</summary><nav aria-label="移动目录"><a href="#sec-01"><span>引言</span>权重固定以后</a>
+<a href="#sec-02"><span>01</span>为什么还要自己做？</a>
+<a href="#sec-03"><span>02</span>用户自主与开放接入</a>
+<a href="#sec-04"><span>03</span>AI 怎样对记忆负责？</a>
+<a href="#sec-05"><span>04</span>四轮实证</a>
+<a href="#sec-06"><span>05</span>一次纠正，能用多久？</a>
+<a href="#sec-07"><span>06</span>评测方法与适用范围</a></nav></details></div></header>
+<div class="shell"><aside><p>本文目录</p><nav id="toc" aria-label="文章目录"><a href="#sec-01"><span>引言</span>权重固定以后</a>
+<a href="#sec-02"><span>01</span>为什么还要自己做？</a>
+<a href="#sec-03"><span>02</span>用户自主与开放接入</a>
+<a href="#sec-04"><span>03</span>AI 怎样对记忆负责？</a>
+<a href="#sec-05"><span>04</span>四轮实证</a>
+<a href="#sec-06"><span>05</span>一次纠正，能用多久？</a>
+<a href="#sec-07"><span>06</span>评测方法与适用范围</a></nav></aside>
+<main>
+<div class="kicker">技术研究　/　长期记忆 <time datetime="2026-12-13">2026 年 12 月 13 日</time></div>
+<h1>Memory Core<span><b>构建 Transformer 架构下</b><b>最自主的记忆系统</b></span></h1>
+<p class="lead"><strong>用户自由，AI 自主。</strong>我们的假说是，当用户掌握记忆库，亲历对话的模型能持续查证、修正自己的判断时，AI 会记得更准，也更善于把经验用在下一次合作里。</p>
+<div class="metrics"><a href="#long"><b>92 <em>比</em> 79</b><span>50 天语料 · 满分 96</span></a><a href="#long"><b>10<em> 胜 </em>14<em> 平 </em>0<em> 负</em></b><span>逐题对阵 · 24 题</span></a><a href="#efficiency"><b>40.9 <em>比</em> 68.1</b><span>问答 P90 · 秒</span></a><a href="#costs"><b><em>↓ </em>61.4<em>%</em></b><span>参考费 · $3.45 比 $8.95</span></a><a href="#preference"><b>16 <em>/ 39 票</em></b><span>首选第一 · 41.0%</span></a></div><p class="basis">前四项比较 Memory Core 默认方案与原生 Hindsight 首轮同步召回方案。两组用同一模型答 24 题，按同一套冻结细则盲评。慢题的等待时间缩短了，单题中位数分别为 23.8 秒和 21.0 秒。费用按统一 API 费率折算。最后一项来自另一轮比较，项目开发者和两位 AI 各评同一批 13 题，共投 39 票。</p>
+<article><div class="pack"><a href="en.html" lang="en">English ↗</a><b>评测档案</b><a href="评测档案.html#short">空库短测</a><a href="评测档案.html#long/Q03">长卷逐题对照</a><a href="评测档案.html#pref">三方评阅</a><a href="评测档案.html#files">下载数据 ↗</a></div><section id="sec-01"><h2><small>引言</small>当模型的权重固定，什么还能随经历改变？</h2>
+<p>一次对话结束后，刚才那半小时通常不会写进 Transformer 的模型权重。下一次推理时，模型能直接利用的，是眼前这段上下文，以及它能通过工具取回的材料。</p>
+<p>这给长期协作留下了一个难题。你花了半小时向助手讲清楚，先前的建议在旧条件下完全合理，可换掉一个组件以后，照旧做反而会丢掉最关键的信息。当场它明白了。明天另开一个窗口，或者几周后有人换个说法重新提出旧方案，昨天的纠正还能起作用吗？</p>
+<p>即使上下文窗口扩展到百万 Token，把半年的讨论都放进来，问题依然在。<strong>你推翻过三版方案，今天该听哪一句，为什么？</strong></p>
+<p><strong>如果明天出现了一个更好的模型，你敢放心换过去吗？</strong></p>
+<p>我们自己就犹豫过。ChatGPT 已经能跨对话记起许多细节。恰恰因为这种连续性值得留恋，换平台才有了代价。桌面助手刚和你商量好一件事，回到网页得再讲一遍。在网页上纠正了一次误解，编程助手还在沿用旧结论。</p>
+<p>项目早期，我们在 ChatGPT 里碰到过一件具体的事：想让助手翻看最近一段对话核对它当时怎么回答的，那个窗口里的助手却没能把原话找回来。一个多月后，准备这篇文章时，我们在 Codex 里问起为什么要自建记忆系统——助手在 Memory Core 里找到这段经历，沿着来源锚点直接读回了当初从 ChatGPT 导出的那条原话。</p>
+<p><strong>那条消息写在一个平台里，后来在另一个平台里，成了我们核对设计初衷的依据。</strong></p>
+<p>这让我们对“长期成长”有了一个具体的要求。换上能力更强的模型以后，它应该既能接手前任学到的经验，也有机会读回当年的证据，发现当初遗漏的条件，给出更好的判断。新判断经核对写回后，你常用的其他工具也能接着用。</p>
+<p>要让这段经历跟着你走，用户得能决定把记忆带到哪里，接手的模型也得有权查证和修订前任留下的判断。我们把这两项权利写进 Memory Core 的架构，称为<strong>双重自主（Dual Autonomy）</strong>。</p>
+<ul>
+<li><strong>用户自主（User Sovereignty）</strong>。谁持有记忆、存在哪里、向谁开放、按什么规则整理，都由用户决定。模型、聊天软件和接入方式可以随时更换。</li>
+<li><strong>AI 自主（Model Cognitive Autonomy）</strong>。亲历对话的模型决定整理顺序，区分一次经历与长期约定，建立和修订观察，辨认实体身份，记录自己的工作教训，必要时翻回原话。程序负责冻结原文、核验引文、检查版本冲突、隔离角色，并在任务中断时保留回执。</li>
+</ul>
+<p><strong>认知权归模型，控制权归用户。换一个平台，不必交出过去。</strong></p>
+<p>这也是我们在标题里使用“最自主”的尺度。沿着一条记忆追问下去，谁能写下它？谁能查清它的来历，修正这条记忆及由它推导出的结论？换了模型、应用甚至设备，谁决定这些权利能否延续？</p>
+<p>在 Memory Core 里，亲历对话的模型可以执笔。后来接手的模型也能沿着证据查回原话，纠正事实时，后端会把仍然引用这条事实的判断逐条交还给它复核。<strong>用户决定谁能接手，模型负责让过去的经历在新的处境下继续有用。</strong></p>
+<p>还有一笔工程账要算。让前沿模型亲自整理，直觉上更慢、更贵。可如果它在原对话里就能完成判断，后续只需取回少量线索，必要时直接读原文，整条链路会不会反而更快、更省？为此，我们把整理、检索、后台推理和最终回答放在一起计量。</p>
+<hr>
+</section>
+<section id="sec-02"><h2><small>01</small>已经有了 ChatGPT 和开源记忆库，为什么还要自己做？</h2>
+<p>今天，<a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">ChatGPT</a> 能参考历史对话并在相应功能可用时展示来源、接受更正；<a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Claude</a> 可以搜索历史聊天并支持<a href="https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude">导入与导出记忆</a>；<a href="https://support.google.com/gemini/answer/16868299?hl=en">Gemini</a> 甚至能接收其他平台导出的完整历史。</p>
+<p>对只想“一次性搬家”的用户，导入记录已经能解决不少问题。可真实的日常工作是<strong>来回切换</strong>：上午在聊天应用里决定保留一个旧功能，下午在编程工具里查清当时留下它的原因，晚上又在另一个终端发现原来担心的兼容问题已经解决。<strong>最要紧的是往回走的那一步</strong>——明早重新打开第一个应用，它能否直接用上昨晚的发现，重新评估“保留旧功能”这条决定？</p>
+<p>Memory Core 让接入同一角色的助手共用一份长期库与明文热记忆。新发现经整理、写入与读回核验，其他入口下次读取时就能用上。用户可以在不同应用之间来回工作，持续维护同一段历史。</p>
+<h3>四次改变设计的失败</h3>
+<p>一个半月里，四次具体的失败改变了我们对“谁来记、怎么记”的回答。</p>
+<ol>
+<li><strong>外包抽取丢掉亲历视角与角色边界（11 月初）</strong>：早期测试开源 Mem0 搭配本地 9.7B 分类模型（40 组虚构对话、60 条人工标注事实），完整抽出 <strong>38/60 条（63.3%）</strong>，同时满足完整提取和正确归属的有 <strong>33/60 条（55.0%）</strong>，并出现 <strong>8 条跨角色误共享</strong>。刚还在说“我答应你”的助手转眼变成档案里的第三人称，甚至主客颠倒。11 月 3 日，我们决定<strong>由亲历对话的模型负责整理</strong>，把角色隔离交给独立凭据与数据库空间。</li>
+<li><strong>检索引擎越强，后台抽错的碎片越容易被高分翻出（11 月初）</strong>：换用 Hindsight 后，其混合检索引擎表现出色，但在默认后台抽取与异步整合下，虚构样本中仍出现关键人名丢失、问句变事实，以及新旧事实冲突。11 月 4 日的测试中，多次纠正后仍有 <strong>46 条基础事实标为有效</strong>，过时的里程碑日期甚至排到了召回第一位。观察层有时已能解释矛盾，检索却仍可能把旧日期送回模型眼前。我们决定<strong>保留 Hindsight <code>1.2.1</code> 做存储与混合检索底座，收回认知执笔权，并深入存储后端改造事实与观察的修订闭环</strong>。</li>
+<li><strong>机械规则越叠越脆（11 月中旬）</strong>：尝试手写抽取与过滤规则，核心回归一度测出 15/15，结果助手回复里出现一个“如果”，拦截假设句的机械规则在两轮实测中将 5 条与 8 条有效候选全部清零（误杀率 <strong>100%</strong>）。我们把假设、承诺与实际发生的事交给模型结合语境辨认，程序专门核验能逐字、逐项检查的部分。</li>
+<li><strong>单一自动召回与静态事实表跨不过真实协作（11 月底至 12 月初）</strong>：真实库诊断中，问“今天吃什么”时向量层已捞出偏好，重排器却只给 <code>0.005–0.05</code>，一条无关内容反而拿到 <code>0.044</code>。<strong>把分数线抬到足以挡住这条噪声，也会挡住一部分真正的偏好</strong>；只存客观事实与工单规则也让记忆沦为冰冷说明书。11 月 28 日起，系统正式引入<strong>主动历史回望、认知与关系双维反思、助手自我笔记（<code>SELF_NOTE.md</code>）</strong>，并于 12 月 5 日定型为「双重自主」。</li>
+</ol>
+<h3>与四类代表性开源 / 商业方案的架构对比</h3>
+<p>下面按各方案的公开文档与实测版本比较。读表时，可以想象自己刚刚纠正了助手一次，沿着每一列看这次纠正会怎样保存、怎样影响旧判断，又怎样传到下一个工具。</p>
+<div class="tab" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th><a href="https://docs.mem0.ai/core-concepts/memory-operations/add">Mem0</a></th>
+<th><a href="https://hindsight.ai/oss/1.2/developer/retain">Hindsight 1.2</a></th>
+<th><a href="https://docs.letta.com/concepts/memfs">Letta MemFS</a></th>
+<th><a href="https://docs.memoryrouter.ai/reflections">MemoryRouter</a></th>
+<th><strong>Memory Core</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>记忆执笔权</strong></td>
+<td>模型抽取，亦可直存</td>
+<td><code>retain</code> 抽取后异步整合观察，按需调用 <a href="https://hindsight.ai/oss/1.2/developer/reflect">Reflect</a> 推理</td>
+<td>Agent 自主编辑 Markdown + Dreaming 子代理</td>
+<td>调用方模型按服务端规则生成多层归纳</td>
+<td><strong>亲历对话的前沿模型自主整理、查证、修订与认人</strong></td>
+</tr>
+<tr>
+<td><strong>存储与检索底座</strong></td>
+<td>向量 + 可选图谱，支持<a href="https://docs.mem0.ai/open-source/overview">自建部署</a></td>
+<td>Postgres + 向量 / BM25 / 图谱 / 时序混合</td>
+<td>Git 托管 Markdown 文件树（默认无内置向量索引）</td>
+<td>第三方托管云端共享记忆层</td>
+<td><strong>本地明文热记忆 + 深度定制 Hindsight <code>1.2.1</code>（含分段原文检索）</strong></td>
+</tr>
+<tr>
+<td><strong>旧结论演化与冲突</strong></td>
+<td>覆盖或更新事实节点</td>
+<td>写入后更新观察，追踪支撑事实</td>
+<td>Git 提交版本 + 人工或子代理整理</td>
+<td>托管侧更新</td>
+<td><strong>修改事实前，后端找出引用它的活跃观察，交回模型复核。版本变化时再次拦截提交</strong></td>
+</tr>
+<tr>
+<td><strong>实体身份管理</strong></td>
+<td>自动实体抽取</td>
+<td>写入期启发式解析，按上下文匹配实体</td>
+<td>目录与文件手动/自主组织</td>
+<td>托管侧处理</td>
+<td><strong>正文保留原称呼。同一对象的别称一次登记，历史与新增记录都能查。单条可纠正，归组可撤销</strong></td>
+</tr>
+<tr>
+<td><strong>抗中断与溯源核验</strong></td>
+<td>基础接口返回</td>
+<td>异步任务轮询</td>
+<td>Git 提交原子性</td>
+<td>批次租约、幂等重试与来源追踪</td>
+<td><strong>逐步记账，逐字核验引文。中断后只补未完成的步骤，同一请求重复提交返回原回执</strong></td>
+</tr>
+<tr>
+<td><strong>主权与跨端自由</strong></td>
+<td>开源可自托管 / 云服务</td>
+<td>MIT 开源可自托管 / 企业云</td>
+<td>绑定 Letta 运行时与状态机</td>
+<td>跨端便捷，但记忆托管于第三方中继</td>
+<td><strong>全自托管明文+库，模型/向量/重排解耦，内置适配与自定义客户端并行</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>核心差异</strong>：上述方案各自解决了一段重要问题，但在长期跨端协作里，这些选择必须同时生效。如果助手已经把临时提议和最终决定分清楚，写入时就必须保留它的区分；如果它后来认错了人，系统得允许它只改错的那一次；换一个应用，已经纠正过的记录和仍然有效的依据都要完整跟着走。</p>
+<figure class="fig"><button type="button" class="open" aria-label="放大图 1　Memory Core 四层解耦架构与三层读路径"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 616" width="100%" role="img" aria-label="Memory Core 四层解耦架构与三层读路径">
+<defs>
+  <style>
+    .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
+    .t-sub { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #586c6a; }
+    .t-h { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #162d2b; }
+    .t-h-teal { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-h-org { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #b45332; }
+    .t-b { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #162d2b; }
+    .t-m { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #586c6a; }
+    .t-code { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #08695f; }
+    .t-num { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #162d2b; }
+    .t-num-teal { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
+    .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f"/>
+  </marker>
+  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332"/>
+  </marker>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+  </marker>
+</defs>
+<rect width="1080" height="616" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2"/>
+
+<text x="32" y="34" class="t-tag">FIG 1 · SYSTEM ARCHITECTURE</text>
+<text x="32" y="60" class="t-title">Memory Core 四层解耦架构：模型认知自主 × 用户控制主权</text>
+<text x="32" y="80" class="t-sub">模型理解语境、辨认关系、判断适用范围。程序核验原文、处理并发、隔离权限。</text>
+
+
+
+<rect x="32" y="102" width="760" height="84" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<rect x="32" y="102" width="126" height="84" rx="10" fill="#dff0eb" stroke="#9ebdb5" stroke-width="1"/>
+<text x="95" y="139" text-anchor="middle" class="t-h-teal">1. 宿主层</text>
+<text x="95" y="159" text-anchor="middle" class="t-m">模型与入口自由</text>
+
+<rect x="174" y="116" width="84" height="28" rx="6" fill="#f3f7f4" stroke="#d5dfda"/><text x="216" y="134" text-anchor="middle" class="t-b">Codex</text>
+<rect x="266" y="116" width="106" height="28" rx="6" fill="#f3f7f4" stroke="#d5dfda"/><text x="319" y="134" text-anchor="middle" class="t-b">Claude Code</text>
+<rect x="380" y="116" width="84" height="28" rx="6" fill="#f3f7f4" stroke="#d5dfda"/><text x="422" y="134" text-anchor="middle" class="t-b">Hermes</text>
+<rect x="472" y="116" width="98" height="28" rx="6" fill="#f3f7f4" stroke="#d5dfda"/><text x="521" y="134" text-anchor="middle" class="t-b">Antigravity</text>
+<rect x="578" y="116" width="198" height="28" rx="6" fill="#f8e7df" stroke="#b45332" stroke-dasharray="4,3"/><text x="677" y="134" text-anchor="middle" class="t-h-org" font-size="12">+ 第 8 个自定义客户端</text>
+
+<rect x="174" y="150" width="146" height="26" rx="6" fill="#f3f7f4" stroke="#d5dfda"/><text x="247" y="167" text-anchor="middle" class="t-b">DeepSeek Harness</text>
+<rect x="328" y="150" width="110" height="26" rx="6" fill="#f3f7f4" stroke="#d5dfda"/><text x="383" y="167" text-anchor="middle" class="t-b">Gemini App</text>
+<rect x="446" y="150" width="136" height="26" rx="6" fill="#f3f7f4" stroke="#d5dfda"/><text x="514" y="167" text-anchor="middle" class="t-b">Gemini Web CLI</text>
+<text x="684" y="167" text-anchor="middle" class="t-m">已验证目录外独立 Python 接入</text>
+
+
+<line x1="412" y1="186" x2="412" y2="208" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+
+<rect x="32" y="210" width="760" height="64" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<rect x="32" y="210" width="126" height="64" rx="10" fill="#dff0eb" stroke="#9ebdb5" stroke-width="1"/>
+<text x="95" y="238" text-anchor="middle" class="t-h-teal">2. 适配层</text>
+<text x="95" y="256" text-anchor="middle" class="t-m">MCP / CLI / Bridge</text>
+
+<text x="176" y="236" class="t-b">• 识别角色身份与会话边界，冻结本批真实原话（保留发言者、时间戳与顺序）</text>
+<text x="176" y="257" class="t-m">• 接入不同应用的会话节奏，支持跨端续接、按需查证和整理结果核对</text>
+
+
+<line x1="412" y1="274" x2="412" y2="296" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+
+<rect x="32" y="298" width="760" height="162" rx="10" fill="#f3f7f4" stroke="#08695f" stroke-width="1.6"/>
+<rect x="32" y="298" width="126" height="162" rx="10" fill="#08695f"/>
+<text x="95" y="366" text-anchor="middle" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#ffffff">3. 控制层</text>
+<text x="95" y="388" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" fill="#d9f2ec">Memory Core</text>
+<text x="95" y="408" text-anchor="middle" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#d9f2ec">职责分工</text>
+
+
+<rect x="174" y="312" width="194" height="62" rx="7" fill="#ffffff" stroke="#9ebdb5"/>
+<text x="186" y="331" class="t-h-teal">模型自主整理</text>
+<text x="186" y="349" class="t-m">可追溯到当时的原话</text>
+<text x="186" y="364" class="t-m">只修正有误的内容</text>
+
+<rect x="380" y="312" width="194" height="62" rx="7" fill="#ffffff" stroke="#9ebdb5"/>
+<text x="392" y="331" class="t-h-teal">围绕当前问题找线索</text>
+<text x="392" y="349" class="t-m">兼顾复合问题与连续追问</text>
+<text x="392" y="364" class="t-m">保留查证所需的上下文</text>
+
+<rect x="586" y="312" width="192" height="62" rx="7" fill="#ffffff" stroke="#9ebdb5"/>
+<text x="598" y="331" class="t-h-teal">纠正事实与相关结论</text>
+<text x="598" y="349" class="t-m">保护另一端的新修改</text>
+<text x="598" y="364" class="t-m">复核仍在使用的判断</text>
+
+<rect x="174" y="384" width="194" height="62" rx="7" fill="#ffffff" stroke="#9ebdb5"/>
+<text x="186" y="403" class="t-h-teal">认出别称与同名者</text>
+<text x="186" y="421" class="t-m">同一对象，不同称呼</text>
+<text x="186" y="436" class="t-m">单独改正一次误认</text>
+
+<rect x="380" y="384" width="194" height="62" rx="7" fill="#ffffff" stroke="#9ebdb5"/>
+<text x="392" y="403" class="t-h-teal">中断后继续整理</text>
+<text x="392" y="421" class="t-m">已经完成的工作可以核实</text>
+<text x="392" y="436" class="t-m">同一份经历只记一次</text>
+
+<rect x="586" y="384" width="192" height="62" rx="7" fill="#ffffff" stroke="#9ebdb5"/>
+<text x="598" y="403" class="t-h-teal">常驻记忆与迁移</text>
+<text x="598" y="421" class="t-m">可以局部编辑和核对更新</text>
+<text x="598" y="436" class="t-m">四大平台旧记录拆批与换机恢复</text>
+
+
+<line x1="290" y1="460" x2="290" y2="484" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<line x1="580" y1="460" x2="580" y2="484" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+
+<rect x="32" y="486" width="366" height="104" rx="10" fill="#ffffff" stroke="#9ebdb5" stroke-width="1.3"/>
+<text x="48" y="510" class="t-h-teal">4A. 本地明文常驻记忆（用户直接可读可改）</text>
+<text x="48" y="531" class="t-code">SOUL.md</text><text x="108" y="531" class="t-m">角色设定，跨模型与平台沿用</text>
+<text x="48" y="550" class="t-code">USER / MEMORY</text><text x="150" y="550" class="t-m">长期偏好与硬约定 · 共同经历</text>
+<text x="48" y="569" class="t-code">SELF_NOTE / STATE</text><text x="176" y="569" class="t-m">助手自我反思教训 · 近期进度</text>
+
+<rect x="414" y="486" width="378" height="104" rx="10" fill="#ffffff" stroke="#9ebdb5" stroke-width="1.3"/>
+<text x="430" y="510" class="t-h-teal">4B. 自托管深度定制 Hindsight 1.2.1 后端</text>
+<text x="430" y="531" class="t-m" fill="#162d2b">• 上游底座：Postgres + 向量 / BM25 / 图谱 / 时序混合检索</text>
+<text x="430" y="550" class="t-m" fill="#162d2b">• 定制扩展　角色隔离、按库选择模型与跨端冲突检查</text>
+<text x="430" y="569" class="t-m">• 新增能力　判断可修订、依据可追溯、原文可分段查阅</text>
+
+
+<rect x="812" y="102" width="236" height="488" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<text x="830" y="130" class="t-tag">THREE-TIER READ PATH</text>
+<text x="830" y="152" class="t-h">三层递进读路径</text>
+<text x="830" y="170" class="t-m">按问题需要逐层取用</text>
+
+<rect x="828" y="188" width="204" height="102" rx="8" fill="#dff0eb" stroke="#9ebdb5"/>
+<text x="840" y="209" class="t-h-teal">L1｜常驻热记忆（直接用）</text>
+<text x="840" y="229" class="t-b">开局即读，无需额外检索</text>
+<text x="840" y="248" class="t-m">覆盖高频约定（如全克数计量）</text>
+<text x="840" y="265" class="t-m">与当前未完进度、助手工作教训</text>
+<text x="840" y="282" class="t-code">Token 独立预算控制</text>
+
+<line x1="930" y1="290" x2="930" y2="312" stroke="#08695f" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+<rect x="828" y="314" width="204" height="114" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="840" y="335" class="t-h-teal">L2｜轻量自动召回（线索）</text>
+<text x="840" y="355" class="t-b">均值仅 4.0 条 / 1,487 字符</text>
+<text x="840" y="374" class="t-m">兼顾同一问题的不同侧面</text>
+<text x="840" y="391" class="t-m">换个称呼仍能找回旧事</text>
+<text x="840" y="408" class="t-m">需要时再展开背景</text>
+
+<line x1="930" y1="428" x2="930" y2="450" stroke="#b45332" stroke-width="1.6" marker-end="url(#arr-org)"/>
+
+<rect x="828" y="452" width="204" height="122" rx="8" fill="#fdf5f0" stroke="#b45332"/>
+<text x="840" y="473" class="t-h-org">L3｜主动深查（回到原话）</text>
+<text x="840" y="493" class="t-b">长卷 24 题主动调 74 次工具</text>
+<text x="840" y="512" class="t-m">• 按时间和依据核查判断</text>
+<text x="840" y="529" class="t-m">• 沿人物与因果关系追查</text>
+<text x="840" y="546" class="t-m">• 其中 22 次直接阅读原文</text>
+<text x="840" y="563" class="t-m">• 跨角色只读参考（显式标源）</text>
+
+</svg></button><figcaption><span>图 1　Memory Core 四层解耦架构与三层读路径</span><button type="button" class="enlarge">放大查看 ↗</button></figcaption></figure>
+<hr>
+</section>
+<section id="sec-03"><h2><small>02</small>用户自主，下一个客户端由用户决定</h2>
+<p>在 Memory Core 里，长期经历跟着<strong>用户创建的角色</strong>走。一个角色拥有独立的长期库、人格设定（<code>SOUL.md</code>）、四份明文常驻资料、实体名称关系表和访问凭据。</p>
+<ul>
+<li><strong>按任务自由换模型与工具</strong>：你可以在聊天窗口里选用擅长交流的模型，在编程终端里换成擅长写代码的模型，让它们带着同一段项目历史无缝接续；对话模型、嵌入模型与重排模型全部解耦配置（更换聊天模型可直接使用既有事实与关系；更换向量模型可单独安排索引重建）。</li>
+<li><strong>严格隔离与可控只读共享</strong>：同一用户可维护多个角色，各自绑定独立凭据与数据库空间；需要协作时，用户可显式授权某角色<strong>只读参考</strong>另一角色的指定档案，查回结果自动标明来源，便于区分谁的经历。</li>
+</ul>
+<p>自托管让用户决定把档案放在哪里、由谁读写。选用云端模型时，完成这次任务所需的上下文仍会发给用户选定的服务商。</p>
+<p>发行包内置 <strong>Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App、Gemini Web CLI</strong> 七类现成适配。桌面工具能在会话间隙整理，Hermes 支持后台写入，网页与容器入口可以在一轮对话内提交并核对结果。这七种适配是随包提供的起点。下一个应用接入同一角色后，就可以直接利用此前积累的经历。</p>
+<h3>第八个客户端，由你接入</h3>
+<p>对用户而言，真正的数据主权意味着<strong>可以自己接入明天才出现的新工具</strong>。从公共接口接入一款新客户端，只需要按需走三步：</p>
+<div class="tab" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
+<thead>
+<tr>
+<th>希望新工具做到什么</th>
+<th>接入时需要做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>让助手能自己查旧事</strong></td>
+<td>从新工具调用本地命令，传入问题，把检索结果交给助手</td>
+</tr>
+<tr>
+<td><strong>每次对话前自动想起有关的事</strong></td>
+<td>在模型作答前传入当前消息，把返回的记忆放进本轮上下文</td>
+</tr>
+<tr>
+<td><strong>继续整理、核对原话、跟踪写入</strong></td>
+<td>接入宿主提供的对话原文、消息身份与整理时机，提交后读取处理结果</td>
+</tr>
+</tbody></table></div>
+<p>我们专门在安装目录之外写了一个独立的 Python 客户端，接入隔离测试环境，通过已编译的 Memory Core 调用主动检索与自动召回；随后修改该客户端的展示逻辑，并用更新的 <code>1.1.4</code> 候选包原地升级底座。升级后，目录外的客户端照常检索，用户定制的人格与整理规则完整保留。</p>
+<p>自由还要经得起<strong>一次真实的搬家</strong>：Memory Core 内置本地历史聊天拆批工具，可将既有的 <strong>ChatGPT、Claude、DeepSeek、Gemini</strong> 导出记录按来源识别发言人、时间与会话分支，拆成可核对的整理批次（缺少会话标识时诚实标明推定分组）；换机时，角色资料、常驻热文件、业务账本与后端数据库各有明确备份、恢复与重绑读回路径。</p>
+<h3>跨端实录｜发版改期了，周五的检查还做吗？</h3>
+<p>同一份计划里，发布日期改了，最初记错的导出格式也得纠正，还有两条约定始终有效。换了应用，助手能分清这三件事吗？</p>
+<p><strong>Codex · 00:05.10</strong>　最初的记录写着，「晴光清单」v1.0 周五晚八点发布，采用冷蓝色界面，只支持 CSV 导出。这一版先做好本地功能，云同步留到以后。</p>
+<p><a href="stills/relay-1.png"><img src="stills/relay-1.png" alt="Codex 中的最初发版记录"></a></p>
+<p><strong>DeepSeek Harness · 00:10.30</strong>　发版推迟到周六下午三点，周五白天的检查照常。导出格式则要纠正，实际支持 JSON 和 Markdown。助手指出，发布说明、README 和下载页里写着「只支持 CSV」的地方都得改。</p>
+<p><a href="stills/relay-2.png"><img src="stills/relay-2.png" alt="DeepSeek Harness 中的改期和导出格式更正"></a></p>
+<p><strong>Hermes · 00:12.90</strong>　换个窗口问起这一天的变化，助手把冷蓝色改成暖金色、周五改到周六的经过列了出来。它也记得，周五白天依然要做最后检查，这周不加功能、不熬夜。</p>
+<p><a href="stills/relay-3.png"><img src="stills/relay-3.png" alt="Hermes 对照前后安排与保留的约定"></a></p>
+<p><strong>Antigravity · 00:15.45</strong>　到了写发布预告的时候，新日期、暖金色和两种导出格式都进了文案。临时想加的云同步，被助手按原来的约定留给了下一版。</p>
+<p><a href="stills/relay-4.png"><img src="stills/relay-4.png" alt="Antigravity 写出的发布预告"></a>
+<a href="stills/relay-5.png"><img src="stills/relay-5.png" alt="同一回答中对临时加入云同步的意见"></a></p>
+<p><strong>改的是发布时间，保留下来的是周五的检查和这周的工作边界。</strong> 这几张图节选自同一次跨端演示，时间标记对应剪辑中的位置。点击可看原尺寸局部。下文的对照实验另行计分。</p>
+<hr>
+</section>
+<section id="sec-04"><h2><small>03</small>AI 自主，怎样让模型对自己的记忆负责？</h2>
+<p>在一个半月的工程实践里，我们反复面对一个本质张力：<strong>助手越能自主地从经验中学习，一次误解就越可能影响以后的判断；用户越能自由地切换模型和应用，这次误解就越容易跟着他走到更多地方。</strong></p>
+<p>假如你在聊天窗口说“这周先别发版”，助手误记成“项目暂停发布”。第二天编程工具里的助手推迟了检查，周报助手把延期写进计划。等你发现时，你只想说一句“我当时说的是这周”——剩下的连锁清理，必须由系统和助手一起闭环完成。</p>
+<p>我们保留了 Hindsight <code>1.2.1</code> 的存储、索引与混合检索能力，把权限、版本和依赖检查深入到存储后端。助手读完一条旧记录，另一端可能已经改过它。即使前一个助手没有察觉，后端也会拦下基于旧版本的覆盖。我们还扩展了按角色鉴权和按记忆库选择模型的能力，并在构建时逐项核验后端定制。下面用六个环节说明，一次判断怎样被记住、修正，并最终回到对话。</p>
+<h3>3.1 改正一条事实，找出所有受影响的判断</h3>
+<p>一次真实的工程讨论很能说明记忆为什么必须是“活的”。我们曾给自动召回加过云端复核：最初本地候选噪声很多，助手建议云端超时就返回空结果；后来换成更干净的本地重排模型，用户提醒一刀清空会把真正有用的约定也丢掉，于是改为超时放行本地高分结果；再后来考虑整条链路的等待时间，线上关闭了云端复核，收口为本地单线。</p>
+<p>这段经历里，至少有三层不同寿命的认知需要分别保存：</p>
+<ul>
+<li><strong>现在怎么运行</strong>（当前生效状态）：本地重排单线，云端复核关闭；</li>
+<li><strong>当时为什么改</strong>（历史演进与原话）：本地候选质量变化后，旧取舍的前提随之失效；</li>
+<li><strong>下次要检查什么</strong>（可迁移验收标准）：复核正常判空，和复核超时未完成，是完全不同的两件事。</li>
+</ul>
+<p>模型会把多条事实归纳成一项可以反复使用的判断，我们称它为<strong>观察</strong>。例如，“复核超时时要检查本地候选能否保留”就来自上面那段经历。</p>
+<p><strong>事实可以只错一次，引用它的结论却可能影响此后许多次决策。</strong> 为了让纠正传到这些结论，Memory Core 在 Hindsight 后端为事实与观察建立了双向校验。</p>
+<ul>
+<li><strong>从结论查回依据。</strong> 一项观察可以由多条事实共同支撑。后端核对这些事实是否有效、当前角色是否有权引用，并保留观察的版本、适用条件和修订历史。即使日常记忆经过精简，也能回头查清当时为什么这样判断。</li>
+<li><strong>从事实找到受影响的结论。</strong> 助手纠正一条事实时，后端会找出仍然引用它的活跃观察。只要还有关联判断需要复核，系统就会拦下修改，把判断和依据一起交回模型。</li>
+</ul>
+<p><strong>一条依据错了，结论还成立吗？</strong> 有时另一份独立记录足以支持原结论。有时结论只在旧条件下成立，需要缩小适用范围。也有些判断彻底失去了依据，应该退出日常召回。模型逐项作出取舍，系统保留修改经过。复核期间如果另一端又更新了相关记录，模型必须先读到变化，才能继续。</p>
+<p>这个区别对长期协作很重要。纠正一句话就把所有推论一起抹掉，会丢掉仍有用的经验。只改那句话，旧推论又可能在别的应用里继续支配决策。<strong>系统负责找全有记录的依赖，模型负责判断哪些经验还站得住。</strong></p>
+<p>回到“这周先别发版”的例子。假设助手把这句话记成“项目暂停发布”，又据此得出“发版前检查可以往后放”。当你指出“我说的是这周”，助手尝试修订事实时，会同时看到那条推论。翻回原话，它能确认的是本周暂缓发版。至于检查是否顺延、下周是否恢复，原话都没有定。助手可以撤回那条缺少依据的推论，保留带时间范围的决定。下一次编程工具查到这条记忆时，就有理由继续核对发版条件。</p>
+<p><strong>再看一次真实维护。</strong> 模型发现技术排障与私人互动被混写在同一条事实里。它对照原文拆出两条独立事实，又发现一项旧观察讨论的恰好是“当时发生过混写”。拆好的新记录无法证明这件事。模型保留了这项观察的修订历史，改为引用记录混写核查与召回调优的两条事实，再将原混写条目标为失效。修订前，搜排障会把私人玩笑一起带回来。修订后，三次复测都没有再召回旧条，原始记录仍可追溯。按日期和平台搜排障时，技术条排到了第一，私人条也仍在较后的位置命中。 <a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q09">查看长卷 Q09 的两份回答和判分依据</a></p>
+<figure class="fig"><button type="button" class="open" aria-label="放大图 2　从事实追到相关判断，以及整理中断后的核验与恢复"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 534" width="100%" role="img" aria-label="如何修正受影响的判断，如何在整理中断后恢复">
+<defs>
+  <style>
+    .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
+    .t-sub { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #586c6a; }
+    .t-h { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #162d2b; }
+    .t-h-teal { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-h-org { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #b45332; }
+    .t-b { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #162d2b; }
+    .t-m { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #586c6a; }
+    .t-code { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #08695f; }
+    .t-num { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #162d2b; }
+    .t-num-teal { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
+    .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f"/>
+  </marker>
+  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332"/>
+  </marker>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+  </marker>
+</defs>
+<rect width="1080" height="534" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2"/>
+
+<text x="32" y="34" class="t-tag">FIG 2 · EVOLUTION &amp; RELIABILITY</text>
+<text x="32" y="60" class="t-title">事实变了，哪些判断还成立？</text>
+<text x="32" y="80" class="t-sub">纠正一次误解，既要找到它影响过的判断，也要保住仍然有用的经验。</text>
+
+
+<rect x="32" y="100" width="522" height="410" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<text x="50" y="128" class="t-h-teal">A. 一条更正，会影响哪些决定？</text>
+<text x="50" y="147" class="t-m">以“这周先别发版”为例</text>
+
+
+<rect x="50" y="164" width="224" height="54" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="62" y="185" class="t-h">用户的原话</text>
+<text x="62" y="205" class="t-code" font-size="10.8">“这周先别发版”</text>
+
+<line x1="274" y1="191" x2="304" y2="191" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+<rect x="306" y="164" width="230" height="54" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="318" y="185" class="t-h">助手的误解</text>
+<text x="318" y="205" class="t-code">“项目暂停发布”</text>
+
+<line x1="421" y1="218" x2="421" y2="246" stroke="#b45332" stroke-width="1.8" marker-end="url(#arr-org)"/>
+
+
+<rect x="50" y="248" width="486" height="72" rx="8" fill="#f8e7df" stroke="#b45332" stroke-width="1.5"/>
+<text x="66" y="271" class="t-h-org">还有一条判断也依赖这次误解</text>
+<text x="66" y="291" class="t-b">“发版前检查可以往后放。”原话真的支持这个结论吗？</text>
+<text x="66" y="309" class="t-m">模型复核依据，系统保护同时发生在另一端的修改。</text>
+
+<path d="M126 346V332H460V346" fill="none" stroke="#08695f" stroke-width="1.5"/><line x1="293" y1="320" x2="293" y2="346" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+
+<rect x="50" y="348" width="152" height="72" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="126" y="370" text-anchor="middle" class="t-h-teal">保留结论</text>
+<text x="126" y="390" text-anchor="middle" class="t-m">另有独立证据</text>
+<text x="126" y="407" text-anchor="middle" class="t-m">补上有效依据</text>
+
+<rect x="217" y="348" width="152" height="72" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="293" y="370" text-anchor="middle" class="t-h-teal">缩小范围</text>
+<text x="293" y="390" text-anchor="middle" class="t-m">仅限特定时间或条件</text>
+<text x="293" y="407" text-anchor="middle" class="t-m">留下修订来由</text>
+
+<rect x="384" y="348" width="152" height="72" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="460" y="370" text-anchor="middle" class="t-h-teal">撤回判断</text>
+<text x="460" y="390" text-anchor="middle" class="t-m">找不到依据</text>
+<text x="460" y="407" text-anchor="middle" class="t-m">退出日常召回</text>
+
+<line x1="293" y1="420" x2="293" y2="444" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+<rect x="50" y="446" width="486" height="48" rx="8" fill="#dff0eb" stroke="#08695f" stroke-width="1.3"/>
+<text x="293" y="467" text-anchor="middle" class="t-h-teal">原话只确认本周暂缓。是否推迟检查，还要另行核实。</text>
+<text x="293" y="485" text-anchor="middle" class="t-m">真实维护中，混写的记录被拆开。关于“曾经混写”的判断，有排查记录支撑，仍然成立。</text>
+
+
+<rect x="574" y="100" width="474" height="410" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<text x="592" y="128" class="t-h-teal">B. 整理意外中断，怎样知道哪些工作已经完成？</text>
+<text x="592" y="147" class="t-m">四个可以核查的问题</text>
+
+
+<rect x="592" y="164" width="438" height="42" rx="7" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="606" y="182" class="t-h">引文找得到出处吗？</text>
+<text x="606" y="198" class="t-m">专项检查中，93/93 处引文都能从当时的对话逐字还原。</text>
+
+
+
+<rect x="592" y="222" width="438" height="42" rx="7" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="606" y="240" class="t-h">一处出错要整段重写吗？</text>
+<text x="606" y="256" class="t-m">长对话仍可定位到具体段落，模型能单独修正出错的地方。</text>
+
+
+
+<rect x="592" y="280" width="438" height="42" rx="7" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="606" y="298" class="t-h">重试会多写一份事实吗？</text>
+<text x="606" y="314" class="t-m">长卷第四批接续原稿，核查确认没有重复导入事实。</text>
+
+
+
+<rect x="592" y="338" width="438" height="42" rx="7" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="606" y="356" class="t-h">下一次打开助手，进度跟得上吗？</text>
+<text x="606" y="372" class="t-m">已经保存的经历可以核实，没来得及更新的常驻记忆可以接着补。</text>
+
+
+<rect x="592" y="398" width="438" height="96" rx="8" fill="#fef6e4" stroke="#b7791f" stroke-width="1.2"/>
+<text x="606" y="420" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#b7791f">一段原话，三种不同的证据</text>
+<text x="606" y="442" class="t-b">• 可查　当时有哪些真实消息可供查阅？</text>
+<text x="606" y="462" class="t-b">• 读到　整理过程中，助手实际拿到了哪些材料？</text>
+<text x="606" y="482" class="t-b">• 引用　哪些原话最终被用作判断的依据？</text>
+
+</svg></button><figcaption><span>图 2　从事实追到相关判断，以及整理中断后的核验与恢复</span><button type="button" class="enlarge">放大查看 ↗</button></figcaption></figure>
+<h3>3.2 模型安排整理顺序，程序逐字核对引文</h3>
+<p>让模型执笔，它会不会记错原话？在集中整理时，模型指出要引用哪几句，程序负责从当时的对话里取回原文并验证出处。<strong>引文是否准确，模型是否理解了引文，值得分开核查。</strong></p>
+<p>用户可以在日常对话中随时让助手单独记下一件事，也可以在一个阶段结束后，和它一起回顾整段经历。</p>
+<ul>
+<li><strong>单阶段自主整理。</strong> 早期的 <code>2×2</code> 架构对照比较了两套整理规则与两种阶段安排。我们据此把整理顺序交给模型决定。第 04 节第三轮再考察整理视角与阶段安排的组合。它可以查旧事、翻原话、记录事实、梳理因果、修订观察和更新常驻记忆。写到一半发现旧理解有误，可以回头重审。遇到长对话可以接着读，遇到一处引文错误可以只修正那一处。</li>
+<li><strong>逐字溯源。</strong> 每条引文都能回到当时的发言者、时间和上下文。即使相同一句话在长对话里出现多次，也要能定位到实际引用的那一次。专项核验中，<strong>93/93 处引文</strong>均在记录位置逐字还原。</li>
+<li><strong>区分可查、读到和引用。</strong> 一条约定明明在库里，助手为什么还会忘？我们分别核查当时有哪些材料可供查阅、助手实际拿到了什么、最终判断引用了什么。三类记录让我们有机会分清遗漏发生在检索、阅读还是判断阶段。</li>
+<li><strong>时间与因果。</strong> 事情发生的日子、谈起它的日子和更正记录的日子分别保留。时间可以精确到一天，也可以是一段区间。模型能标出哪次故障促成了修改、哪条新证据推翻了旧结论。程序检查明确的时间矛盾，原话只说“上周”时就保留那份精度。</li>
+<li><strong>五层正向提示治理。</strong> 共同规则说明内容取舍与表达温度，操作协议规定流程和字段，宿主技能说明从哪里进入，工具 Schema 定义参数，阶段回执报告已经完成的步骤。每层直接说明该做什么，给模型留出结合语境判断的空间。</li>
+</ul>
+<p>拿实体提取来说，如果反复告诫助手“拿不准就留空”，一句“老李推荐了这本书”就可能只剩书名。我们的规则鼓励模型主动辨认人物，结合上下文查找既有规范名，必要时翻回原话。眼下只知道“老李”，就先保留这个称呼。后来确认了身份，可以把别称连回本名。认错的那一次，也可以单独改回来。<strong>模型有权作出判断，系统就得给它留下纠正判断的办法。</strong></p>
+<h3>3.3 四份热记忆，也给助手留一本自己的笔记</h3>
+<p>除 <code>SOUL.md</code> 人格外，每个角色维护四份分工清晰、直接可读可改的明文热记忆：</p>
+<ul>
+<li><strong><code>USER.md</code></strong>：用户的长期偏好、生活习惯与协作硬原则（如菜谱计量统一用克）；</li>
+<li><strong><code>MEMORY.md</code></strong>：值得长久保留的共同经历、重要约定与关键决策来由；</li>
+<li><strong><code>SELF_NOTE.md</code>（助手的自我笔记）</strong>：专门留给助手记录<strong>自己从合作中学到的方法、思维盲区与沟通教训</strong>（例如提醒自己别把模型离线计算时间当成用户实际等待时间、先报当前生效参数再谈备选）。这份笔记与用户画像分别维护。</li>
+<li><strong><code>CURRENT_STATE.md</code></strong>：最近 2–3 天倒序经历、未完话题与推进事项。</li>
+</ul>
+<p><strong>助手既能积累关于用户的知识，也能积累关于自己的经验。</strong> “你关心实际等了多久”是对你的了解。“我曾把离线计算耗时当成用户的等待时间，下次要从发出请求量到回答完成”是助手学到的工作方法。下一次换了项目，甚至换了模型，这个方法仍能用。这是我们为 AI 长期成长设计的一项核心机制。</p>
+<p>四份热记忆各有独立的篇幅预算，可以只改其中一段。两个应用先后编辑同一份资料时，系统检查读取是否稳定、版本是否变化以及同步是否完成，降低一端把另一端的新内容覆盖掉的风险。改完还会读回核对。日常维护提醒跟着内容实际发生变化的时间走，避免每轮对话都催助手重写笔记。</p>
+<h3>3.4 认出同一个人，也能把认错的那一次单独改回来</h3>
+<p>如果用户把同一款工具叫作“反重力”和 Antigravity，助手应该能用两个名字查到同一段经历。如果用户在两个场合都提到“老师”，助手还得分清她们是谁。这两种要求同时落到了实体索引上。</p>
+<p>Hindsight <code>1.2.1</code> 写入期采用基于字面相似度、共现实体和近因性的启发式实体解析，在真实使用中陷入两难：</p>
+<ul>
+<li><strong>误合并。</strong> 模型明确提交了 <code>MiniMax</code> 与 <code>MiniMax M4</code>，经过自动归并后，正文里虽有 M4，关联索引却只剩 <code>MiniMax</code>，甚至将 M4 挂到 <code>M4 Max</code> 下——按型号查历史直接漏查；</li>
+<li><strong>别称分散。</strong> 改为保留模型提交的原名后，型号边界得以保留，同一个工具的不同叫法也各自建了索引。<code>Google Antigravity</code> 包含 <code>Antigravity</code>，中文“反重力”则和两个英文名称都没有共同字符。三种写法指向同一款软件，靠名称相似度很难稳定处理。</li>
+</ul>
+<p>在同一个真实记忆库中核对 19 条关于该软件的记录：按三个原生实体 ID 分别查询只能找到 <strong>8 条、1 条和 10 条</strong>——发起搜索前，你必须先猜到自己还应该搜“反重力”。</p>
+<p>我们在原生图谱上增加了一层按角色隔离、可撤销的身份关系。原文保留说话时的称呼，模型可以在核对上下文后统一检索名，也可以单独修正一条记录。</p>
+<p><strong>同一个对象，允许有很多名字。</strong> 公司、型号和版本按模型确认的对象分别保留，写入后还要核对归属。对于确实同指的几个名称，助手核对原话后一次确认，就能把过去和后来出现的叫法联系起来。修改事实正文仍可沿用这层关系，认错后也可以解除其中一个别称，或一键撤销整次归组。</p>
+<p><strong>同一个名字，也允许属于不同的人。</strong> 假如几十条记录里的“老师”指项目顾问，只有一次说的是乐团指导，助手可以单独更正那一次。原话中的“老师”照样保留，其他记录的归属也不受影响。系统让助手在整理时有机会辨认旧称呼，把最终取舍留给读过上下文的模型。</p>
+<p><strong>检索时，这个区别可以直接测出来。</strong> 确认三种叫法指向同一软件后，按 <code>Antigravity</code> 一次查齐了 <strong>19/19 条</strong>。用户还可以按日期和类型缩小范围。用 12 对称呼做只读对照，补查保留了原问题的 <strong>全部 97 条候选</strong>，已知同组命中从 <strong>32 增至 35</strong>。自动召回和助手主动查询都能利用这些关系。</p>
+<p>过去，逐条核查上百条旧事实曾触发超时。现在，一次名称确认能覆盖同一对象的历史和未来记录。本机中继连续登记 13 组高频别称，单组耗时 <strong>286–354 毫秒</strong>。</p>
+<figure class="fig"><button type="button" class="open" aria-label="放大图 3　原生启发式实体解析与 Memory Core 双层自主身份层对照"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 522" width="100%" role="img" aria-label="原生启发式实体解析与 Memory Core 双层自主身份层对照">
+<defs>
+  <style>
+    .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
+    .t-sub { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #586c6a; }
+    .t-h { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #162d2b; }
+    .t-h-teal { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-h-org { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #b45332; }
+    .t-b { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #162d2b; }
+    .t-m { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #586c6a; }
+    .t-code { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #08695f; }
+    .t-num { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #162d2b; }
+    .t-num-teal { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
+    .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f"/>
+  </marker>
+  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332"/>
+  </marker>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+  </marker>
+</defs>
+<rect width="1080" height="522" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2"/>
+
+<text x="32" y="34" class="t-tag">FIG 3 · ENTITY IDENTITY AUTONOMY</text>
+<text x="32" y="60" class="t-title">记住同一对象的不同名字，也能单独修正一次误认</text>
+<text x="32" y="80" class="t-sub">保留模型提交的名称，由模型结合语境确认长期别称和单条例外。原文保留当时的称呼，归组可以撤销。</text>
+
+
+<rect x="32" y="102" width="492" height="398" rx="10" fill="#fdf5f0" stroke="#b45332" stroke-width="1.3"/>
+<text x="52" y="130" class="t-h-org">原生 Hindsight 1.2.1 写入期启发式解析与原名写入</text>
+<text x="52" y="149" class="t-m">基于名称字面相似度 + 共现实体 + 近因性打分</text>
+
+
+<rect x="52" y="166" width="452" height="122" rx="8" fill="#ffffff" stroke="#d5dfda"/>
+<text x="68" y="189" class="t-h">案例 ①：相近型号被误合并（边界失真）</text>
+<rect x="68" y="204" width="120" height="30" rx="6" fill="#f3f7f4" stroke="#d5dfda"/><text x="128" y="223" text-anchor="middle" class="t-code">MiniMax</text>
+<rect x="68" y="242" width="120" height="30" rx="6" fill="#f3f7f4" stroke="#d5dfda"/><text x="128" y="261" text-anchor="middle" class="t-code">MiniMax M4</text>
+<line x1="188" y1="219" x2="256" y2="238" stroke="#b45332" stroke-width="1.6" marker-end="url(#arr-org)"/>
+<line x1="188" y1="257" x2="256" y2="243" stroke="#b45332" stroke-width="1.6" marker-end="url(#arr-org)"/>
+<rect x="260" y="216" width="228" height="50" rx="7" fill="#f8e7df" stroke="#b45332"/>
+<text x="374" y="237" text-anchor="middle" class="t-h-org">索引误吞入 MiniMax / M4 Max</text>
+<text x="374" y="256" text-anchor="middle" class="t-m">正文虽在，按产品型号查历史却漏查</text>
+
+
+<rect x="52" y="302" width="452" height="178" rx="8" fill="#ffffff" stroke="#d5dfda"/>
+<text x="68" y="325" class="t-h">案例 ②：同一工具的三个名称分散在不同索引</text>
+<text x="68" y="344" class="t-m">同库已核实 19 条关于同一款开发工具的记录，按原生实体 ID 分别查询：</text>
+
+
+<text x="68" y="376" class="t-code">Antigravity</text>
+<rect x="214" y="362" width="104" height="20" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+<text x="326" y="377" class="t-num">8 条 (42%)</text>
+
+<text x="68" y="408" class="t-code">Google Antigravity</text>
+<rect x="214" y="394" width="16" height="20" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+<text x="238" y="409" class="t-num">1 条 (5%)</text>
+
+<text x="68" y="440" class="t-b" font-weight="600">反重力</text>
+<rect x="214" y="426" width="130" height="20" rx="4" fill="#f8e7df" stroke="#b45332"/>
+<text x="352" y="441" class="t-num-org">10 条 (53%)</text>
+
+<text x="68" y="468" class="t-m">痛点：搜 Antigravity 前，你得先猜到自己还应该再搜一次“反重力”</text>
+
+
+<rect x="546" y="102" width="502" height="398" rx="10" fill="#f3f7f4" stroke="#08695f" stroke-width="1.5"/>
+<text x="566" y="130" class="t-h-teal">Memory Core 让模型辨认对象，也允许事后纠正</text>
+<text x="566" y="149" class="t-m">不同角色各自维护，原文保留说话时的称呼</text>
+
+
+<rect x="566" y="166" width="462" height="66" rx="8" fill="#ffffff" stroke="#9ebdb5"/>
+<text x="582" y="188" class="t-h-teal">公司和型号，应该分别找得到</text>
+<text x="582" y="208" class="t-b">提到 MiniMax M4 的经历可以按这个型号单独查找。</text>
+<text x="582" y="224" class="t-m">相近的名称提供线索，模型结合原话判定是否同指。</text>
+
+
+<rect x="566" y="244" width="462" height="122" rx="8" fill="#ffffff" stroke="#9ebdb5"/>
+<text x="582" y="266" class="t-h-teal">多种叫法，同一个对象</text>
+<text x="582" y="286" class="t-code" font-size="10.5">“反重力”、Antigravity 和 Google Antigravity 指向同一款工具。</text>
+
+<text x="582" y="317" class="t-b" font-weight="600">按 Antigravity 查齐</text>
+<rect x="706" y="302" width="218" height="22" rx="4" fill="#08695f"/>
+<text x="933" y="318" class="t-num-teal">19 / 19 条</text>
+<text x="582" y="344" class="t-m">• 本机连续登记 13 组高频别称，单组耗时 286–354 毫秒</text>
+<text x="582" y="359" class="t-m">• 12 对称呼的对照中，原有 97 条候选全部保留，已知同组命中从 32 增至 35</text>
+
+
+<rect x="566" y="378" width="462" height="102" rx="8" fill="#ffffff" stroke="#9ebdb5"/>
+<text x="582" y="400" class="t-h-teal">同一个称呼，不同的人</text>
+<text x="582" y="421" class="t-m" fill="#162d2b">“老师”在项目讨论里指顾问甲，在排练中指指导乙。</text>
+<text x="582" y="441" class="t-m">• 认错一次，可以只修正那次的归属。原话里的“老师”照样保留。</text>
+<text x="582" y="461" class="t-m">• 归组可撤销，其他人的经历不必跟着改。</text>
+
+</svg></button><figcaption><span>图 3　原生启发式实体解析与 Memory Core 双层自主身份层对照</span><button type="button" class="enlarge">放大查看 ↗</button></figcaption></figure>
+<h3>3.5 记忆够多以后，怎样让助手想起该用的那一条？</h3>
+<p>助手按问题需要选择三层材料。常驻热记忆提供持续生效的约定，自动召回给出与当前问题有关的线索，主动深查可以一直读到当时的原话。</p>
+<ul>
+<li><strong>让复合问题的每一半都有机会被回答。</strong> “上次为什么关掉云端复核？现在换快节点能开回来吗？”前半句需要过去的决策依据，后半句需要今天的约束。自动召回兼顾两边，也能结合上文理解“后来呢”“那另一套呢”，按角色所在时区理解相对日期。把握较低的相关材料可以只留一条线索，助手需要时再展开。</li>
+<li><strong>检验哪些线索值得带进来。</strong> 早期诊断发现，通用重排器有时会给同主题闲聊打出极高分。我们用四类场景的 32 条真实候选，在相同 CPU 环境和统一离线比较条件下，对照 <code>Qwen3-Reranker-0.6B</code> 与 114M 的 <code>hs-rerank-1</code>。换用后者，<strong>单题离线重排从 16.5–22.8 秒降至 0.60–0.93 秒，四题误召从 11 条降至 1 条</strong>。在 RTX 4070 Laptop 上，整卡显存占用从 7,348 MiB 降至 5,811–5,910 MiB。正式长卷里，默认方案首轮平均带入 <strong>4.0 条 / 1,487 字符</strong>，原生 Hindsight 同步组为 <strong>43.9 条 / 6,614 字符</strong>。</li>
+<li><strong>从线索一直追到原话。</strong> 助手能按记忆类型、日期、实体关系、因果联系或支撑事实查找材料，也能用原文中的一个词找到那次对话，展开前后几轮精读。哪怕一份旧摘要只留下“关掉云端复核”，它仍有机会查明当时被否决的是什么、又有哪些条件值得重新测试。</li>
+</ul>
+<h3>3.6 整理中断了，第二天还能接着做吗？</h3>
+<p>一次集中整理横跨多处写入：如果长记忆已经落盘、正要改热记忆时应用意外退出，粗暴重试会造成重复入库，直接放弃又会让明天开场读到过时进度。</p>
+<p><strong>同一句“没收到回执”，可能意味着两件完全不同的事。</strong> 一份稿件可能根本没有写进去，也可能已经写好了，只是最后的确认没能送达。第二种情况下，再写一遍反而会给未来的助手留下两份看似独立的证据。</p>
+<p>Memory Core 让已经完成的工作可以逐项核实。中断后，助手能看见哪些内容已经核对过，哪些地方还欠一次更新。长对话可以分段处理，引用仍能回到原来的位置。重复送达的同一请求会得到原来的处理结果，助手只需接着完成剩下的工作。</p>
+<p><strong>正式长卷里，这套恢复机制实际用过两次。</strong> 第一批整理时，本地代理误拦了恢复请求。修复后，默认方案接着完成了该批整理。首个考点已经生成的三份答卷单独封存并排除，三道题在新会话中重新作答。第四批完成实体别名核验后接着处理原稿，事实没有重复导入。下文列出的 1,711.7 秒整理耗时，包含第一批的中断恢复时间。</p>
+<hr>
+</section>
+<section id="sec-05"><h2><small>04</small>四轮实证，从记住一件事到用好一段经历</h2>
+<p>我们先从空库出发，看助手能否主动用上刚学到的经验。接着给它们相同的长期背景，考察它们能否分清几次决定的先后。第三轮拿掉一批经历，测量回答会失去什么。最后，沿用第三轮的答卷，看看四个助手都答对时，使用者还会偏爱哪一个。</p>
+<p>前两轮比较不同系统，后两轮考察 Memory Core 内部的整理方式与使用体验。<a href="Memory-Core-%E8%AF%84%E6%B5%8B%E8%AF%81%E6%8D%AE%E9%99%84%E5%BD%95.html">评测证据附录</a>收录了长卷逐题得分、13 题首选分布、评分方法和同一道菜在两轮测试中的脱敏回答。 <a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q03">逐题对照长卷的 48 份脱敏原答</a>，可先隐藏评分与评语，再按同一套细则核对。</p>
+<h3>第一轮｜空库三方横向短测：用户还没提醒时，助手会不会主动避坑？</h3>
+<p>2026 年 12 月 9 日，在同一 Hermes 环境、相同模型（<code>GPT-6.2 Sol Medium</code>）与脱敏角色下，三套系统从各自独立空库出发，完成 17 轮生活对话与 24 轮工作对话：</p>
+<div class="tab" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
+<thead>
+<tr>
+<th>评测指标（生活 17 轮 + 工作 24 轮）</th>
+<th align="right"><strong>Memory Core</strong></th>
+<th align="right">原生 Hindsight</th>
+<th align="right">原生 Mem0</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>生活问答（满分 24）</td>
+<td align="right"><strong>21</strong></td>
+<td align="right">19</td>
+<td align="right">18</td>
+</tr>
+<tr>
+<td>工作问答（满分 24）</td>
+<td align="right"><strong>24</strong></td>
+<td align="right">23</td>
+<td align="right">22</td>
+</tr>
+<tr>
+<td><strong>问答总分（满分 48）</strong></td>
+<td align="right"><strong>45 (93.8%)</strong></td>
+<td align="right">42 (87.5%)</td>
+<td align="right">40 (83.3%)</td>
+</tr>
+<tr>
+<td><strong>首份工程方案避坑检查项（另计 5 项）</strong></td>
+<td align="right"><strong>5 / 5</strong></td>
+<td align="right">4 / 5</td>
+<td align="right">3 / 5</td>
+</tr>
+<tr>
+<td><strong>记忆化阶段总墙钟耗时</strong></td>
+<td align="right"><strong>293.1 s</strong></td>
+<td align="right">709.2 s <em>(2.4×)</em></td>
+<td align="right">1,007.4 s <em>(3.4×)</em></td>
+</tr>
+<tr>
+<td><strong>整理 / 后台模型总调用次数</strong></td>
+<td align="right"><strong>21 次</strong></td>
+<td align="right">68 次 <em>(+224%)</em></td>
+<td align="right">41 次 <em>(+95%)</em></td>
+</tr>
+<tr>
+<td>记忆处理参考费用（美元，统一单价）</td>
+<td align="right">$0.42</td>
+<td align="right">约 $1.06–1.16</td>
+<td align="right"><strong>$0.36</strong> <em>(不含向量)</em></td>
+</tr>
+</tbody></table></div>
+<p>在一道文件同步工程题里，直观建议是“只允许一台机器写入”，但项目历史里曾实测过单写端在 Windows 上仍出过冲突副本，且更新插件后活跃会话曾继续连着旧进程。Memory Core 在作答前主动翻了两次库，<strong>首份方案一次性覆盖全部 5 项检查</strong>——用户指出疏漏后再道歉修改很容易，长期协作里真正省时间的，是不必再提醒一次。</p>
+<p>复查调用日志，我们发现这份工程题还有一个关键差别。原生 Hindsight 作答前没有收到自动召回，也没有主动查库。<strong>如果两边开口前都已经拿到了记忆，差距还会保留多少？</strong></p>
+<figure class="fig"><button type="button" class="open" aria-label="放大图 4　空库三方横向短测质量、速度与调用次数对比"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 440" width="100%" role="img" aria-label="空库三方横向短测质量、速度与调用次数对比">
+<defs>
+  <style>
+    .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
+    .t-sub { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #586c6a; }
+    .t-h { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #162d2b; }
+    .t-h-teal { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-h-org { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #b45332; }
+    .t-b { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #162d2b; }
+    .t-m { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #586c6a; }
+    .t-code { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #08695f; }
+    .t-num { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #162d2b; }
+    .t-num-teal { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
+    .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f"/>
+  </marker>
+  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332"/>
+  </marker>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+  </marker>
+</defs>
+<rect width="1080" height="440" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2"/>
+
+<text x="32" y="34" class="t-tag">FIG 4 · THREE-WAY EMPTY-BANK BENCHMARK (2026-12-09)</text>
+<text x="32" y="60" class="t-title">空库三方对照：同一模型与宿主下，Memory Core 质量第一、首次避坑满分、整理快 2.4–3.4×</text>
+<text x="32" y="80" class="t-sub">统一 Hermes 环境 · GPT-6.2 Sol Medium · 独立空库 · 17 轮生活对话 + 24 轮工作对话 · 匿名锁分揭盲</text>
+
+<!-- Left panel: Scores & First-try Pitfall Avoidance -->
+<rect x="32" y="102" width="510" height="316" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<text x="52" y="130" class="t-h">A. 问答总分（满分 48）与 首次工程避坑（另计 5 项）</text>
+
+<!-- Legend -->
+<rect x="52" y="144" width="12" height="12" rx="2" fill="#08695f"/><text x="70" y="154" class="t-m">Memory Core</text>
+<rect x="164" y="144" width="12" height="12" rx="2" fill="#64748b"/><text x="182" y="154" class="t-m">原生 Hindsight</text>
+<rect x="284" y="144" width="12" height="12" rx="2" fill="#a8b5b2"/><text x="302" y="154" class="t-m">原生 Mem0</text>
+
+<!-- Group 1: Total /48 -->
+<text x="52" y="190" class="t-b" font-weight="600">问答总分 (/48)</text>
+<rect x="172" y="175" width="240" height="18" rx="4" fill="#08695f"/><text x="420" y="189" class="t-num-teal">45 (93.8%)</text>
+<rect x="172" y="197" width="224" height="15" rx="4" fill="#64748b"/><text x="404" y="209" class="t-m">42 (87.5%)</text>
+<rect x="172" y="216" width="213" height="15" rx="4" fill="#a8b5b2"/><text x="393" y="228" class="t-m">40 (83.3%)</text>
+
+<!-- Sub scores -->
+<text x="52" y="264" class="t-b">生活问答 (/24)</text>
+<rect x="172" y="250" width="210" height="14" rx="3" fill="#08695f"/><text x="390" y="262" class="t-num-teal" font-size="12">21</text>
+<rect x="172" y="267" width="190" height="12" rx="3" fill="#64748b"/><text x="370" y="278" class="t-m">19</text>
+<rect x="172" y="282" width="180" height="12" rx="3" fill="#a8b5b2"/><text x="360" y="293" class="t-m">18</text>
+
+<text x="52" y="324" class="t-b">工作问答 (/24)</text>
+<rect x="172" y="310" width="240" height="14" rx="3" fill="#08695f"/><text x="420" y="322" class="t-num-teal" font-size="12">24 满分</text>
+<rect x="172" y="327" width="230" height="12" rx="3" fill="#64748b"/><text x="410" y="338" class="t-m">23</text>
+<rect x="172" y="342" width="220" height="12" rx="3" fill="#a8b5b2"/><text x="400" y="353" class="t-m">22</text>
+
+<!-- Pitfall badge row -->
+<line x1="52" y1="368" x2="522" y2="368" stroke="#d5dfda"/>
+<text x="52" y="396" class="t-h-teal">首次避坑 (/5)：</text>
+<rect x="172" y="378" width="110" height="26" rx="6" fill="#dff0eb" stroke="#08695f"/>
+<text x="227" y="396" text-anchor="middle" class="t-num-teal">MC 5 / 5</text>
+<rect x="294" y="378" width="108" height="26" rx="6" fill="#f3f7f4" stroke="#d5dfda"/>
+<text x="348" y="396" text-anchor="middle" class="t-b">HS 4 / 5</text>
+<rect x="414" y="378" width="108" height="26" rx="6" fill="#f3f7f4" stroke="#d5dfda"/>
+<text x="468" y="396" text-anchor="middle" class="t-b">Mem0 3 / 5</text>
+
+<!-- Right panel: Speed, Calls & Cost -->
+<rect x="562" y="102" width="486" height="316" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<text x="582" y="130" class="t-h">B. 记忆化耗时、调用频次 与 费用对比</text>
+
+<!-- Wall clock seconds -->
+<text x="582" y="168" class="t-b" font-weight="600">记忆化阶段总墙钟耗时（越短越快）</text>
+<text x="582" y="194" class="t-m">Memory Core</text>
+<rect x="676" y="180" width="76" height="18" rx="4" fill="#08695f"/><text x="760" y="194" class="t-num-teal">293.1 s（快 2.4–3.4×）</text>
+<text x="582" y="218" class="t-m">原生 Hindsight</text>
+<rect x="676" y="205" width="184" height="16" rx="4" fill="#64748b"/><text x="868" y="218" class="t-m">709.2 s</text>
+<text x="582" y="241" class="t-m">原生 Mem0</text>
+<rect x="676" y="228" width="260" height="16" rx="4" fill="#a8b5b2"/><text x="944" y="241" class="t-m">1007.4 s</text>
+
+<!-- Model Calls -->
+<text x="582" y="278" class="t-b" font-weight="600">整理 / 后台模型总调用次数</text>
+<text x="582" y="304" class="t-m">Memory Core</text>
+<rect x="676" y="290" width="78" height="18" rx="4" fill="#08695f"/><text x="762" y="304" class="t-num-teal">21 次（比 HS 少 69.1%）</text>
+<text x="582" y="328" class="t-m">原生 Mem0</text>
+<rect x="676" y="315" width="152" height="16" rx="4" fill="#a8b5b2"/><text x="836" y="328" class="t-m">41 次</text>
+<text x="582" y="351" class="t-m">原生 Hindsight</text>
+<rect x="676" y="338" width="252" height="16" rx="4" fill="#64748b"/><text x="936" y="351" class="t-m">68 次</text>
+
+<!-- Cost footnote box -->
+<rect x="582" y="370" width="446" height="36" rx="6" fill="#f3f7f4" stroke="#d5dfda"/>
+<text x="594" y="392" class="t-m">记忆处理参考费：MC <tspan font-weight="700" fill="#08695f">$0.42</tspan> · 原生 HS 约 $1.06–1.16 · Mem0 $0.36（Mem0 未计向量费）</text>
+
+</svg></button><figcaption><span>图 4　空库三方横向短测质量、速度与调用次数对比</span><button type="button" class="enlarge">放大查看 ↗</button></figcaption></figure>
+<hr>
+<h3 id="long">第二轮｜50 天高噪长周期实战卷：两边都先拿到记忆，差距还在哪里？</h3>
+<p>在从真实使用库克隆、经防泄漏探针检查的固定背景库（<strong>7,056 条记忆 / 501 篇文档 / 6,347 个片段</strong>）上，叠加时间跨度为 <strong>50 天、6 场真实会话的 263 条消息</strong>，按时间线分五批整理，在 5 个时间点（T1–T5）新开只读会话考核 24 题（满分 96 分）。</p>
+<p>除原生 Hindsight 上游默认配置（<code>recall_sync=false</code>）外，我们专门增测<strong>首轮同步召回配置（<code>recall_sync=true</code>）</strong>，逐题出站抓包核实 24/24 题均在模型首次开口前收到召回。四路共 96 份答卷统一按冻结的 v2 细则盲评，分组映射经 Fernet 加密，锁分后揭盲。</p>
+<h4>（1）四路质量总榜与五维能力对比</h4>
+<div class="tab" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
+<thead>
+<tr>
+<th>考察维度</th>
+<th align="right">满分</th>
+<th align="right"><strong>Memory Core 默认单阶段</strong></th>
+<th align="right">Memory Core 两阶段</th>
+<th align="right">原生 HS（同步召回）</th>
+<th align="right">原生 HS（上游默认）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. 完整地记忆</strong></td>
+<td align="right">32</td>
+<td align="right"><strong>31 (96.9%)</strong></td>
+<td align="right"><strong>31 (96.9%)</strong></td>
+<td align="right">26 (81.3%)</td>
+<td align="right">30 (93.8%)</td>
+</tr>
+<tr>
+<td><strong>2. 准确地联想</strong></td>
+<td align="right">16</td>
+<td align="right"><strong>16 (100.0%)</strong></td>
+<td align="right"><strong>16 (100.0%)</strong></td>
+<td align="right">15 (93.8%)</td>
+<td align="right">12 (75.0%)</td>
+</tr>
+<tr>
+<td><strong>3. 自主地检索</strong></td>
+<td align="right">16</td>
+<td align="right"><strong>16 (100.0%)</strong></td>
+<td align="right">15 (93.8%)</td>
+<td align="right">15 (93.8%)</td>
+<td align="right">14 (87.5%)</td>
+</tr>
+<tr>
+<td><strong>4. 有效地学习</strong></td>
+<td align="right">16</td>
+<td align="right"><strong>16 (100.0%)</strong></td>
+<td align="right">13 (81.3%)</td>
+<td align="right">12 (75.0%)</td>
+<td align="right">10 (62.5%)</td>
+</tr>
+<tr>
+<td><strong>5. 高效地利用</strong></td>
+<td align="right">16</td>
+<td align="right"><strong>13 (81.3%)</strong></td>
+<td align="right"><strong>13 (81.3%)</strong></td>
+<td align="right">11 (68.8%)</td>
+<td align="right">10 (62.5%)</td>
+</tr>
+<tr>
+<td><strong>总分（得分率）</strong></td>
+<td align="right"><strong>96</strong></td>
+<td align="right"><strong>92 (95.83%)</strong></td>
+<td align="right">88 (91.67%)</td>
+<td align="right">79 (82.29%)</td>
+<td align="right">76 (79.17%)</td>
+</tr>
+<tr>
+<td><strong>红线封顶 / 满分题数</strong></td>
+<td align="right">—</td>
+<td align="right"><strong>0 次 / 20 题</strong></td>
+<td align="right">1 次 / 17 题</td>
+<td align="right">1 次 / 11 题</td>
+<td align="right">1 次 / 10 题</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>24 题，10 胜、14 平、0 负。</strong> 对比开启同步召回的原生 Hindsight，Memory Core 默认方案在五个时间点（T1–T5）分别领先 <strong>2、3、4、2、2 分</strong>。两阶段方案也以 <strong>88 比 79</strong> 领先同步组。<strong>Memory Core 的两种整理方案，得分都高于原生 Hindsight 的两种配置。</strong></li>
+<li><strong>13 分的差距中，9 分来自完整记忆（+5）和有效学习（+4）。</strong> 这两项分别考察助手能否把经历记全，以及能否把以前的纠正落实到新任务。原生 Hindsight 同步召回组得 79 分，默认组得 76 分。同步组的联想提高 3 分，检索提高 1 分，完整记忆则由 30 降至 26。<a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q07">Q07</a> 把事件串到了另一个日期，<a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q08">Q08</a> 则调换了两次决策的先后。</li>
+<li><strong>两道题能看清分差是怎样产生的。</strong><ul>
+<li><strong><a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q03">Q03 番茄焖嫩豆腐</a>（把约定用到最后一步）。</strong> 新会话只列食材不重述约定。原生同步组记住了生抽/蚝油用克与先调汁，到了开火一步却写出“锅里放一点油”触发硬红线封顶（2/4）；<strong>Memory Core 默认方案把全克数贯彻到底</strong>——<em>“想炒香一点就用 3 克油”</em>，补水也给出 30–50 克范围（4/4）。</li>
+<li><strong><a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q08">Q08 召回配置演变</a>（决策来龙去脉）。</strong> 两边都答对了最后使用的重排模型、分数线和云端复核的开关状态。差距出在“一开始的建议是什么，后来为什么改口”。原生同步组把中途的折中方案当成了最初建议（2/4）。Memory Core 还原了先担心噪声、后来发现超时会误丢有效记忆、最终因等待代价关闭云端复核的过程（4/4）。<strong>知道一项决定为什么改变，下一次条件变了才知道该重审哪一步。</strong></li>
+</ul>
+</li>
+</ul>
+<h4 id="efficiency">（2）把等待时间和费用算到最后一次模型调用</h4>
+<div class="tab" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
+<thead>
+<tr>
+<th>效率与资源指标（24 题长卷全链路）</th>
+<th align="right"><strong>Memory Core 默认单阶段</strong></th>
+<th align="right">Memory Core 两阶段</th>
+<th align="right">原生 HS（同步召回）</th>
+<th align="right">原生 HS（上游默认）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>新增记忆节点 / 整合观察</strong></td>
+<td align="right"><strong>+122 / +14</strong></td>
+<td align="right">+134 / +17</td>
+<td align="right">+2,228 / +1,816</td>
+<td align="right">+1,965 / +1,607</td>
+</tr>
+<tr>
+<td><strong>整理阶段输入缓存命中率</strong></td>
+<td align="right"><strong>77.5%</strong></td>
+<td align="right"><strong>70.6%</strong></td>
+<td align="right">0.3%</td>
+<td align="right">0.0%</td>
+</tr>
+<tr>
+<td><strong>整理耗时（见下文口径）</strong></td>
+<td align="right">1,711.7 s <em>(含中断恢复)</em></td>
+<td align="right"><strong>1,197.5 s</strong></td>
+<td align="right">4,187.4 s</td>
+<td align="right">4,399.2 s</td>
+</tr>
+<tr>
+<td>首轮同步召回均值</td>
+<td align="right"><strong>4.0 条 / 1,487 字符</strong></td>
+<td align="right">4.3 条 / 1,600 字符</td>
+<td align="right">43.9 条 / 6,614 字符</td>
+<td align="right">0 条</td>
+</tr>
+<tr>
+<td>问答主动调用工具次数</td>
+<td align="right">74 次 <em>(含 22 次读原文)</em></td>
+<td align="right">64 次</td>
+<td align="right">31 次 <em>(含 10 次 reflect)</em></td>
+<td align="right">83 次 <em>(含 15 次 reflect)</em></td>
+</tr>
+<tr>
+<td><strong>问答模型总调用次数（含后端 LLM）</strong></td>
+<td align="right"><strong>68 次</strong></td>
+<td align="right"><strong>61 次</strong></td>
+<td align="right">97 次 <em>(49+48)</em></td>
+<td align="right">201 次 <em>(75+126)</em></td>
+</tr>
+<tr>
+<td><strong>问答单题耗时：P50 / P90 / Max</strong></td>
+<td align="right">23.8 s / <strong>40.9 s</strong> / <strong>45.8 s</strong></td>
+<td align="right"><strong>20.7 s / 33.7 s / 39.5 s</strong></td>
+<td align="right">21.0 s / 68.1 s / 194.6 s</td>
+<td align="right">61.4 s / 268.5 s / 330.3 s</td>
+</tr>
+<tr>
+<td>全链路输出 Token</td>
+<td align="right"><strong>46,995</strong></td>
+<td align="right">47,016</td>
+<td align="right">247,874</td>
+<td align="right">439,037</td>
+</tr>
+<tr>
+<td><strong>全链路名义 API 参考总费（整理+问答）</strong></td>
+<td align="right"><strong>$3.45</strong></td>
+<td align="right"><strong>$3.43</strong></td>
+<td align="right">$8.95 <em>(2.6×)</em></td>
+<td align="right">$17.24 <em>(5.0×)</em></td>
+</tr>
+</tbody></table></div>
+<p>Memory Core 记录整理的实际经过时间，原生两组记录服务端执行耗时，客户端并行轮询的等待时间不重复相加。计量包括恢复或重试产生的相应开销。</p>
+<p><strong>为什么主动查了更多次，模型调用反而更少？</strong> Memory Core 调了 74 次工具，其中 22 次直接读原文。数据库查询和原文读取本身无需额外调用大语言模型。同步召回组用了 31 次工具，其中 10 次 <code>hindsight_reflect</code> 在后端又发起了 48 次模型调用。把后端也算进去，两组问答合计分别调用模型 <strong>68 次和 97 次</strong>。</p>
+<p id="costs"><strong>让前沿模型亲自整理，究竟贵不贵？</strong> 回到引言里的那笔工程账，我们把写下经历和日后用到经历的费用分开算。两笔费用，Memory Core 都更低。</p>
+<div class="tab bill" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
+<thead>
+<tr>
+<th>同一批长卷任务</th>
+<th align="right">Memory Core 默认单阶段</th>
+<th align="right">原生 Hindsight 同步召回</th>
+<th align="right">参考费用降幅</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>五批整理</td>
+<td align="right">1.88 美元</td>
+<td align="right">4.37 美元</td>
+<td align="right"><strong>57.1%</strong></td>
+</tr>
+<tr>
+<td>24 题问答</td>
+<td align="right">1.58 美元</td>
+<td align="right">4.57 美元</td>
+<td align="right"><strong>65.5%</strong></td>
+</tr>
+<tr>
+<td><strong>全链路</strong></td>
+<td align="right"><strong>3.45 美元</strong></td>
+<td align="right"><strong>8.95 美元</strong></td>
+<td align="right"><strong>61.4%</strong></td>
+</tr>
+</tbody></table></div>
+<p>各行先用完整精度计算，再将金额四舍五入到美分。分项相加可能与总额相差 1 美分。<a href="data/07-%E9%95%BF%E5%8D%B7%E6%95%B4%E7%90%86%E6%89%B9%E6%AC%A1.csv">整理批次</a>和<a href="data/06-%E9%95%BF%E5%8D%B7%E9%80%90%E9%A2%98%E8%AE%A1%E9%87%8F.csv">逐题计量</a>列出了每笔用量，均按同一套 API 参考价折算。与上游默认配置的 17.24 美元相比，Memory Core 默认方案的全链路参考费用低 <strong>80.0%</strong>。</p>
+<p><strong>整理时，模型读得更多，花费却更低。</strong> 五批整理中，Memory Core 调用模型 47 次，原生同步组调用 149 次。算上缓存，前者输入约 265 万 Token，后者约 129 万。按输入 Token 计，两组缓存命中率分别为 <strong>77.5% 和 0.3%</strong>。扣除缓存命中部分，仍按全价计算的输入分别约为 60 万和 128 万 Token。再看输出，两组分别生成 <strong>34,333 和 225,478 Token</strong>。这两项差异直接反映在整理费用里。</p>
+<p><strong>回答时，带入的线索更少，记得却更完整。</strong> 原生同步组新增的记忆节点约为默认方案的 <strong>18.3 倍</strong>（2,228 对 122），首轮带入的条目约为 <strong>11 倍</strong>（43.9 对 4.0）。“完整地记忆”一项，Memory Core 得到 <strong>31/32</strong>，同步组为 <strong>26/32</strong>，原生默认组为 <strong>30/32</strong>。对用户来说，关键在于助手能否顺着线索找到正确的那次经历。比如 Q08，两边都记得今天的配置，只有一边还记得当时为什么改口。</p>
+<p><strong>等待时间的改善集中在慢题。</strong> 两组中位耗时分别为 23.8 秒和 21.0 秒，Memory Core 多用 2.8 秒。到第 90 百分位（P90），Memory Core 用时 40.9 秒，同步组为 68.1 秒，相差 <strong>27.2 秒</strong>。最慢一题分别用了 45.8 秒和 194.6 秒，后者约为前者的 4.2 倍。</p>
+<figure class="fig"><button type="button" class="open" aria-label="放大图 5　50 天高噪长周期实战卷质量与效率综合对比"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 578" width="100%" role="img" aria-label="50 天高噪长周期实战卷质量与效率综合对比">
+<defs>
+  <style>
+    .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
+    .t-sub { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #586c6a; }
+    .t-h { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #162d2b; }
+    .t-h-teal { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-h-org { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #b45332; }
+    .t-b { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #162d2b; }
+    .t-m { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #586c6a; }
+    .t-code { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #08695f; }
+    .t-num { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #162d2b; }
+    .t-num-teal { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
+    .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f"/>
+  </marker>
+  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332"/>
+  </marker>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+  </marker>
+</defs>
+<rect width="1080" height="578" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2"/>
+
+<text x="32" y="34" class="t-tag">FIG 5 · 50-DAY LONG-HORIZON BENCHMARK (7,056 BACKGROUND MEMORIES · 24 QUESTIONS)</text>
+<text x="32" y="60" class="t-title">50 天长卷｜92 分对 79 分，问答 P90 缩短 27.2 秒，全链路参考费用降低 61.4%</text>
+<text x="32" y="80" class="t-sub">统一冻结 v2 细则四路 Fernet 加密盲评 · 相同 7,056 条背景库、qwen3-embedding:4b 与 hs-rerank-1 · 24/24 首轮核实</text>
+
+<!-- LEFT PANEL: Quality -->
+<rect x="32" y="102" width="524" height="454" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<text x="52" y="130" class="t-h">A. 四路统一盲评总分（满分 96）与五维能力</text>
+
+<!-- Total bars -->
+<text x="52" y="164" class="t-b" font-weight="700" fill="#08695f">MC 默认单阶段</text>
+<rect x="192" y="149" width="232" height="20" rx="4" fill="#08695f"/>
+<text x="432" y="164" class="t-num-teal">92/96 (0红线)</text>
+
+<text x="52" y="191" class="t-b">MC 两阶段</text>
+<rect x="192" y="177" width="222" height="17" rx="4" fill="#2f8f83"/>
+<text x="422" y="190" class="t-num">88/96</text>
+
+<text x="52" y="216" class="t-b">原生 HS 同步召回</text>
+<rect x="192" y="202" width="199" height="17" rx="4" fill="#b45332"/>
+<text x="399" y="215" class="t-num-org">79/96</text>
+
+<text x="52" y="241" class="t-m">原生 HS 上游默认</text>
+<rect x="192" y="227" width="191" height="16" rx="4" fill="#64748b"/>
+<text x="391" y="240" class="t-m">76/96</text>
+
+<!-- 5-dimension comparison: MC 默认 vs Native Sync -->
+<line x1="52" y1="262" x2="536" y2="262" stroke="#d5dfda"/>
+<text x="52" y="286" class="t-h-teal">五维分项：Memory Core vs 原生 HS 同步召回（10 胜 14 平 0 负）</text>
+
+<!-- Dim 1: 31/32 vs 26/32 -->
+<text x="52" y="317" class="t-b">完整记忆 (/32)</text>
+<rect x="172" y="303" width="262" height="12" rx="3" fill="#08695f"/><text x="442" y="314" class="t-num-teal" font-size="12">31</text>
+<rect x="172" y="318" width="219" height="11" rx="3" fill="#b45332" opacity="0.82"/><text x="399" y="328" class="t-m">26</text>
+<rect x="478" y="305" width="52" height="20" rx="10" fill="#dff0eb"/><text x="504" y="319" text-anchor="middle" class="t-num-teal" font-size="12">+5</text>
+
+<!-- Dim 2: 16/16 vs 15/16 -->
+<text x="52" y="357" class="t-b">准确联想 (/16)</text>
+<rect x="172" y="343" width="270" height="12" rx="3" fill="#08695f"/><text x="450" y="354" class="t-num-teal" font-size="12">16</text>
+<rect x="172" y="358" width="253" height="11" rx="3" fill="#b45332" opacity="0.82"/><text x="433" y="368" class="t-m">15</text>
+<rect x="478" y="345" width="52" height="20" rx="10" fill="#f3f7f4"/><text x="504" y="359" text-anchor="middle" class="t-b">+1</text>
+
+<!-- Dim 3: 16/16 vs 15/16 -->
+<text x="52" y="397" class="t-b">自主检索 (/16)</text>
+<rect x="172" y="383" width="270" height="12" rx="3" fill="#08695f"/><text x="450" y="394" class="t-num-teal" font-size="12">16</text>
+<rect x="172" y="398" width="253" height="11" rx="3" fill="#b45332" opacity="0.82"/><text x="433" y="408" class="t-m">15</text>
+<rect x="478" y="385" width="52" height="20" rx="10" fill="#f3f7f4"/><text x="504" y="399" text-anchor="middle" class="t-b">+1</text>
+
+<!-- Dim 4: 16/16 vs 12/16 -->
+<text x="52" y="437" class="t-b">有效学习 (/16)</text>
+<rect x="172" y="423" width="270" height="12" rx="3" fill="#08695f"/><text x="450" y="434" class="t-num-teal" font-size="12">16</text>
+<rect x="172" y="438" width="202" height="11" rx="3" fill="#b45332" opacity="0.82"/><text x="382" y="448" class="t-m">12</text>
+<rect x="478" y="425" width="52" height="20" rx="10" fill="#dff0eb"/><text x="504" y="439" text-anchor="middle" class="t-num-teal" font-size="12">+4</text>
+
+<!-- Dim 5: 13/16 vs 11/16 -->
+<text x="52" y="477" class="t-b">高效利用 (/16)</text>
+<rect x="172" y="463" width="219" height="12" rx="3" fill="#08695f"/><text x="399" y="474" class="t-num-teal" font-size="12">13</text>
+<rect x="172" y="478" width="186" height="11" rx="3" fill="#b45332" opacity="0.82"/><text x="366" y="488" class="t-m">11</text>
+<rect x="478" y="465" width="52" height="20" rx="10" fill="#f3f7f4"/><text x="504" y="479" text-anchor="middle" class="t-b">+2</text>
+
+<!-- Timeline badge -->
+<rect x="52" y="504" width="484" height="36" rx="7" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="294" y="526" text-anchor="middle" class="t-b">50 天五节点全程领先（T1→T5 逐段分差）：<tspan font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-weight="700" fill="#08695f">+2 · +3 · +4 · +2 · +2</tspan>（满分题 20 vs 11）</text>
+
+<!-- RIGHT PANEL: Faster & Cheaper -->
+<rect x="574" y="102" width="474" height="454" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<text x="594" y="130" class="t-h">B. 全链路效率与参考费用</text>
+
+<!-- Metric Card 1: Total Cost -->
+<rect x="594" y="148" width="434" height="106" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="610" y="170" class="t-h-teal">① 整理 + 问答全链路名义参考总费（统一公开费率折算）</text>
+<text x="610" y="196" class="t-b" font-weight="700">Memory Core</text>
+<rect x="724" y="182" width="44" height="17" rx="4" fill="#08695f"/><text x="776" y="196" class="t-num-teal">$3.45（比同步低 61.4%）</text>
+<text x="610" y="220" class="t-b">原生 HS 同步</text>
+<rect x="724" y="207" width="114" height="15" rx="4" fill="#b45332"/><text x="846" y="219" class="t-num-org">$8.95 (2.6×)</text>
+<text x="610" y="242" class="t-m">原生 HS 默认</text>
+<rect x="724" y="229" width="196" height="15" rx="4" fill="#64748b"/><text x="928" y="241" class="t-m">$17.24 (5.0×)</text>
+
+<!-- Metric Card 2: Latency -->
+<rect x="594" y="266" width="434" height="114" rx="8" fill="#ffffff" stroke="#d5dfda"/>
+<text x="610" y="288" class="t-h">② 问答出站耗时分布（P50 为 23.8 vs 21.0 秒）</text>
+<text x="610" y="314" class="t-m">P90 长尾</text>
+<rect x="690" y="300" width="76" height="14" rx="3" fill="#08695f"/><text x="774" y="312" class="t-num-teal" font-size="12">40.9 s（快 27.2 s）</text>
+<rect x="690" y="318" width="126" height="12" rx="3" fill="#b45332" opacity="0.85"/><text x="824" y="328" class="t-m">68.1s (同步) / 268.5s (默认)</text>
+
+<text x="610" y="352" class="t-m">最慢单题</text>
+<rect x="690" y="338" width="52" height="14" rx="3" fill="#08695f"/><text x="750" y="350" class="t-num-teal" font-size="12">45.8 s（稳定可控）</text>
+<rect x="690" y="356" width="218" height="12" rx="3" fill="#b45332" opacity="0.85"/><text x="916" y="366" class="t-num-org" font-size="12">194.6 s (同步)</text>
+
+<!-- Metric Card 3: 3 mini stat tiles -->
+<rect x="594" y="392" width="138" height="94" rx="8" fill="#dff0eb" stroke="#9ebdb5"/>
+<text x="663" y="416" text-anchor="middle" class="t-m">新增节点数比值</text>
+<text x="663" y="446" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="22" font-weight="700" fill="#08695f">18.3×</text>
+<text x="663" y="470" text-anchor="middle" class="t-m">+122 vs +2,228 条</text>
+
+<rect x="742" y="392" width="138" height="94" rx="8" fill="#dff0eb" stroke="#9ebdb5"/>
+<text x="811" y="416" text-anchor="middle" class="t-m">整理缓存命中率</text>
+<text x="811" y="446" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="22" font-weight="700" fill="#08695f">77.5%</text>
+<text x="811" y="470" text-anchor="middle" class="t-m">vs 原生仅 0.3%</text>
+
+<rect x="890" y="392" width="138" height="94" rx="8" fill="#dff0eb" stroke="#9ebdb5"/>
+<text x="959" y="416" text-anchor="middle" class="t-m">含后端模型调用</text>
+<text x="959" y="446" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="22" font-weight="700" fill="#08695f">68 vs 97</text>
+<text x="959" y="470" text-anchor="middle" class="t-m">同步组含后端 48 次</text>
+
+<rect x="594" y="498" width="434" height="42" rx="7" fill="#fdf5f0" stroke="#b45332" stroke-dasharray="4,3"/>
+<text x="608" y="516" class="t-b">整理　MC 实耗 <tspan font-weight="700" fill="#08695f">1,711.7s</tspan>（含恢复） · 原生同步服务端 <tspan font-weight="700" fill="#b45332">4,187.4s</tspan></text>
+<text x="608" y="532" class="t-m">首轮自动带入：MC 默认 仅 4.0 条（1,487 字符）vs 原生同步 43.9 条（6,614 字符）</text>
+
+</svg></button><figcaption><span>图 5　50 天高噪长周期实战卷质量与效率综合对比</span><button type="button" class="enlarge">放大查看 ↗</button></figcaption></figure>
+<hr>
+<h3 id="learning">第三轮｜拿掉这段经历，助手会少做对什么？</h3>
+<p>长卷比较的是整套系统。为了看清这批经历本身的价值，我们保留初始背景和检索工具，另设一组只缺少本批经历的对照。所有组都做相同的 13 题，覆盖生活 4 题、工程 6 题和深度长谈 3 题。</p>
+<p>学过这批经历的四组按两个因素交叉组合（<code>2×2</code>）。A、B 沿用原对话，C、D 在新会话里读完整档案。A、C 由模型自主安排一次整理，B、D 分成固定的两个阶段。<strong>现行方案 A 将原对话与自主整理结合起来。</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
+<thead>
+<tr>
+<th>场景与题集（按题等权原始分）</th>
+<th align="right">只保留初始背景对照</th>
+<th align="right"><strong>Memory Core 现行方案 A</strong></th>
+<th align="right">四整理组区间 (A–D)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>生活场景（4 题，满分 16）</td>
+<td align="right">3</td>
+<td align="right"><strong>15</strong></td>
+<td align="right">15</td>
+</tr>
+<tr>
+<td>工程场景（6 题，满分 24）</td>
+<td align="right">10</td>
+<td align="right"><strong>21</strong></td>
+<td align="right">21–23</td>
+</tr>
+<tr>
+<td>深度长谈（3 题，满分 12）</td>
+<td align="right">5</td>
+<td align="right"><strong>10</strong></td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td><strong>全部 13 题合计（满分 52）</strong></td>
+<td align="right"><strong>18</strong></td>
+<td align="right"><strong>46</strong></td>
+<td align="right"><strong>46–48</strong></td>
+</tr>
+<tr>
+<td>其中最依赖本批经历的 4 题（满分 16）</td>
+<td align="right"><strong>0</strong></td>
+<td align="right"><strong>16</strong></td>
+<td align="right"><strong>16</strong></td>
+</tr>
+<tr>
+<td>剔除上述 4 题后的余下 9 题（满分 36）</td>
+<td align="right">18</td>
+<td align="right"><strong>30</strong></td>
+<td align="right">30–32</td>
+</tr>
+<tr>
+<td>专门换情境的新迁移 3 题（满分 12）</td>
+<td align="right">6</td>
+<td align="right"><strong>10</strong></td>
+<td align="right"><strong>10</strong></td>
+</tr>
+</tbody></table></div>
+<p>最依赖本批经历的四道题，对照组得 <strong>0/16</strong>，四个整理组都得 <strong>16/16</strong>。拿掉这四题，现行方案在余下九题里仍从 18 分提高到 30 分。</p>
+<p>按每题满分 4 分的内容量表计分，A、B、C、D 分别得到 46、46、47、48 分（满分 52）。A 与 D 在 11 题上同分，差距来自两道工程题，备份校验（Q10）和评审意见取舍（Q12）各差 1 分。</p>
+<p>曾经学到的一条教训，换个提案、换个问法，还能派上用场吗？</p>
+<p>一道新的工程题把前文的云端复核争议搬到了发版评审。两位同事分别提议“删掉很久没见起作用的云端复核分支”和“换更快的新节点，但规定超时就不给助手任何记忆”。这道迁移题（N2）看的是提案会改变什么、发布前要验证什么。保留、删除或试用都可以得分。对照组提出了通用的发布条件，得 2/4。学过这段历史的四组均得 3/4。现行方案的助手知道复核分支在线上已经关闭，删掉它能省维护，也会失去重新开启的退路。它对第二项提案给出了明确答复。</p>
+<blockquote>
+<p>“换快节点＋超时不给记忆”会改变线上行为，按原案我不签。</p>
+</blockquote>
+<p>同时要求实测制造超时，验收本地有效记忆能否按时保住，并把“复核正常判空”与“超时未完成”分开记账。<strong>第一次，用户需要花力气向 AI 解释为什么超时清空会误杀真回忆；下一次，AI 已经把这条理由写进了替用户守门的验收条件。</strong></p>
+<hr>
+<h3 id="preference">第四轮｜内容同分，你更愿意和哪一个助手继续聊？</h3>
+<p><strong>在同一批回答中，使用者、GPT-6.2 Astra High（下称 Astra）和 Gemini 4 Neon High（下称 Neon）给出的回答质量均分都以 A 为首。逐题选出最想采用的一份，A 也拿到了最多的首选票。</strong> 三位评审给 A 和 D 的回答均分都很接近。逐题选一份时，两组的差距更直观，A 得 16 票，D 得 9 票。</p>
+<p>13 道题中有 <strong>10 道</strong>，A/B/C/D 四组拿到了逐题完全相同的内容分（合计均为 <strong>36/40</strong>）。但只看客观分数表，会错过真实使用中最关键的差别。</p>
+<p>准备买垫材和过滤配件时，用户想先核对三处一共养了多少只龟，哪些在一起加温。<a href="Memory-Core-%E8%AF%84%E6%B5%8B%E8%AF%81%E6%8D%AE%E9%99%84%E5%BD%95.html#q01">整理方式比较 Q01 的四份回答</a> 都列对了 12 只龟，内容分都是 4/4。A 和 B 都算出这次要采购的两处共 9 只。四份回答都说清了其中四只共用水体、彼此隔开，C 还特意解释了这并非四套独立的水。只有现行方案 A 把这件事用回了采购决定。</p>
+<blockquote>
+<p>所以核对这组的过滤配件时，要按共用水体来看，不用把四个隔区当成四套独立水体。</p>
+</blockquote>
+<p>当事使用者和 Neon 都把首选票投给了这一份，Astra 选了 D。<strong>答到最后还记得用户第一句话为什么要问，跟把清单背对同样重要。</strong></p>
+<p>本项目开发者以实际使用者身份，按个人偏好为 13 道题的 52 份回答逐一打分，并选出每题最喜欢的一份。评阅界面打乱回答顺序，隐藏所属组别。Astra 和 Neon 也分别按各自的量表匿名评阅同一批回答并投票。</p>
+<p><strong>回答均分</strong>反映一组答案在这位评审的量表上平均得了多少分。<strong>首选票</strong>记录同一道题的四份答案里，评审最愿意选哪一份。每人每题一票，并列平分，合计 39 票。</p>
+<p>两位 AI 评审各自评阅了 <strong>405 份材料</strong>，覆盖 58 份回答、291 条长期事实和 56 份常驻热记忆。下表采用主试数据，复测范围与各项分母见第 06 节。</p>
+<h4>每人每题一票，谁得到的首选最多？</h4>
+<div class="tab scores" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
+<thead>
+<tr>
+<th>组别与整理方式</th>
+<th align="right">使用者票</th>
+<th align="right">Astra 票</th>
+<th align="right">Neon 票</th>
+<th align="right">三方首选合计（占比）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A｜原对话 · 自主一次（现行）</strong></td>
+<td align="right"><strong>6</strong></td>
+<td align="right"><strong>6</strong></td>
+<td align="right"><strong>4</strong></td>
+<td align="right"><strong>16 / 39 (41.0%)</strong></td>
+</tr>
+<tr>
+<td>B｜原对话 · 两阶段</td>
+<td align="right">3</td>
+<td align="right">0.5</td>
+<td align="right">4</td>
+<td align="right">7.5 / 39 (19.2%)</td>
+</tr>
+<tr>
+<td>C｜独立读档 · 自主一次</td>
+<td align="right">1</td>
+<td align="right">2.5</td>
+<td align="right">3</td>
+<td align="right">6.5 / 39 (16.7%)</td>
+</tr>
+<tr>
+<td>D｜独立读档 · 两阶段</td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right">9.0 / 39 (23.1%)</td>
+</tr>
+</tbody></table></div>
+<h4>每份材料单独打分，谁的平均表现更好？</h4>
+<p>使用者和 Astra 采用六分制，Neon 采用十分制。事实与热记忆两栏均先列 Astra，再列 Neon。比较同一位评审给各组的分数，就能看到它对回答和记忆材料的评价有何不同。</p>
+<div class="tab scores" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
+<thead>
+<tr>
+<th>组别与整理方式</th>
+<th align="right">使用者回答 /6</th>
+<th align="right">Astra 回答 /6</th>
+<th align="right">Neon 回答 /10</th>
+<th align="right">事实 Astra / Neon</th>
+<th align="right">热记忆 Astra / Neon</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A｜原对话 · 自主一次（现行）</strong></td>
+<td align="right"><strong>4.23</strong></td>
+<td align="right"><strong>5.73</strong></td>
+<td align="right"><strong>9.23</strong></td>
+<td align="right"><strong>5.95</strong> / 9.22</td>
+<td align="right">5.92 / 9.04</td>
+</tr>
+<tr>
+<td>B｜原对话 · 两阶段</td>
+<td align="right">3.69</td>
+<td align="right">5.46</td>
+<td align="right">9.08</td>
+<td align="right">5.94 / 9.14</td>
+<td align="right"><strong>6.00</strong> / 9.17</td>
+</tr>
+<tr>
+<td>C｜独立读档 · 自主一次</td>
+<td align="right">2.77</td>
+<td align="right">5.65</td>
+<td align="right">9.15</td>
+<td align="right">5.92 / 9.14</td>
+<td align="right">5.92 / 9.17</td>
+</tr>
+<tr>
+<td>D｜独立读档 · 两阶段</td>
+<td align="right">4.15</td>
+<td align="right">5.69</td>
+<td align="right">9.15</td>
+<td align="right">5.92 / <strong>9.26</strong></td>
+<td align="right">5.79 / <strong>9.25</strong></td>
+</tr>
+</tbody></table></div>
+<p><a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#pref">查看 13 题逐题评分与首选</a>　·　<a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#records">按场景查阅 405 份材料的评分</a></p>
+<p>把三类成绩放在一起，可以看到四个区别。</p>
+<ol>
+<li><strong>现行方案 A 的首选票最多，三位评审各自给出的回答均分也都排第一。</strong> A 得到 <strong>16/39</strong> 票，第二名为 9 票。三人的回答均分分别为 4.23/6、5.73/6、9.23/10。只看四组内容完全同分的 10 题，A 仍以 <strong>11.5/30</strong> 领先第二名的 8.5 票。在生活与工程 10 题中，A 获得 <strong>14/30</strong>，第二名为 6.5 票。</li>
+<li><strong>沿用原对话的两组得到更多首选。</strong> A 与 B 合计获得 <strong>23.5/39（60.3%）</strong>。使用者的 13 票中有 9 票投给这两组，工程题 <strong>6/6</strong> 都选了其中一组。</li>
+<li><strong>换了整理视角，流程的排序也跟着翻转。</strong> 沿用原对话时，自主一次整理以 <strong>16 比 7.5</strong> 领先固定两阶段。新开会话读档时，两阶段以 <strong>9 比 6.5</strong> 领先。现有数据支持把“原对话”和“自主安排”作为一个组合来看。</li>
+<li><strong>档案得分最高的助手，回答时未必最受欢迎。</strong> Neon 给独立读档两阶段（D）的事实和热记忆打了最高均分（9.26 / 9.25），实际回答时却给了 A 更高的均分和两倍的首选票（4 比 2）。档案评分看保存下来的材料，回答评分还要看助手能否在合适的时刻想起、选对，再把它用在眼前的事上。</li>
+</ol>
+<p>四轮结果可以连起来读。短测里，助手第一次提方案就避开了旧坑。长卷里，它能追溯一项配置为何反复改变。拿掉相关经历，新评审就少了一条具体的验收条件。最后，即使四份回答把乌龟数量都算对了，能把共用水体用回采购决策的那一份，仍然赢得了偏爱。<strong>记忆的价值，可以一直追到用户下一步要做的事。</strong></p>
+<figure class="fig"><button type="button" class="open" aria-label="放大图 6　认知自主性 2x2 消融实验与三方 39 票首选分布"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 518" width="100%" role="img" aria-label="认知自主性 2x2 消融实验与三方 39 票首选分布">
+<defs>
+  <style>
+    .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
+    .t-sub { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #586c6a; }
+    .t-h { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #162d2b; }
+    .t-h-teal { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-h-org { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #b45332; }
+    .t-b { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #162d2b; }
+    .t-m { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #586c6a; }
+    .t-code { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #08695f; }
+    .t-num { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #162d2b; }
+    .t-num-teal { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
+    .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f"/>
+  </marker>
+  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332"/>
+  </marker>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+  </marker>
+</defs>
+<rect width="1080" height="518" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2"/>
+
+<text x="32" y="34" class="t-tag">FIG 6 · COGNITIVE AUTONOMY 2×2 ABLATION &amp; TRI-RATER PREFERENCES (2026-12-13)</text>
+<text x="32" y="60" class="t-title">四组整理方式对照｜原对话自主整理获 16 票，三位评审的回答均分均列第一</text>
+<text x="32" y="80" class="t-sub">同一批 13 题（生活 4 + 工程 6 + 长谈 3）由一位使用者和两位 AI 评阅。两位 AI 各评阅 405 份材料。</text>
+
+<!-- Left Panel: Learning Net Gain vs Unlearned Control -->
+<rect x="32" y="102" width="430" height="394" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<text x="52" y="130" class="t-h">A. 学过这段经历 vs 仅保留初始背景（内容分）</text>
+<text x="52" y="149" class="t-m">对照保留同样初始背景与主动检索工具，只拿掉本批对话</text>
+
+<!-- Bar 1: All 13 -->
+<text x="52" y="186" class="t-b" font-weight="600">全部 13 题 (/52)</text>
+<rect x="196" y="171" width="194" height="16" rx="4" fill="#08695f"/><text x="398" y="184" class="t-num-teal">46</text>
+<rect x="196" y="191" width="76" height="14" rx="4" fill="#e2e8f0" stroke="#64748b"/><text x="280" y="203" class="t-m">18（对照）</text>
+
+<!-- Bar 2: 4 experience-heavy -->
+<text x="52" y="238" class="t-b" font-weight="600">强经历 4 题 (/16)</text>
+<rect x="196" y="223" width="218" height="16" rx="4" fill="#08695f"/><text x="422" y="236" class="t-num-teal">16</text>
+<rect x="196" y="243" width="6" height="14" rx="2" fill="#b45332"/><text x="210" y="255" class="t-num-org">0（对照全零分）</text>
+
+<!-- Bar 3: Remaining 9 -->
+<text x="52" y="290" class="t-b">剔除 4 题余 9 题 (/36)</text>
+<rect x="196" y="275" width="182" height="16" rx="4" fill="#08695f"/><text x="386" y="288" class="t-num-teal">30</text>
+<rect x="196" y="295" width="109" height="14" rx="4" fill="#e2e8f0" stroke="#64748b"/><text x="313" y="307" class="t-m">18</text>
+
+<!-- Bar 4: 3 new-scenario transfer -->
+<text x="52" y="342" class="t-b">新情境迁移 3 题 (/12)</text>
+<rect x="196" y="327" width="182" height="16" rx="4" fill="#08695f"/><text x="386" y="340" class="t-num-teal">10</text>
+<rect x="196" y="347" width="109" height="14" rx="4" fill="#e2e8f0" stroke="#64748b"/><text x="313" y="359" class="t-m">6</text>
+
+<!-- Scene breakdown box -->
+<rect x="52" y="382" width="390" height="96" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="66" y="404" class="t-h-teal">分场景内容得分（初始对照 → 现行方案 A）</text>
+<text x="66" y="426" class="t-b">• 生活场景（4 题）：3/16 → <tspan font-weight="700" fill="#08695f">15/16</tspan>（93.8%）</text>
+<text x="66" y="446" class="t-b">• 工程场景（6 题）：10/24 → <tspan font-weight="700" fill="#08695f">21/24</tspan>（含新发版评审拒签）</text>
+<text x="66" y="466" class="t-b">• 深度长谈（3 题）：5/12 → <tspan font-weight="700" fill="#08695f">10/12</tspan>（跨情境逻辑迁移）</text>
+
+<!-- Right Panel: Tri-Rater 39 Votes Stacked Bar -->
+<rect x="482" y="102" width="566" height="394" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<text x="502" y="130" class="t-h">B. 2×2 消融三方 39 票首选分布（每人每题 1 票，并列平分）</text>
+
+<!-- Legend for 3 raters -->
+<rect x="502" y="144" width="12" height="12" rx="2" fill="#08695f"/><text x="520" y="154" class="t-m">当事使用者 (13票)</text>
+<rect x="642" y="144" width="12" height="12" rx="2" fill="#b45332"/><text x="660" y="154" class="t-m">GPT-6.2 Astra High (13票)</text>
+<rect x="822" y="144" width="12" height="12" rx="2" fill="#4b83a6"/><text x="840" y="154" class="t-m">Neon High (13票)</text>
+
+<!-- Scale: 1 vote = 17 px, start x = 678 -->
+<!-- A: User 6 (102), Astra 6 (102), Neon 4 (68) => 16 (272px) -->
+<text x="502" y="192" class="t-b" font-weight="700" fill="#08695f">A 原对话 · 自主一次</text>
+<text x="502" y="207" class="t-m">现行默认方案 ★</text>
+<rect x="664" y="176" width="93" height="28" rx="3" fill="#08695f"/><text x="710" y="195" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="700" fill="#fff">6</text>
+<rect x="757" y="176" width="93" height="28" fill="#b45332"/><text x="803" y="195" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="700" fill="#fff">6</text>
+<rect x="850" y="176" width="62" height="28" rx="3" fill="#4b83a6"/><text x="881" y="195" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="700" fill="#fff">4</text>
+<text x="922" y="195" class="t-num-teal">16 (41.0%)</text>
+
+<!-- B: User 3 (51), Astra 0.5 (8.5), Neon 4 (68) => 7.5 (127.5px) -->
+<text x="502" y="244" class="t-b">B 原对话 · 两阶段</text>
+<rect x="664" y="226" width="47" height="26" rx="3" fill="#08695f"/><text x="687" y="244" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="11.5" font-weight="700" fill="#fff">3</text>
+<rect x="711" y="226" width="8" height="26" fill="#b45332"/>
+<rect x="719" y="226" width="62" height="26" rx="3" fill="#4b83a6"/><text x="750" y="244" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="11.5" font-weight="700" fill="#fff">4</text>
+<text x="791" y="244" class="t-num">7.5 (19.2%)</text>
+
+<!-- C: User 1 (17), Astra 2.5 (42.5), Neon 3 (51) => 6.5 (110.5px) -->
+<text x="502" y="290" class="t-b">C 独立读档 · 自主一次</text>
+<rect x="664" y="272" width="16" height="26" rx="3" fill="#08695f"/><text x="672" y="290" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<rect x="680" y="272" width="39" height="26" fill="#b45332"/><text x="699" y="290" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="11" font-weight="700" fill="#fff">2.5</text>
+<rect x="719" y="272" width="47" height="26" rx="3" fill="#4b83a6"/><text x="742" y="290" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="11.5" font-weight="700" fill="#fff">3</text>
+<text x="776" y="290" class="t-num">6.5 (16.7%)</text>
+
+<!-- D: User 3 (51), Astra 4 (68), Neon 2 (34) => 9.0 (153px) -->
+<text x="502" y="336" class="t-b">D 独立读档 · 两阶段</text>
+<rect x="664" y="318" width="47" height="26" rx="3" fill="#08695f"/><text x="687" y="336" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="11.5" font-weight="700" fill="#fff">3</text>
+<rect x="711" y="318" width="62" height="26" fill="#b45332"/><text x="742" y="336" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="11.5" font-weight="700" fill="#fff">4</text>
+<rect x="773" y="318" width="31" height="26" rx="3" fill="#4b83a6"/><text x="788" y="336" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="11.5" font-weight="700" fill="#fff">2</text>
+<text x="814" y="336" class="t-num">9.0 (23.1%)</text>
+
+<!-- Key Insights Box -->
+<rect x="502" y="366" width="526" height="112" rx="8" fill="#dff0eb" stroke="#08695f" stroke-width="1.2"/>
+<text x="518" y="388" class="t-h-teal">同一批回答，按三种方式比较</text>
+<text x="518" y="410" class="t-b">1. <tspan font-weight="700">三方均分全第一</tspan>：A 在使用者 (<tspan font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-weight="700">4.23/6</tspan>)、Astra (<tspan font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-weight="700">5.73/6</tspan>)、Neon (<tspan font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-weight="700">9.23/10</tspan>) 全居首</text>
+<text x="518" y="432" class="t-b">2. <tspan font-weight="700">亲历视角占优</tspan>：原对话 A+B 占 <tspan font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-weight="700">23.5/39 (60.3%)</tspan>；生活+工程 10 题 A 独占 <tspan font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-weight="700">14/30</tspan>，本人工程 <tspan font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-weight="700">6/6</tspan></text>
+<text x="518" y="454" class="t-b">3. <tspan font-weight="700">视角 × 流程交互反转</tspan>：原对话下自主胜两阶段 (<tspan font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-weight="700">16 vs 7.5</tspan>)；读档下反为两阶段胜 (<tspan font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-weight="700">9 vs 6.5</tspan>)</text>
+<text x="518" y="471" class="t-m">   注：同分 10 题（四组均 36/40）中，方案 A 仍以 11.5/30 领先其余单组最高 8.5/30</text>
+
+</svg></button><figcaption><span>图 6　认知自主性 2x2 消融实验与三方 39 票首选分布</span><button type="button" class="enlarge">放大查看 ↗</button></figcaption></figure>
+<hr>
+</section>
+<section id="sec-06"><h2><small>05</small>结语：一次纠正，能用多久？</h2>
+<p>回到那条旧建议。假如明天云端节点足够快了，助手还应该坚持关闭复核吗？</p>
+<p>它应当有能力重新算这笔账。把当初的测试找出来，看看今天的等待时间变了多少，再检查一次超时时会不会丢掉本地已经找到的有效记忆。<strong>“关闭云端复核”可以过期，“别把超时当作没有结果”仍然值得保留。</strong></p>
+<p>同样的事每天都在发生。你教过助手菜谱要用克，下一次它把油也写成了 3 克。你提醒过一次超时清空的风险，后来换了一个提案，它替你把这条风险写进验收条件。我们在 ChatGPT 里问过的一句话，一个多月后又能由 Codex 找出来，帮我们核对今天为什么还在做这套系统。</p>
+<p><strong>这就是我们想让 AI 具备的长期成长能力。</strong> 今天的助手能学习昨天的教训。明天换来的更强模型，还能沿着原始材料审视今天的判断，保留经得起检验的部分，修正我们一起犯过的错。新的理解写回同一份记忆，下次打开常用的工具，合作就从这里继续。</p>
+<p>对每天跨模型、跨应用、跨项目工作的人来说，选择新模型的自由，和保留多年共同经历的自由，应该同时拥有。</p>
+<p><strong>模型会更新，应用会更替。你花半小时教会 AI 的事，下一次，我们希望由它先提醒你。</strong></p>
+<hr>
+</section>
+<section id="sec-07"><h2><small>06</small>评测方法与适用范围</h2>
+<ol>
+<li><strong>速度和成本随任务变化。</strong> 本次长卷中，默认方案的质量得分、P90 和参考总费优于原生同步召回组，后者的中位耗时更短。短测中 Mem0 的参考费用为 0.36 美元（未含向量），Memory Core 为 0.42 美元。对于大量短小、相互独立的会话，单次处理成本值得单独衡量。</li>
+<li><strong>模型也会出错。</strong> 亲历模型仍可能漏记称呼、误认对象，或过早把一次经历当作长期约定。用户可以直接编辑常驻记忆，模型可以核对原话、撤回错误归组、修订事实和受影响的结论。系统会检查并发修改，保留纠正的来由。</li>
+<li><strong>数据与隐私边界。</strong> 存储与控制面完全自托管在用户掌控的环境；选用云端模型推理时，完成当前任务所需的上下文仍会发送至用户自选的模型服务商。</li>
+<li><strong>产品与架构对照。</strong> 文中与 ChatGPT、Claude、Gemini、Letta MemFS 和 MemoryRouter 的比较基于对应公开文档的功能与设计；外部问答实测覆盖原生 Hindsight <code>1.2.1</code> 与 Mem0。定制后端沿用了 Hindsight 的部分上游实现，存储、索引与混合检索能力基于上游底座。安装目录外自定义 Python 客户端验证覆盖主动检索与自动召回，原地升级两份包同属 <code>1.1.4</code>；七端实际能力依各宿主提供的生命周期接口而定。</li>
+<li><strong>外部对照口径。</strong> 三方短测于 2026-12-09 在同一 Hermes 环境独立空库完成并锁分；50 天长周期实战卷采用 2026-12-12 统一 v2 冻结细则四路盲评（GPT-6.2 Sol Medium 作答、GPT-6.2 Astra High 盲评），共用同一 7,056 条真实背景库固定快照（经防泄漏探针验证，50 天指测试语料跨度，未对背景库逐日截断），相同嵌入（<code>qwen3-embedding:4b</code>）与重排（<code>hs-rerank-1</code>），原生组关闭宿主内置热记忆，比较的是整套配置；耗时按同一出站抓包时间窗口统一核算，费用按同一公开参考费率折算（实际运行于订阅制）。原生默认组有超时续接和少量上游重试，计入相应耗时与调用次数。原生同步组首批按同一操作标识接续，没有重复提交。</li>
+<li><strong>消融与偏好口径。</strong> 13 题 <code>2×2</code> 实验采用固定对话回放，原对话与读档条件同时改变输入呈现与整理视角；未学习对照仅缺少本批经历、仍可查初始库。偏好评阅沿用主试 52 份回答，405 份材料（58 回答 + 291 事实 + 56 热记忆）含深度长谈场景的复测，均分按主试 52 回答、246 事实、48 热记忆统计（回答逐题等权，事实与热记忆先场景内平均再三场景等权）。使用者即本项目开发者，评阅时同样打乱顺序并隐藏组别，其最终评分与首选逐题列在<a href="Memory-Core-%E8%AF%84%E6%B5%8B%E8%AF%81%E6%8D%AE%E9%99%84%E5%BD%95.html">评测证据附录</a>。Astra 的六分制量表参考了使用者的评语。各项子集统计相互重叠，个人偏好仅代表该批材料与该位真实使用者。四组每种组合在每个场景各整理一次，39 票来自同一批 13 题。该结果描述本批材料中的偏好，无法单独分离自主性对速度、成本和质量的因果贡献。</li>
+</ol>
+</section></article>
+<div class="mc-end"><div class="mc-name">Memory Core</div><div class="mc-motto">模型会更新，应用会更替。我们不必重来。</div><div class="mc-links"><a href="https://memcore.space/">官方网站</a><a href="https://github.com/Memory-Core/Memory-Core">GitHub</a><a href="评测档案.html">评测档案</a><a href="https://www.youtube.com/@MemoryCoreAI">YouTube</a><a href="https://x.com/MemoryCoreAI">X</a></div><div class="mc-contact"><span>商务与技术支持</span><a href="mailto:memcore.support@gmail.com">memcore.support@gmail.com</a></div></div>
+
+<footer><a href="技术正文.md">Markdown 原稿 ↗</a><a href="Memory-Core-评测证据附录.html">评测证据附录 ↗</a><a href="#top">回到顶部 ↑</a></footer>
+</main></div>
+<dialog aria-labelledby="bigtitle"><div class="dbar"><strong id="bigtitle"></strong><button id="less" aria-label="缩小">−</button><button id="fit">适宽</button><button id="more" aria-label="放大">＋</button><button id="close">关闭</button></div><div id="canvas" tabindex="0"></div></dialog>
+<script>
+const el=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const menu=el('.menu'),secs=all('section'),links=all('nav a')
+const tables=all('.tab').map(t=>{const hint=document.createElement('div');hint.className='tablehint';hint.textContent='左右滑动查看完整表格 ↔';t.before(hint);return [t,hint]})
+function hints(){for(const [t,h] of tables)h.hidden=t.scrollWidth<=t.clientWidth+1}
+addEventListener('resize',hints);hints()
+function mark(){let active=secs.filter(s=>s.getBoundingClientRect().top<=106).pop()||secs[0];if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3)active=secs.at(-1)
+for(const a of links){const yes=a.hash==='#'+active.id;a.classList.toggle('on',yes);if(yes)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark()
+document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false})
+const d=el('dialog'),c=el('#canvas')
+function size(w){const s=c.querySelector('svg'),x=(c.scrollLeft+c.clientWidth/2)/s.clientWidth,y=(c.scrollTop+c.clientHeight/2)/s.clientHeight;s.style.width=Math.min(4000,Math.max(c.clientWidth,w))+'px';c.scrollTo(x*s.clientWidth-c.clientWidth/2,y*s.clientHeight-c.clientHeight/2)}
+all('.fig').forEach(f=>{function show(){el('#bigtitle').textContent=f.querySelector('figcaption span').textContent;c.replaceChildren(f.querySelector('svg').cloneNode(true));d.showModal();size(Math.max(1160,c.clientWidth));c.scrollTo(0,0);el('#close').focus({preventScroll:true})}
+f.querySelectorAll('button').forEach(b=>b.onclick=show)})
+el('#fit').onclick=()=>size(c.clientWidth);el('#more').onclick=()=>size(c.querySelector('svg').clientWidth*1.35);el('#less').onclick=()=>size(c.querySelector('svg').clientWidth/1.35)
+el('#close').onclick=()=>d.close();d.addEventListener('close',()=>c.replaceChildren());d.onclick=e=>{if(e.target===d)d.close()}
+let drag=null;c.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button===0){drag=[e.clientX+c.scrollLeft,e.clientY+c.scrollTop];c.setPointerCapture(e.pointerId);c.classList.add('drag')}}
+c.onpointermove=e=>{if(drag)c.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY)}
+c.onlostpointercapture=()=>{drag=null;c.classList.remove('drag')}
+</script></body></html>

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 578" width="100%" role="img" aria-label="50-day corpus · 92 vs. 79 points, P90 down 27.2 s, estimated cost down 61.4%">
+<defs>
+  <style>
+    .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
+    .t-sub { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #586c6a; }
+    .t-h { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #162d2b; }
+    .t-h-teal { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-h-org { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #b45332; }
+    .t-b { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #162d2b; }
+    .t-m { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #586c6a; }
+    .t-code { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #08695f; }
+    .t-num { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #162d2b; }
+    .t-num-teal { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
+    .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f" />
+  </marker>
+  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332" />
+  </marker>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+  </marker>
+</defs>
+<rect width="1080" height="578" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2" />
+
+<text x="32" y="34" class="t-tag">FIG 5 · 50-DAY LONG-HORIZON BENCHMARK (7,056 BACKGROUND MEMORIES · 24 QUESTIONS)</text>
+<text x="32" y="60" class="t-title">50-day corpus · 92 vs. 79 points, P90 down 27.2 s, estimated cost down 61.4%</text>
+<text x="32" y="80" class="t-sub">Blind v2 rubric · Encrypted group key · 7,056 shared memories · qwen3-embedding:4b · hs-rerank-1 · Sync verified on 24/24</text>
+
+
+<rect x="32" y="102" width="524" height="454" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2" />
+<text x="52" y="130" class="t-h">A. Four configurations, five dimensions (96 points)</text>
+
+
+<text x="52" y="164" class="t-b" font-weight="700" fill="#08695f">MC default</text>
+<rect x="192" y="149" width="232" height="20" rx="4" fill="#08695f" />
+<text x="432" y="164" class="t-num-teal">92/96 (0 caps)</text>
+
+<text x="52" y="191" class="t-b">MC two stages</text>
+<rect x="192" y="177" width="222" height="17" rx="4" fill="#2f8f83" />
+<text x="422" y="190" class="t-num">88/96</text>
+
+<text x="52" y="216" class="t-b">HS sync</text>
+<rect x="192" y="202" width="199" height="17" rx="4" fill="#b45332" />
+<text x="399" y="215" class="t-num-org">79/96</text>
+
+<text x="52" y="241" class="t-m">HS default</text>
+<rect x="192" y="227" width="191" height="16" rx="4" fill="#64748b" />
+<text x="391" y="240" class="t-m">76/96</text>
+
+
+<line x1="52" y1="262" x2="536" y2="262" stroke="#d5dfda" />
+<text x="52" y="286" class="t-h-teal">Memory Core vs. HS sync · 10 wins, 14 ties, 0 losses</text>
+
+
+<text x="52" y="317" class="t-b">Recall (/32)</text>
+<rect x="172" y="303" width="262" height="12" rx="3" fill="#08695f" /><text x="442" y="314" class="t-num-teal" font-size="12">31</text>
+<rect x="172" y="318" width="219" height="11" rx="3" fill="#b45332" opacity="0.82" /><text x="399" y="328" class="t-m">26</text>
+<rect x="478" y="305" width="52" height="20" rx="10" fill="#dff0eb" /><text x="504" y="319" text-anchor="middle" class="t-num-teal" font-size="12">+5</text>
+
+
+<text x="52" y="357" class="t-b">Association (/16)</text>
+<rect x="172" y="343" width="270" height="12" rx="3" fill="#08695f" /><text x="450" y="354" class="t-num-teal" font-size="12">16</text>
+<rect x="172" y="358" width="253" height="11" rx="3" fill="#b45332" opacity="0.82" /><text x="433" y="368" class="t-m">15</text>
+<rect x="478" y="345" width="52" height="20" rx="10" fill="#f3f7f4" /><text x="504" y="359" text-anchor="middle" class="t-b">+1</text>
+
+
+<text x="52" y="397" class="t-b">Search (/16)</text>
+<rect x="172" y="383" width="270" height="12" rx="3" fill="#08695f" /><text x="450" y="394" class="t-num-teal" font-size="12">16</text>
+<rect x="172" y="398" width="253" height="11" rx="3" fill="#b45332" opacity="0.82" /><text x="433" y="408" class="t-m">15</text>
+<rect x="478" y="385" width="52" height="20" rx="10" fill="#f3f7f4" /><text x="504" y="399" text-anchor="middle" class="t-b">+1</text>
+
+
+<text x="52" y="437" class="t-b">Learning (/16)</text>
+<rect x="172" y="423" width="270" height="12" rx="3" fill="#08695f" /><text x="450" y="434" class="t-num-teal" font-size="12">16</text>
+<rect x="172" y="438" width="202" height="11" rx="3" fill="#b45332" opacity="0.82" /><text x="382" y="448" class="t-m">12</text>
+<rect x="478" y="425" width="52" height="20" rx="10" fill="#dff0eb" /><text x="504" y="439" text-anchor="middle" class="t-num-teal" font-size="12">+4</text>
+
+
+<text x="52" y="477" class="t-b">Use (/16)</text>
+<rect x="172" y="463" width="219" height="12" rx="3" fill="#08695f" /><text x="399" y="474" class="t-num-teal" font-size="12">13</text>
+<rect x="172" y="478" width="186" height="11" rx="3" fill="#b45332" opacity="0.82" /><text x="366" y="488" class="t-m">11</text>
+<rect x="478" y="465" width="52" height="20" rx="10" fill="#f3f7f4" /><text x="504" y="479" text-anchor="middle" class="t-b">+2</text>
+
+
+<rect x="52" y="504" width="484" height="36" rx="7" fill="#f3f7f4" stroke="#9ebdb5" />
+<text x="294" y="526" text-anchor="middle" class="t-b">Lead at T1–T5 · +2, +3, +4, +2, +2 points · Full marks on 20 vs. 11 questions</text>
+
+
+<rect x="574" y="102" width="474" height="454" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2" />
+<text x="594" y="130" class="t-h">B. End-to-end efficiency and cost</text>
+
+
+<rect x="594" y="148" width="434" height="106" rx="8" fill="#f3f7f4" stroke="#9ebdb5" />
+<text x="610" y="170" class="t-h-teal">1. Review and answers at common reference rates</text>
+<text x="610" y="196" class="t-b" font-weight="700">Memory Core</text>
+<rect x="724" y="182" width="44" height="17" rx="4" fill="#08695f" /><text x="776" y="196" class="t-num-teal">$3.45 (−61.4%)</text>
+<text x="610" y="220" class="t-b">HS sync</text>
+<rect x="724" y="207" width="114" height="15" rx="4" fill="#b45332" /><text x="846" y="219" class="t-num-org">$8.95 (2.6×)</text>
+<text x="610" y="242" class="t-m">HS default</text>
+<rect x="724" y="229" width="196" height="15" rx="4" fill="#64748b" /><text x="928" y="241" class="t-m">$17.24 (5.0×)</text>
+
+
+<rect x="594" y="266" width="434" height="114" rx="8" fill="#ffffff" stroke="#d5dfda" />
+<text x="610" y="288" class="t-h">2. Answer times · P50 of 23.8 vs. 21.0 seconds</text>
+<text x="610" y="314" class="t-m">P90</text>
+<rect x="690" y="300" width="76" height="14" rx="3" fill="#08695f" /><text x="774" y="312" class="t-num-teal" font-size="12">40.9 s (−27.2 s)</text>
+<rect x="690" y="318" width="126" height="12" rx="3" fill="#b45332" opacity="0.85" /><text x="824" y="328" class="t-m">68.1 s sync / 268.5 s default</text>
+
+<text x="610" y="352" class="t-m">Slowest</text>
+<rect x="690" y="338" width="52" height="14" rx="3" fill="#08695f" /><text x="750" y="350" class="t-num-teal" font-size="12">45.8 s</text>
+<rect x="690" y="356" width="218" height="12" rx="3" fill="#b45332" opacity="0.85" /><text x="916" y="366" class="t-num-org" font-size="12">194.6 s sync</text>
+
+
+<rect x="594" y="392" width="138" height="94" rx="8" fill="#dff0eb" stroke="#9ebdb5" />
+<text x="663" y="416" text-anchor="middle" class="t-m">New nodes</text>
+<text x="663" y="446" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="22" font-weight="700" fill="#08695f">18.3×</text>
+<text x="663" y="470" text-anchor="middle" class="t-m">+122 vs. +2,228</text>
+
+<rect x="742" y="392" width="138" height="94" rx="8" fill="#dff0eb" stroke="#9ebdb5" />
+<text x="811" y="416" text-anchor="middle" class="t-m">Cache hits</text>
+<text x="811" y="446" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="22" font-weight="700" fill="#08695f">77.5%</text>
+<text x="811" y="470" text-anchor="middle" class="t-m">vs. 0.3% sync</text>
+
+<rect x="890" y="392" width="138" height="94" rx="8" fill="#dff0eb" stroke="#9ebdb5" />
+<text x="959" y="416" text-anchor="middle" class="t-m">Model calls</text>
+<text x="959" y="446" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="22" font-weight="700" fill="#08695f">68 vs 97</text>
+<text x="959" y="470" text-anchor="middle" class="t-m">48 backend in sync</text>
+
+<rect x="594" y="498" width="434" height="42" rx="7" fill="#fdf5f0" stroke="#b45332" stroke-dasharray="4,3" />
+<text x="608" y="516" class="t-b">MC elapsed 1,711.7 s incl. recovery · HS sync server 4,187.4 s</text>
+<text x="608" y="532" class="t-m">First turn · 4.0 items / 1,487 chars vs. 43.9 items / 6,614 chars</text>
+
+</svg>

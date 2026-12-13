@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 534" width="100%" role="img" aria-label="如何修正受影响的判断，如何在整理中断后恢复">
+<defs>
+  <style>
+    .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
+    .t-sub { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #586c6a; }
+    .t-h { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #162d2b; }
+    .t-h-teal { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-h-org { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #b45332; }
+    .t-b { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #162d2b; }
+    .t-m { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #586c6a; }
+    .t-code { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #08695f; }
+    .t-num { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #162d2b; }
+    .t-num-teal { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
+    .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f"/>
+  </marker>
+  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332"/>
+  </marker>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+  </marker>
+</defs>
+<rect width="1080" height="534" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2"/>
+
+<text x="32" y="34" class="t-tag">FIG 2 · EVOLUTION &amp; RELIABILITY</text>
+<text x="32" y="60" class="t-title">事实变了，哪些判断还成立？</text>
+<text x="32" y="80" class="t-sub">纠正一次误解，既要找到它影响过的判断，也要保住仍然有用的经验。</text>
+
+
+<rect x="32" y="100" width="522" height="410" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<text x="50" y="128" class="t-h-teal">A. 一条更正，会影响哪些决定？</text>
+<text x="50" y="147" class="t-m">以“这周先别发版”为例</text>
+
+
+<rect x="50" y="164" width="224" height="54" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="62" y="185" class="t-h">用户的原话</text>
+<text x="62" y="205" class="t-code" font-size="10.8">“这周先别发版”</text>
+
+<line x1="274" y1="191" x2="304" y2="191" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+<rect x="306" y="164" width="230" height="54" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="318" y="185" class="t-h">助手的误解</text>
+<text x="318" y="205" class="t-code">“项目暂停发布”</text>
+
+<line x1="421" y1="218" x2="421" y2="246" stroke="#b45332" stroke-width="1.8" marker-end="url(#arr-org)"/>
+
+
+<rect x="50" y="248" width="486" height="72" rx="8" fill="#f8e7df" stroke="#b45332" stroke-width="1.5"/>
+<text x="66" y="271" class="t-h-org">还有一条判断也依赖这次误解</text>
+<text x="66" y="291" class="t-b">“发版前检查可以往后放。”原话真的支持这个结论吗？</text>
+<text x="66" y="309" class="t-m">模型复核依据，系统保护同时发生在另一端的修改。</text>
+
+<path d="M126 346V332H460V346" fill="none" stroke="#08695f" stroke-width="1.5"/><line x1="293" y1="320" x2="293" y2="346" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+
+<rect x="50" y="348" width="152" height="72" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="126" y="370" text-anchor="middle" class="t-h-teal">保留结论</text>
+<text x="126" y="390" text-anchor="middle" class="t-m">另有独立证据</text>
+<text x="126" y="407" text-anchor="middle" class="t-m">补上有效依据</text>
+
+<rect x="217" y="348" width="152" height="72" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="293" y="370" text-anchor="middle" class="t-h-teal">缩小范围</text>
+<text x="293" y="390" text-anchor="middle" class="t-m">仅限特定时间或条件</text>
+<text x="293" y="407" text-anchor="middle" class="t-m">留下修订来由</text>
+
+<rect x="384" y="348" width="152" height="72" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="460" y="370" text-anchor="middle" class="t-h-teal">撤回判断</text>
+<text x="460" y="390" text-anchor="middle" class="t-m">找不到依据</text>
+<text x="460" y="407" text-anchor="middle" class="t-m">退出日常召回</text>
+
+<line x1="293" y1="420" x2="293" y2="444" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+<rect x="50" y="446" width="486" height="48" rx="8" fill="#dff0eb" stroke="#08695f" stroke-width="1.3"/>
+<text x="293" y="467" text-anchor="middle" class="t-h-teal">原话只确认本周暂缓。是否推迟检查，还要另行核实。</text>
+<text x="293" y="485" text-anchor="middle" class="t-m">真实维护中，混写的记录被拆开。关于“曾经混写”的判断，有排查记录支撑，仍然成立。</text>
+
+
+<rect x="574" y="100" width="474" height="410" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<text x="592" y="128" class="t-h-teal">B. 整理意外中断，怎样知道哪些工作已经完成？</text>
+<text x="592" y="147" class="t-m">四个可以核查的问题</text>
+
+
+<rect x="592" y="164" width="438" height="42" rx="7" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="606" y="182" class="t-h">引文找得到出处吗？</text>
+<text x="606" y="198" class="t-m">专项检查中，93/93 处引文都能从当时的对话逐字还原。</text>
+
+
+
+<rect x="592" y="222" width="438" height="42" rx="7" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="606" y="240" class="t-h">一处出错要整段重写吗？</text>
+<text x="606" y="256" class="t-m">长对话仍可定位到具体段落，模型能单独修正出错的地方。</text>
+
+
+
+<rect x="592" y="280" width="438" height="42" rx="7" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="606" y="298" class="t-h">重试会多写一份事实吗？</text>
+<text x="606" y="314" class="t-m">长卷第四批接续原稿，核查确认没有重复导入事实。</text>
+
+
+
+<rect x="592" y="338" width="438" height="42" rx="7" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="606" y="356" class="t-h">下一次打开助手，进度跟得上吗？</text>
+<text x="606" y="372" class="t-m">已经保存的经历可以核实，没来得及更新的常驻记忆可以接着补。</text>
+
+
+<rect x="592" y="398" width="438" height="96" rx="8" fill="#fef6e4" stroke="#b7791f" stroke-width="1.2"/>
+<text x="606" y="420" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#b7791f">一段原话，三种不同的证据</text>
+<text x="606" y="442" class="t-b">• 可查　当时有哪些真实消息可供查阅？</text>
+<text x="606" y="462" class="t-b">• 读到　整理过程中，助手实际拿到了哪些材料？</text>
+<text x="606" y="482" class="t-b">• 引用　哪些原话最终被用作判断的依据？</text>
+
+</svg>

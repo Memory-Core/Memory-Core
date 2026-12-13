@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 616" width="100%" role="img" aria-label="Memory Core · Four layers for model judgment and user control">
+<defs>
+  <style>
+    .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
+    .t-sub { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #586c6a; }
+    .t-h { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #162d2b; }
+    .t-h-teal { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-h-org { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #b45332; }
+    .t-b { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #162d2b; }
+    .t-m { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #586c6a; }
+    .t-code { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #08695f; }
+    .t-num { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #162d2b; }
+    .t-num-teal { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
+    .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f" />
+  </marker>
+  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332" />
+  </marker>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+  </marker>
+</defs>
+<rect width="1080" height="616" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2" />
+
+<text x="32" y="34" class="t-tag">FIG 1 · SYSTEM ARCHITECTURE</text>
+<text x="32" y="60" class="t-title">Memory Core · Four layers for model judgment and user control</text>
+<text x="32" y="80" class="t-sub">Models interpret context, identity and scope. Software verifies sources, manages concurrent edits and isolates roles.</text>
+
+
+
+<rect x="32" y="102" width="760" height="84" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2" />
+<rect x="32" y="102" width="126" height="84" rx="10" fill="#dff0eb" stroke="#9ebdb5" stroke-width="1" />
+<text x="95" y="139" text-anchor="middle" class="t-h-teal">1. Hosts</text>
+<text x="95" y="159" text-anchor="middle" class="t-m">Your model and client</text>
+
+<rect x="174" y="116" width="84" height="28" rx="6" fill="#f3f7f4" stroke="#d5dfda" /><text x="216" y="134" text-anchor="middle" class="t-b">Codex</text>
+<rect x="266" y="116" width="106" height="28" rx="6" fill="#f3f7f4" stroke="#d5dfda" /><text x="319" y="134" text-anchor="middle" class="t-b">Claude Code</text>
+<rect x="380" y="116" width="84" height="28" rx="6" fill="#f3f7f4" stroke="#d5dfda" /><text x="422" y="134" text-anchor="middle" class="t-b">Hermes</text>
+<rect x="472" y="116" width="98" height="28" rx="6" fill="#f3f7f4" stroke="#d5dfda" /><text x="521" y="134" text-anchor="middle" class="t-b">Antigravity</text>
+<rect x="578" y="116" width="198" height="28" rx="6" fill="#f8e7df" stroke="#b45332" stroke-dasharray="4,3" /><text x="677" y="134" text-anchor="middle" class="t-h-org" font-size="12">+ Your own client</text>
+
+<rect x="174" y="150" width="146" height="26" rx="6" fill="#f3f7f4" stroke="#d5dfda" /><text x="247" y="167" text-anchor="middle" class="t-b">DeepSeek Harness</text>
+<rect x="328" y="150" width="110" height="26" rx="6" fill="#f3f7f4" stroke="#d5dfda" /><text x="383" y="167" text-anchor="middle" class="t-b">Gemini App</text>
+<rect x="446" y="150" width="136" height="26" rx="6" fill="#f3f7f4" stroke="#d5dfda" /><text x="514" y="167" text-anchor="middle" class="t-b">Gemini Web CLI</text>
+<text x="684" y="167" text-anchor="middle" class="t-m">External Python client tested</text>
+
+
+<line x1="412" y1="186" x2="412" y2="208" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)" />
+
+
+<rect x="32" y="210" width="760" height="64" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2" />
+<rect x="32" y="210" width="126" height="64" rx="10" fill="#dff0eb" stroke="#9ebdb5" stroke-width="1" />
+<text x="95" y="238" text-anchor="middle" class="t-h-teal">2. Adapters</text>
+<text x="95" y="256" text-anchor="middle" class="t-m">MCP / CLI / Bridge</text>
+
+<text x="176" y="236" class="t-b">• Identify roles and sessions. Preserve original messages, speakers, timestamps and order.</text>
+<text x="176" y="257" class="t-m">• Follow each host's lifecycle. Resume across apps, check sources and verify reviews.</text>
+
+
+<line x1="412" y1="274" x2="412" y2="296" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)" />
+
+
+<rect x="32" y="298" width="760" height="162" rx="10" fill="#f3f7f4" stroke="#08695f" stroke-width="1.6" />
+<rect x="32" y="298" width="126" height="162" rx="10" fill="#08695f" />
+<text x="95" y="366" text-anchor="middle" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#ffffff">3. Control</text>
+<text x="95" y="388" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" fill="#d9f2ec">Memory Core</text>
+<text x="95" y="408" text-anchor="middle" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#d9f2ec">Responsibilities</text>
+
+
+<rect x="174" y="312" width="194" height="62" rx="7" fill="#ffffff" stroke="#9ebdb5" />
+<text x="186" y="331" class="t-h-teal">Model-led review</text>
+<text x="186" y="349" class="t-m">Trace the original words</text>
+<text x="186" y="364" class="t-m">Fix only what is wrong</text>
+
+<rect x="380" y="312" width="194" height="62" rx="7" fill="#ffffff" stroke="#9ebdb5" />
+<text x="392" y="331" class="t-h-teal">Find relevant clues</text>
+<text x="392" y="349" class="t-m">Follow multi-part questions</text>
+<text x="392" y="364" class="t-m">Keep context for checks</text>
+
+<rect x="586" y="312" width="192" height="62" rx="7" fill="#ffffff" stroke="#9ebdb5" />
+<text x="598" y="331" class="t-h-teal">Revise linked claims</text>
+<text x="598" y="349" class="t-m">Protect newer edits</text>
+<text x="598" y="364" class="t-m">Recheck active judgments</text>
+
+<rect x="174" y="384" width="194" height="62" rx="7" fill="#ffffff" stroke="#9ebdb5" />
+<text x="186" y="403" class="t-h-teal">Resolve identities</text>
+<text x="186" y="421" class="t-m">One object, many names</text>
+<text x="186" y="436" class="t-m">Fix one mistaken match</text>
+
+<rect x="380" y="384" width="194" height="62" rx="7" fill="#ffffff" stroke="#9ebdb5" />
+<text x="392" y="403" class="t-h-teal">Resume reviews</text>
+<text x="392" y="421" class="t-m">Verify completed work</text>
+<text x="392" y="436" class="t-m">Record each event once</text>
+
+<rect x="586" y="384" width="192" height="62" rx="7" fill="#ffffff" stroke="#9ebdb5" />
+<text x="598" y="403" class="t-h-teal">Hot files and migration</text>
+<text x="598" y="421" class="t-m">Edit and verify a passage</text>
+<text x="598" y="436" class="t-m">Import from four platforms</text>
+
+
+<line x1="290" y1="460" x2="290" y2="484" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)" />
+<line x1="580" y1="460" x2="580" y2="484" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)" />
+
+
+<rect x="32" y="486" width="366" height="104" rx="10" fill="#ffffff" stroke="#9ebdb5" stroke-width="1.3" />
+<text x="48" y="510" class="t-h-teal">4A. Editable local files</text>
+<text x="48" y="531" class="t-code">SOUL.md</text><text x="108" y="531" class="t-m">Persona across apps and models</text>
+<text x="48" y="550" class="t-code">USER / MEMORY</text><text x="150" y="550" class="t-m">Preferences, agreements and shared history</text>
+<text x="48" y="569" class="t-code">SELF_NOTE / STATE</text><text x="176" y="569" class="t-m">Lessons and work in progress</text>
+
+<rect x="414" y="486" width="378" height="104" rx="10" fill="#ffffff" stroke="#9ebdb5" stroke-width="1.3" />
+<text x="430" y="510" class="t-h-teal">4B. Customized, self-hosted Hindsight 1.2.1</text>
+<text x="430" y="531" class="t-m" fill="#162d2b">• Postgres, vectors, BM25, graph and temporal retrieval</text>
+<text x="430" y="550" class="t-m" fill="#162d2b">• Role isolation, per-store models and conflict checks</text>
+<text x="430" y="569" class="t-m">• Revise judgments, trace sources and read passages</text>
+
+
+<rect x="812" y="102" width="236" height="488" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2" />
+<text x="830" y="130" class="t-tag">THREE-TIER READ PATH</text>
+<text x="830" y="152" class="t-h">Three ways to read</text>
+<text x="830" y="170" class="t-m">Use as needed</text>
+
+<rect x="828" y="188" width="204" height="102" rx="8" fill="#dff0eb" stroke="#9ebdb5" />
+<text x="840" y="209" class="t-h-teal">L1 · Hot memory</text>
+<text x="840" y="229" class="t-b">Ready at the start</text>
+<text x="840" y="248" class="t-m">Frequent rules, e.g. grams</text>
+<text x="840" y="265" class="t-m">Open work and lessons</text>
+<text x="840" y="282" class="t-code">Separate token budgets</text>
+
+<line x1="930" y1="290" x2="930" y2="312" stroke="#08695f" stroke-width="1.6" marker-end="url(#arr-teal)" />
+
+<rect x="828" y="314" width="204" height="114" rx="8" fill="#f3f7f4" stroke="#9ebdb5" />
+<text x="840" y="335" class="t-h-teal">L2 · Automatic recall</text>
+<text x="840" y="355" class="t-b">4.0 items / 1,487 chars</text>
+<text x="840" y="374" class="t-m">Cover multiple angles</text>
+<text x="840" y="391" class="t-m">Find aliases</text>
+<text x="840" y="408" class="t-m">Expand on demand</text>
+
+<line x1="930" y1="428" x2="930" y2="450" stroke="#b45332" stroke-width="1.6" marker-end="url(#arr-org)" />
+
+<rect x="828" y="452" width="204" height="122" rx="8" fill="#fdf5f0" stroke="#b45332" />
+<text x="840" y="473" class="t-h-org">L3 · Active search</text>
+<text x="840" y="493" class="t-b">74 tool calls in 24 items</text>
+<text x="840" y="512" class="t-m">• Check dates and facts</text>
+<text x="840" y="529" class="t-m">• Trace people and causes</text>
+<text x="840" y="546" class="t-m">• 22 direct source reads</text>
+<text x="840" y="563" class="t-m">• Attributed archive reads</text>
+
+</svg>

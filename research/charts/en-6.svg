@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 518" width="100%" role="img" aria-label="Group A earned 16 first choices and the highest mean answer rating from each reviewer">
+<defs>
+  <style>
+    .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
+    .t-sub { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #586c6a; }
+    .t-h { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #162d2b; }
+    .t-h-teal { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-h-org { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #b45332; }
+    .t-b { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #162d2b; }
+    .t-m { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #586c6a; }
+    .t-code { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #08695f; }
+    .t-num { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #162d2b; }
+    .t-num-teal { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
+    .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f" />
+  </marker>
+  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332" />
+  </marker>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+  </marker>
+</defs>
+<rect width="1080" height="518" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2" />
+
+<text x="32" y="34" class="t-tag">FIG 6 · COGNITIVE AUTONOMY 2×2 ABLATION &amp; TRI-RATER PREFERENCES (2026-12-13)</text>
+<text x="32" y="60" class="t-title">Group A earned 16 first choices and the highest mean answer rating from each reviewer</text>
+<text x="32" y="80" class="t-sub">13 questions · 4 everyday, 6 engineering and 3 extended discussions · One user and two AI reviewers · Each AI rated 405 items</text>
+
+
+<rect x="32" y="102" width="430" height="394" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2" />
+<text x="52" y="130" class="t-h">A. Content scores with and without the new experience</text>
+<text x="52" y="149" class="t-m">Same background and tools, with or without the new chats.</text>
+
+
+<text x="52" y="186" class="t-b" font-weight="600">All 13 (/52)</text>
+<rect x="196" y="171" width="194" height="16" rx="4" fill="#08695f" /><text x="398" y="184" class="t-num-teal">46</text>
+<rect x="196" y="191" width="76" height="14" rx="4" fill="#e2e8f0" stroke="#64748b" /><text x="280" y="203" class="t-m">18 control</text>
+
+
+<text x="52" y="238" class="t-b" font-weight="600">Key four (/16)</text>
+<rect x="196" y="223" width="218" height="16" rx="4" fill="#08695f" /><text x="422" y="236" class="t-num-teal">16</text>
+<rect x="196" y="243" width="6" height="14" rx="2" fill="#b45332" /><text x="210" y="255" class="t-num-org">0 control</text>
+
+
+<text x="52" y="290" class="t-b">Other nine (/36)</text>
+<rect x="196" y="275" width="182" height="16" rx="4" fill="#08695f" /><text x="386" y="288" class="t-num-teal">30</text>
+<rect x="196" y="295" width="109" height="14" rx="4" fill="#e2e8f0" stroke="#64748b" /><text x="313" y="307" class="t-m">18</text>
+
+
+<text x="52" y="342" class="t-b">Transfer (/12)</text>
+<rect x="196" y="327" width="182" height="16" rx="4" fill="#08695f" /><text x="386" y="340" class="t-num-teal">10</text>
+<rect x="196" y="347" width="109" height="14" rx="4" fill="#e2e8f0" stroke="#64748b" /><text x="313" y="359" class="t-m">6</text>
+
+
+<rect x="52" y="382" width="390" height="96" rx="8" fill="#f3f7f4" stroke="#9ebdb5" />
+<text x="66" y="404" class="t-h-teal">By scenario · control → A</text>
+<text x="66" y="426" class="t-b">• Everyday (4) · 3/16 → 15/16 (93.8%)</text>
+<text x="66" y="446" class="t-b">• Engineering (6) · 10/24 → 21/24, including release review</text>
+<text x="66" y="466" class="t-b">• Extended discussions (3) · 5/12 → 10/12</text>
+
+
+<rect x="482" y="102" width="566" height="394" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2" />
+<text x="502" y="130" class="t-h">B. First choices · 39 votes, split evenly on ties</text>
+
+
+<rect x="502" y="144" width="12" height="12" rx="2" fill="#08695f" /><text x="520" y="154" class="t-m">User (13)</text>
+<rect x="642" y="144" width="12" height="12" rx="2" fill="#b45332" /><text x="660" y="154" class="t-m">GPT-6.2 Astra High (13)</text>
+<rect x="822" y="144" width="12" height="12" rx="2" fill="#4b83a6" /><text x="840" y="154" class="t-m">Neon High (13)</text>
+
+
+
+<text x="502" y="192" class="t-b" font-weight="700" fill="#08695f">A Original · self-led</text>
+<text x="502" y="207" class="t-m">Current default</text>
+<rect x="664" y="176" width="93" height="28" rx="3" fill="#08695f" /><text x="710" y="195" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="700" fill="#fff">6</text>
+<rect x="757" y="176" width="93" height="28" fill="#b45332" /><text x="803" y="195" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="700" fill="#fff">6</text>
+<rect x="850" y="176" width="62" height="28" rx="3" fill="#4b83a6" /><text x="881" y="195" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="700" fill="#fff">4</text>
+<text x="922" y="195" class="t-num-teal">16 (41.0%)</text>
+
+
+<text x="502" y="244" class="t-b">B Original · two stages</text>
+<rect x="664" y="226" width="47" height="26" rx="3" fill="#08695f" /><text x="687" y="244" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="11.5" font-weight="700" fill="#fff">3</text>
+<rect x="711" y="226" width="8" height="26" fill="#b45332" />
+<rect x="719" y="226" width="62" height="26" rx="3" fill="#4b83a6" /><text x="750" y="244" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="11.5" font-weight="700" fill="#fff">4</text>
+<text x="791" y="244" class="t-num">7.5 (19.2%)</text>
+
+
+<text x="502" y="290" class="t-b">C Archive · self-led</text>
+<rect x="664" y="272" width="16" height="26" rx="3" fill="#08695f" /><text x="672" y="290" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<rect x="680" y="272" width="39" height="26" fill="#b45332" /><text x="699" y="290" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="11" font-weight="700" fill="#fff">2.5</text>
+<rect x="719" y="272" width="47" height="26" rx="3" fill="#4b83a6" /><text x="742" y="290" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="11.5" font-weight="700" fill="#fff">3</text>
+<text x="776" y="290" class="t-num">6.5 (16.7%)</text>
+
+
+<text x="502" y="336" class="t-b">D Archive · two stages</text>
+<rect x="664" y="318" width="47" height="26" rx="3" fill="#08695f" /><text x="687" y="336" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="11.5" font-weight="700" fill="#fff">3</text>
+<rect x="711" y="318" width="62" height="26" fill="#b45332" /><text x="742" y="336" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="11.5" font-weight="700" fill="#fff">4</text>
+<rect x="773" y="318" width="31" height="26" rx="3" fill="#4b83a6" /><text x="788" y="336" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="11.5" font-weight="700" fill="#fff">2</text>
+<text x="814" y="336" class="t-num">9.0 (23.1%)</text>
+
+
+<rect x="502" y="366" width="526" height="112" rx="8" fill="#dff0eb" stroke="#08695f" stroke-width="1.2" />
+<text x="518" y="388" class="t-h-teal">Three ways to compare the same answers</text>
+<text x="518" y="410" class="t-b">1. A led on mean answer scores from the user (4.23/6), Astra (5.73/6) and Neon (9.23/10).</text>
+<text x="518" y="432" class="t-b">2. A+B took 23.5/39 (60.3%) and all six of the user’s engineering votes.</text>
+<text x="518" y="454" class="t-b">3. Self-led won in chat (16 vs. 7.5). Two stages won on archive (9 vs. 6.5).</text>
+<text x="518" y="471" class="t-m">On the ten tied items (36/40 each), A led 11.5/30 to 8.5/30.</text>
+
+</svg>

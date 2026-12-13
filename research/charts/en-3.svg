@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 522" width="100%" role="img" aria-label="Many names for one thing, one mistaken match to correct">
+<defs>
+  <style>
+    .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
+    .t-sub { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #586c6a; }
+    .t-h { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #162d2b; }
+    .t-h-teal { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-h-org { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #b45332; }
+    .t-b { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #162d2b; }
+    .t-m { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #586c6a; }
+    .t-code { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #08695f; }
+    .t-num { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #162d2b; }
+    .t-num-teal { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
+    .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f" />
+  </marker>
+  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332" />
+  </marker>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+  </marker>
+</defs>
+<rect width="1080" height="522" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2" />
+
+<text x="32" y="34" class="t-tag">FIG 3 · ENTITY IDENTITY AUTONOMY</text>
+<text x="32" y="60" class="t-title">Many names for one thing, one mistaken match to correct</text>
+<text x="32" y="80" class="t-sub">The model confirms aliases and exceptions in context. Original wording survives and groups can be undone.</text>
+
+
+<rect x="32" y="102" width="492" height="398" rx="10" fill="#fdf5f0" stroke="#b45332" stroke-width="1.3" />
+<text x="52" y="130" class="t-h-org">Stock Hindsight 1.2.1 · Resolution or literal names</text>
+<text x="52" y="149" class="t-m">Name similarity, co-occurrence and recency</text>
+
+
+<rect x="52" y="166" width="452" height="122" rx="8" fill="#ffffff" stroke="#d5dfda" />
+<text x="68" y="189" class="t-h">1. Similar model names merge</text>
+<rect x="68" y="204" width="120" height="30" rx="6" fill="#f3f7f4" stroke="#d5dfda" /><text x="128" y="223" text-anchor="middle" class="t-code">MiniMax</text>
+<rect x="68" y="242" width="120" height="30" rx="6" fill="#f3f7f4" stroke="#d5dfda" /><text x="128" y="261" text-anchor="middle" class="t-code">MiniMax M4</text>
+<line x1="188" y1="219" x2="256" y2="238" stroke="#b45332" stroke-width="1.6" marker-end="url(#arr-org)" />
+<line x1="188" y1="257" x2="256" y2="243" stroke="#b45332" stroke-width="1.6" marker-end="url(#arr-org)" />
+<rect x="260" y="216" width="228" height="50" rx="7" fill="#f8e7df" stroke="#b45332" />
+<text x="374" y="237" text-anchor="middle" class="t-h-org">Indexed as MiniMax / M4 Max</text>
+<text x="374" y="256" text-anchor="middle" class="t-m">Model search misses the record</text>
+
+
+<rect x="52" y="302" width="452" height="178" rx="8" fill="#ffffff" stroke="#d5dfda" />
+<text x="68" y="325" class="t-h">2. Three indexes for the same tool</text>
+<text x="68" y="344" class="t-m">19 records in one store, split across three native IDs</text>
+
+
+<text x="68" y="376" class="t-code">Antigravity</text>
+<rect x="214" y="362" width="104" height="20" rx="4" fill="#e2e8f0" stroke="#64748b" />
+<text x="326" y="377" class="t-num">8 (42%)</text>
+
+<text x="68" y="408" class="t-code">Google Antigravity</text>
+<rect x="214" y="394" width="16" height="20" rx="4" fill="#e2e8f0" stroke="#64748b" />
+<text x="238" y="409" class="t-num">1 (5%)</text>
+
+<text x="68" y="440" class="t-b" font-weight="600">反重力</text>
+<rect x="214" y="426" width="130" height="20" rx="4" fill="#f8e7df" stroke="#b45332" />
+<text x="352" y="441" class="t-num-org">10 (53%)</text>
+
+<text x="68" y="468" class="t-m">Searching for Antigravity meant guessing its Chinese nickname too.</text>
+
+
+<rect x="546" y="102" width="502" height="398" rx="10" fill="#f3f7f4" stroke="#08695f" stroke-width="1.5" />
+<text x="566" y="130" class="t-h-teal">Memory Core · Identify and revise in context</text>
+<text x="566" y="149" class="t-m">Each role keeps its own links and original wording</text>
+
+
+<rect x="566" y="166" width="462" height="66" rx="8" fill="#ffffff" stroke="#9ebdb5" />
+<text x="582" y="188" class="t-h-teal">Find a company and a model separately</text>
+<text x="582" y="208" class="t-b">Search for MiniMax M4 by its specific model name.</text>
+<text x="582" y="224" class="t-m">Similar names are clues. Context establishes identity.</text>
+
+
+<rect x="566" y="244" width="462" height="122" rx="8" fill="#ffffff" stroke="#9ebdb5" />
+<text x="582" y="266" class="t-h-teal">Many names, one object</text>
+<text x="582" y="286" class="t-code" font-size="10.5">“反重力”, Antigravity and Google Antigravity refer to the same tool.</text>
+
+<text x="582" y="317" class="t-b" font-weight="600">One search</text>
+<rect x="706" y="302" width="218" height="22" rx="4" fill="#08695f" />
+<text x="933" y="318" class="t-num-teal">19 / 19</text>
+<text x="582" y="344" class="t-m">• 13 alias groups registered locally in 286–354 ms each</text>
+<text x="582" y="359" class="t-m">• 12 pairs kept all 97 candidates. Known matches rose from 32 to 35.</text>
+
+
+<rect x="566" y="378" width="462" height="102" rx="8" fill="#ffffff" stroke="#9ebdb5" />
+<text x="582" y="400" class="t-h-teal">Same title, different people</text>
+<text x="582" y="421" class="t-m" fill="#162d2b">“Teacher” may mean a project adviser or an orchestra coach.</text>
+<text x="582" y="441" class="t-m">• Correct one attribution and keep the original word “teacher.”</text>
+<text x="582" y="461" class="t-m">• Undo a group without changing unrelated records.</text>
+
+</svg>

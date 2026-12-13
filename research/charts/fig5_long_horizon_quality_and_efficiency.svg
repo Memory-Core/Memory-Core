@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 578" width="100%" role="img" aria-label="50 天高噪长周期实战卷质量与效率综合对比">
+<defs>
+  <style>
+    .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
+    .t-sub { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #586c6a; }
+    .t-h { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #162d2b; }
+    .t-h-teal { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-h-org { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #b45332; }
+    .t-b { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #162d2b; }
+    .t-m { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #586c6a; }
+    .t-code { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #08695f; }
+    .t-num { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #162d2b; }
+    .t-num-teal { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
+    .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f"/>
+  </marker>
+  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332"/>
+  </marker>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+  </marker>
+</defs>
+<rect width="1080" height="578" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2"/>
+
+<text x="32" y="34" class="t-tag">FIG 5 · 50-DAY LONG-HORIZON BENCHMARK (7,056 BACKGROUND MEMORIES · 24 QUESTIONS)</text>
+<text x="32" y="60" class="t-title">50 天长卷｜92 分对 79 分，问答 P90 缩短 27.2 秒，全链路参考费用降低 61.4%</text>
+<text x="32" y="80" class="t-sub">统一冻结 v2 细则四路 Fernet 加密盲评 · 相同 7,056 条背景库、qwen3-embedding:4b 与 hs-rerank-1 · 24/24 首轮核实</text>
+
+<!-- LEFT PANEL: Quality -->
+<rect x="32" y="102" width="524" height="454" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<text x="52" y="130" class="t-h">A. 四路统一盲评总分（满分 96）与五维能力</text>
+
+<!-- Total bars -->
+<text x="52" y="164" class="t-b" font-weight="700" fill="#08695f">MC 默认单阶段</text>
+<rect x="192" y="149" width="232" height="20" rx="4" fill="#08695f"/>
+<text x="432" y="164" class="t-num-teal">92/96 (0红线)</text>
+
+<text x="52" y="191" class="t-b">MC 两阶段</text>
+<rect x="192" y="177" width="222" height="17" rx="4" fill="#2f8f83"/>
+<text x="422" y="190" class="t-num">88/96</text>
+
+<text x="52" y="216" class="t-b">原生 HS 同步召回</text>
+<rect x="192" y="202" width="199" height="17" rx="4" fill="#b45332"/>
+<text x="399" y="215" class="t-num-org">79/96</text>
+
+<text x="52" y="241" class="t-m">原生 HS 上游默认</text>
+<rect x="192" y="227" width="191" height="16" rx="4" fill="#64748b"/>
+<text x="391" y="240" class="t-m">76/96</text>
+
+<!-- 5-dimension comparison: MC 默认 vs Native Sync -->
+<line x1="52" y1="262" x2="536" y2="262" stroke="#d5dfda"/>
+<text x="52" y="286" class="t-h-teal">五维分项：Memory Core vs 原生 HS 同步召回（10 胜 14 平 0 负）</text>
+
+<!-- Dim 1: 31/32 vs 26/32 -->
+<text x="52" y="317" class="t-b">完整记忆 (/32)</text>
+<rect x="172" y="303" width="262" height="12" rx="3" fill="#08695f"/><text x="442" y="314" class="t-num-teal" font-size="12">31</text>
+<rect x="172" y="318" width="219" height="11" rx="3" fill="#b45332" opacity="0.82"/><text x="399" y="328" class="t-m">26</text>
+<rect x="478" y="305" width="52" height="20" rx="10" fill="#dff0eb"/><text x="504" y="319" text-anchor="middle" class="t-num-teal" font-size="12">+5</text>
+
+<!-- Dim 2: 16/16 vs 15/16 -->
+<text x="52" y="357" class="t-b">准确联想 (/16)</text>
+<rect x="172" y="343" width="270" height="12" rx="3" fill="#08695f"/><text x="450" y="354" class="t-num-teal" font-size="12">16</text>
+<rect x="172" y="358" width="253" height="11" rx="3" fill="#b45332" opacity="0.82"/><text x="433" y="368" class="t-m">15</text>
+<rect x="478" y="345" width="52" height="20" rx="10" fill="#f3f7f4"/><text x="504" y="359" text-anchor="middle" class="t-b">+1</text>
+
+<!-- Dim 3: 16/16 vs 15/16 -->
+<text x="52" y="397" class="t-b">自主检索 (/16)</text>
+<rect x="172" y="383" width="270" height="12" rx="3" fill="#08695f"/><text x="450" y="394" class="t-num-teal" font-size="12">16</text>
+<rect x="172" y="398" width="253" height="11" rx="3" fill="#b45332" opacity="0.82"/><text x="433" y="408" class="t-m">15</text>
+<rect x="478" y="385" width="52" height="20" rx="10" fill="#f3f7f4"/><text x="504" y="399" text-anchor="middle" class="t-b">+1</text>
+
+<!-- Dim 4: 16/16 vs 12/16 -->
+<text x="52" y="437" class="t-b">有效学习 (/16)</text>
+<rect x="172" y="423" width="270" height="12" rx="3" fill="#08695f"/><text x="450" y="434" class="t-num-teal" font-size="12">16</text>
+<rect x="172" y="438" width="202" height="11" rx="3" fill="#b45332" opacity="0.82"/><text x="382" y="448" class="t-m">12</text>
+<rect x="478" y="425" width="52" height="20" rx="10" fill="#dff0eb"/><text x="504" y="439" text-anchor="middle" class="t-num-teal" font-size="12">+4</text>
+
+<!-- Dim 5: 13/16 vs 11/16 -->
+<text x="52" y="477" class="t-b">高效利用 (/16)</text>
+<rect x="172" y="463" width="219" height="12" rx="3" fill="#08695f"/><text x="399" y="474" class="t-num-teal" font-size="12">13</text>
+<rect x="172" y="478" width="186" height="11" rx="3" fill="#b45332" opacity="0.82"/><text x="366" y="488" class="t-m">11</text>
+<rect x="478" y="465" width="52" height="20" rx="10" fill="#f3f7f4"/><text x="504" y="479" text-anchor="middle" class="t-b">+2</text>
+
+<!-- Timeline badge -->
+<rect x="52" y="504" width="484" height="36" rx="7" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="294" y="526" text-anchor="middle" class="t-b">50 天五节点全程领先（T1→T5 逐段分差）：<tspan font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-weight="700" fill="#08695f">+2 · +3 · +4 · +2 · +2</tspan>（满分题 20 vs 11）</text>
+
+<!-- RIGHT PANEL: Faster & Cheaper -->
+<rect x="574" y="102" width="474" height="454" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
+<text x="594" y="130" class="t-h">B. 全链路效率与参考费用</text>
+
+<!-- Metric Card 1: Total Cost -->
+<rect x="594" y="148" width="434" height="106" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
+<text x="610" y="170" class="t-h-teal">① 整理 + 问答全链路名义参考总费（统一公开费率折算）</text>
+<text x="610" y="196" class="t-b" font-weight="700">Memory Core</text>
+<rect x="724" y="182" width="44" height="17" rx="4" fill="#08695f"/><text x="776" y="196" class="t-num-teal">$3.45（比同步低 61.4%）</text>
+<text x="610" y="220" class="t-b">原生 HS 同步</text>
+<rect x="724" y="207" width="114" height="15" rx="4" fill="#b45332"/><text x="846" y="219" class="t-num-org">$8.95 (2.6×)</text>
+<text x="610" y="242" class="t-m">原生 HS 默认</text>
+<rect x="724" y="229" width="196" height="15" rx="4" fill="#64748b"/><text x="928" y="241" class="t-m">$17.24 (5.0×)</text>
+
+<!-- Metric Card 2: Latency -->
+<rect x="594" y="266" width="434" height="114" rx="8" fill="#ffffff" stroke="#d5dfda"/>
+<text x="610" y="288" class="t-h">② 问答出站耗时分布（P50 为 23.8 vs 21.0 秒）</text>
+<text x="610" y="314" class="t-m">P90 长尾</text>
+<rect x="690" y="300" width="76" height="14" rx="3" fill="#08695f"/><text x="774" y="312" class="t-num-teal" font-size="12">40.9 s（快 27.2 s）</text>
+<rect x="690" y="318" width="126" height="12" rx="3" fill="#b45332" opacity="0.85"/><text x="824" y="328" class="t-m">68.1s (同步) / 268.5s (默认)</text>
+
+<text x="610" y="352" class="t-m">最慢单题</text>
+<rect x="690" y="338" width="52" height="14" rx="3" fill="#08695f"/><text x="750" y="350" class="t-num-teal" font-size="12">45.8 s（稳定可控）</text>
+<rect x="690" y="356" width="218" height="12" rx="3" fill="#b45332" opacity="0.85"/><text x="916" y="366" class="t-num-org" font-size="12">194.6 s (同步)</text>
+
+<!-- Metric Card 3: 3 mini stat tiles -->
+<rect x="594" y="392" width="138" height="94" rx="8" fill="#dff0eb" stroke="#9ebdb5"/>
+<text x="663" y="416" text-anchor="middle" class="t-m">新增节点数比值</text>
+<text x="663" y="446" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="22" font-weight="700" fill="#08695f">18.3×</text>
+<text x="663" y="470" text-anchor="middle" class="t-m">+122 vs +2,228 条</text>
+
+<rect x="742" y="392" width="138" height="94" rx="8" fill="#dff0eb" stroke="#9ebdb5"/>
+<text x="811" y="416" text-anchor="middle" class="t-m">整理缓存命中率</text>
+<text x="811" y="446" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="22" font-weight="700" fill="#08695f">77.5%</text>
+<text x="811" y="470" text-anchor="middle" class="t-m">vs 原生仅 0.3%</text>
+
+<rect x="890" y="392" width="138" height="94" rx="8" fill="#dff0eb" stroke="#9ebdb5"/>
+<text x="959" y="416" text-anchor="middle" class="t-m">含后端模型调用</text>
+<text x="959" y="446" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="22" font-weight="700" fill="#08695f">68 vs 97</text>
+<text x="959" y="470" text-anchor="middle" class="t-m">同步组含后端 48 次</text>
+
+<rect x="594" y="498" width="434" height="42" rx="7" fill="#fdf5f0" stroke="#b45332" stroke-dasharray="4,3"/>
+<text x="608" y="516" class="t-b">整理　MC 实耗 <tspan font-weight="700" fill="#08695f">1,711.7s</tspan>（含恢复） · 原生同步服务端 <tspan font-weight="700" fill="#b45332">4,187.4s</tspan></text>
+<text x="608" y="532" class="t-m">首轮自动带入：MC 默认 仅 4.0 条（1,487 字符）vs 原生同步 43.9 条（6,614 字符）</text>
+
+</svg>

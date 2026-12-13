@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 440" width="100%" role="img" aria-label="Empty stores · Memory Core led on quality and covered all five checks on the first try">
+<defs>
+  <style>
+    .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
+    .t-sub { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #586c6a; }
+    .t-h { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #162d2b; }
+    .t-h-teal { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-h-org { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #b45332; }
+    .t-b { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #162d2b; }
+    .t-m { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #586c6a; }
+    .t-code { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #08695f; }
+    .t-num { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #162d2b; }
+    .t-num-teal { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 14px; font-weight: 700; fill: #08695f; }
+    .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
+    .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f" />
+  </marker>
+  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332" />
+  </marker>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+  </marker>
+</defs>
+<rect width="1080" height="440" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2" />
+
+<text x="32" y="34" class="t-tag">FIG 4 · THREE-WAY EMPTY-BANK BENCHMARK (2026-12-09)</text>
+<text x="32" y="60" class="t-title">Empty stores · Memory Core led on quality and covered all five checks on the first try</text>
+<text x="32" y="80" class="t-sub">Same Hermes environment and GPT-6.2 Sol Medium · Separate empty stores · 17 everyday and 24 work turns · Blind scoring</text>
+
+
+<rect x="32" y="102" width="510" height="316" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2" />
+<text x="52" y="130" class="t-h">A. Answer quality (48) and first-proposal checks (5)</text>
+
+
+<rect x="52" y="144" width="12" height="12" rx="2" fill="#08695f" /><text x="70" y="154" class="t-m">Memory Core</text>
+<rect x="164" y="144" width="12" height="12" rx="2" fill="#64748b" /><text x="182" y="154" class="t-m">Hindsight</text>
+<rect x="284" y="144" width="12" height="12" rx="2" fill="#a8b5b2" /><text x="302" y="154" class="t-m">Mem0</text>
+
+
+<text x="52" y="190" class="t-b" font-weight="600">Total (/48)</text>
+<rect x="172" y="175" width="240" height="18" rx="4" fill="#08695f" /><text x="420" y="189" class="t-num-teal">45 (93.8%)</text>
+<rect x="172" y="197" width="224" height="15" rx="4" fill="#64748b" /><text x="404" y="209" class="t-m">42 (87.5%)</text>
+<rect x="172" y="216" width="213" height="15" rx="4" fill="#a8b5b2" /><text x="393" y="228" class="t-m">40 (83.3%)</text>
+
+
+<text x="52" y="264" class="t-b">Life (/24)</text>
+<rect x="172" y="250" width="210" height="14" rx="3" fill="#08695f" /><text x="390" y="262" class="t-num-teal" font-size="12">21</text>
+<rect x="172" y="267" width="190" height="12" rx="3" fill="#64748b" /><text x="370" y="278" class="t-m">19</text>
+<rect x="172" y="282" width="180" height="12" rx="3" fill="#a8b5b2" /><text x="360" y="293" class="t-m">18</text>
+
+<text x="52" y="324" class="t-b">Work (/24)</text>
+<rect x="172" y="310" width="240" height="14" rx="3" fill="#08695f" /><text x="420" y="322" class="t-num-teal" font-size="12">24 / 24</text>
+<rect x="172" y="327" width="230" height="12" rx="3" fill="#64748b" /><text x="410" y="338" class="t-m">23</text>
+<rect x="172" y="342" width="220" height="12" rx="3" fill="#a8b5b2" /><text x="400" y="353" class="t-m">22</text>
+
+
+<line x1="52" y1="368" x2="522" y2="368" stroke="#d5dfda" />
+<text x="52" y="396" class="t-h-teal">Checks (/5)</text>
+<rect x="172" y="378" width="110" height="26" rx="6" fill="#dff0eb" stroke="#08695f" />
+<text x="227" y="396" text-anchor="middle" class="t-num-teal">MC 5 / 5</text>
+<rect x="294" y="378" width="108" height="26" rx="6" fill="#f3f7f4" stroke="#d5dfda" />
+<text x="348" y="396" text-anchor="middle" class="t-b">HS 4 / 5</text>
+<rect x="414" y="378" width="108" height="26" rx="6" fill="#f3f7f4" stroke="#d5dfda" />
+<text x="468" y="396" text-anchor="middle" class="t-b">Mem0 3 / 5</text>
+
+
+<rect x="562" y="102" width="486" height="316" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2" />
+<text x="582" y="130" class="t-h">B. Time, calls and estimated cost</text>
+
+
+<text x="582" y="168" class="t-b" font-weight="600">Wall time for memory processing</text>
+<text x="582" y="194" class="t-m">Memory Core</text>
+<rect x="676" y="180" width="76" height="18" rx="4" fill="#08695f" /><text x="760" y="194" class="t-num-teal">293.1 s (2.4–3.4× faster)</text>
+<text x="582" y="218" class="t-m">Hindsight</text>
+<rect x="676" y="205" width="184" height="16" rx="4" fill="#64748b" /><text x="868" y="218" class="t-m">709.2 s</text>
+<text x="582" y="241" class="t-m">Mem0</text>
+<rect x="676" y="228" width="260" height="16" rx="4" fill="#a8b5b2" /><text x="944" y="241" class="t-m">1007.4 s</text>
+
+
+<text x="582" y="278" class="t-b" font-weight="600">Review and background model calls</text>
+<text x="582" y="304" class="t-m">Memory Core</text>
+<rect x="676" y="290" width="78" height="18" rx="4" fill="#08695f" /><text x="762" y="304" class="t-num-teal">21 (69.1% fewer than HS)</text>
+<text x="582" y="328" class="t-m">Mem0</text>
+<rect x="676" y="315" width="152" height="16" rx="4" fill="#a8b5b2" /><text x="836" y="328" class="t-m">41 calls</text>
+<text x="582" y="351" class="t-m">Hindsight</text>
+<rect x="676" y="338" width="252" height="16" rx="4" fill="#64748b" /><text x="936" y="351" class="t-m">68 calls</text>
+
+
+<rect x="582" y="370" width="446" height="36" rx="6" fill="#f3f7f4" stroke="#d5dfda" />
+<text x="594" y="392" class="t-m">Estimates · MC $0.42 · HS ~$1.06–1.16 · Mem0 $0.36 excluding embeddings</text>
+
+</svg>
