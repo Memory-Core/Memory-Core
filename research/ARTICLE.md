@@ -1,6 +1,6 @@
 # Memory Core | Building the most autonomous memory system of the Transformer era
 
-[中文原文](技术正文.md) · [Guide to the evidence](EVIDENCE.md) · [Download the interactive archive and data (ZIP)](https://github.com/Memory-Core/Memory-Core/raw/refs/heads/main/research/Memory-Core-Research-EN-ZH.zip)
+[The founder’s story](FOUNDER.md) · [中文原文](技术正文.md) · [Guide to the evidence](EVIDENCE.md) · [Download the interactive archive and data (ZIP)](https://github.com/Memory-Core/Memory-Core/raw/refs/heads/main/research/Memory-Core-Research-EN-ZH.zip)
 
 **Freedom for users. Autonomy for AI. Our hypothesis is that when users own the memory store and the model that took part in a conversation can keep checking and revising its judgments, AI remembers more accurately and puts experience to better use the next time we work together.**
 
@@ -20,7 +20,11 @@ That leaves a hard problem for anyone who works with an assistant over time. You
 
 Even a million-token window filled with six months of discussion leaves one question open. **You overturned three versions of the plan. Which statement should guide today's decision, and why?**
 
-**If a better model came out tomorrow, would you feel free to switch?**
+There is a subtler kind of forgetting. In a new window, the assistant still knows your name, your profession and your preferences. In your last argument, it admitted that it had quietly changed a premise you had both agreed on. This time it makes the same mistake. Every detail of your profile survived. What disappeared was something it had learned about itself.
+
+**We want the changes that take place in the assistant as you spend time together to last, too.** We call this design goal a **Persistent Self**. In engineering terms, we can follow a single experience to put it to the test. Can the assistant explain what it decided at the time and how it later spotted the problem? What will it do in another window, when you phrase the question differently? If its original judgment was mistaken, can it still find the evidence and reconsider?
+
+**If another company’s AI technology suits you better tomorrow, can you take your assistant with you?**
 
 We hesitated. ChatGPT could already remember a remarkable amount across conversations. That continuity made leaving expensive. You settle something with a desktop assistant, then explain it again on the web. You correct a misunderstanding on the web and your coding assistant keeps acting on the old conclusion.
 
@@ -28,18 +32,18 @@ Early in the project we asked ChatGPT to look up a recent exchange so we could c
 
 **A message written on one platform became the evidence we used on another to check why we started building.**
 
-That gives long-term growth a concrete meaning. A more capable model should inherit what its predecessor learned and be free to reopen the evidence, spot a condition the earlier model missed and reach a better judgment. Once checked and recorded, that judgment should be available to your other tools.
+We want you to be able to switch to another company’s model, connect a new app or even replace your entire agent framework without having to get to know each other all over again. **The same assistant can still return to that argument and find out why it changed its mind.** If better reasoning reveals a condition it missed at the time, it can revisit its judgment. Once it checks the evidence and records what it has learned, that insight can guide its work in the other tools you use every day.
 
-For an experience to travel with you, you need to decide where to take it. The next model needs the authority to check and revise the judgments it inherits. We built both rights into Memory Core. We call this **Dual Autonomy**.
+For this to work, users need to decide where their memories live and which systems can access them. The assistant also needs to be able to check its past judgments and correct them when it has reason to. We built both rights into Memory Core’s architecture. We call this **Dual Autonomy**.
 
-- **User sovereignty.** You decide who holds the memories, where they live, who can access them and what rules govern their upkeep. You can change the model, the chat application or the integration at any time.
+- **User sovereignty.** You decide who holds the memories, where they live, who can access them and which rules govern their review. You can change models, providers, apps and agent frameworks as needed.
 - **Model cognitive autonomy.** The model that took part decides how to review the conversation. It distinguishes a single experience from a standing agreement, forms and revises observations, resolves identities, records lessons from its own work and returns to the original words when needed. Software freezes source material, verifies quotations, checks versions, isolates roles and preserves receipts through interruptions.
 
 **The model exercises judgment. The user stays in control. Changing platforms should never cost you your past.**
 
-This is the standard behind “most autonomous” in our title. Follow a single memory. Who can write it? Who can find its source, correct it and revise conclusions drawn from it? When the model, application or even the device changes, who decides whether those rights carry over?
+We use a few direct questions to assess autonomy. Pick one memory and follow it back. Who can write it? Who can trace its origins, correct the record and revise conclusions drawn from it? When you change providers, models, apps or even devices, who decides whether those rights go with you?
 
-In Memory Core, the model present at the time can write the record. A successor can trace it back to the original words. When it corrects a fact, the backend returns each judgment that still cites it for review. **You choose who takes over. The model makes past experience useful under new conditions.**
+In Memory Core, the model that took part in the conversation can write the record. Later, the same assistant can follow the evidence back to the original words from another app. When it corrects a fact, the backend returns every judgment that still cites that fact for review. **Users have the right to choose new capabilities for their AI. The AI has the right to revisit its own past.**
 
 There is also an engineering question. Asking a frontier model to do its own review sounds slower and more expensive. What if it can make those judgments in the original conversation, retrieve only a few clues later and read the source when necessary? Could the whole process cost less and run faster? We measured review, retrieval, background inference and the final answer together.
 
@@ -57,10 +61,14 @@ Assistants connected to the same role in Memory Core share a long-term store and
 
 Over six weeks, four failures changed our answer to the question of who should remember and how.
 
-1. **Outsourcing extraction lost the participant's perspective and blurred role boundaries.** In early November 2026, we tested open-source Mem0 with a local 9.7B classifier on 40 fictional conversations containing 60 manually labeled facts. It extracted **38/60 (63.3%)** in full. **33/60 (55.0%)** were both complete and attributed correctly. We found **eight cases of erroneous sharing across roles**. The assistant that had just said “I promised you” became a third party in the record. Sometimes the speaker and recipient traded places. On November 3 we put **the participating model in charge of review** and assigned role isolation to separate credentials and database spaces. In a later comparison on different tasks (Section 04, Round 1), all three systems used GPT-6.2 Sol. Stock Mem0 used the same model for background extraction.
+1. **Outsourcing extraction lost the participant's perspective and blurred role boundaries.** In early November 2026, we tested open-source Mem0 with a local classifier on 40 fictional conversations containing 60 manually labeled facts. It extracted **38/60 (63.3%)** in full. **33/60 (55.0%)** were both complete and attributed correctly. We found **eight cases of erroneous sharing across roles**. The assistant that had just said “I promised you” became a third party in the record. Sometimes the speaker and recipient traded places. On November 3 we put **the participating model in charge of review** and assigned role isolation to separate credentials and database spaces. In a later comparison on different tasks (Section 04, Round 1), all three systems used GPT-6.2 Sol. Stock Mem0 used the same model for background extraction.
 2. **Excellent retrieval can surface an extraction error with great confidence.** Hindsight's hybrid retrieval worked well. With its default background extraction and asynchronous consolidation, our fictional examples still lost key names, turned questions into facts and retained conflicting accounts. On November 4, even after multiple corrections, **46 underlying facts were still marked valid**. An obsolete milestone date ranked first in recall. An observation could explain the contradiction while retrieval still put the old date in front of the model. We **kept Hindsight `1.2.1` for storage and hybrid retrieval, returned authorship to the participating model and extensively modified the backend to support revision of facts and observations together**.
 3. **Handwritten rules grew brittle as they accumulated.** By mid-November our extraction and filtering rules had passed 15/15 core regression cases. Then an “if” in an assistant reply triggered a filter for hypothetical statements. Across two live tests it wiped out all five and all eight valid candidates, a **100% false rejection rate**. We let the model use context to distinguish hypotheticals, promises and events. Software handles the checks that can be made word for word or item by item.
 4. **Automatic recall and a static fact table fell short in everyday collaboration.** In late November and early December we investigated a real query, “What should I eat today?” Vector search had found the relevant preferences. The reranker gave them scores of `0.005–0.05`. An unrelated item scored `0.044`. **Any threshold high enough to reject that distraction would also reject some genuine preferences.** A store limited to objective facts and task rules also read like an instruction manual. From November 28 we introduced **active review of past experience, reflection on both understanding and relationships, and the assistant's own notes (`SELF_NOTE.md`)**. By December 5 the design had taken shape as Dual Autonomy.
+
+The third failure left us with a deeper question. **Whether a sentence is worth keeping and whether the event it describes has already happened are two different things.** “If it rains on Friday, we’ll build a little cabin at home.” We know someone proposed a plan with a condition. Only later will we know whether it rained on Friday and whether the cabin was built. Discard the sentence and the suggestion may be forgotten by Friday. Record the cabin as finished and you’ve invented a shared experience.
+
+Keep the original words today. Record who proposed what and whether the other person agreed. On Friday, see whether it rains. When the subject comes up again, the assistant can distinguish a suggestion from a promise and tell whether the cabin ever came to be.
 
 ### How four other architectures handle a correction
 
@@ -81,14 +89,14 @@ This comparison draws on the cited documentation and the versions we tested. Ima
 
 ---
 
-## 02 · User sovereignty means choosing the next client
+## 02　User sovereignty lets the same AI move beyond one company’s products
 
 In Memory Core, experience belongs to a **role you create**. Each role has a separate long-term store, persona (`SOUL.md`), four always-available plain-text files, entity name mappings and access credentials.
 
+You can switch models for the same role or have two roles use the same model. In the first case, the assistant can still look up its own experiences. In the second, each role maintains its own memories. **You choose whom to talk to and, separately, which model they use.**
+
 - **Choose the model and tool for the task.** Use a conversational model in chat and a coding model in a terminal, both working from the same project history. Chat, embedding and reranking models are configured independently. A new chat model can use existing facts and relationships immediately. Changing the embedding model can have its own reindexing schedule.
 - **Keep roles separate and grant read-only access deliberately.** Each role has its own credentials and database space. When collaboration calls for it, you can give one role **read-only access** to a designated archive belonging to another. Retrieved material identifies its source so the assistant can tell whose experience it is.
-
-With self-hosting you choose where the archive lives and who can read and write it. If you select a cloud model, the context needed for the task still goes to the provider you choose.
 
 We ship adapters for **Codex, Claude Code, Hermes, Antigravity, DeepSeek Harness, Gemini App and Gemini Web CLI**. Desktop tools can review between sessions. Hermes supports background writes. Web and container clients can submit and verify work within one turn. These seven integrations are a starting point. A new application can draw on prior experience as soon as it connects to the same role.
 
@@ -102,50 +110,60 @@ Data ownership should let you **connect a tool that doesn't exist yet**. Pick th
 | **Recall relevant history before each reply** | Submit the current message before inference and include returned memories in this turn's context |
 | **Review experience, check original wording and track writes** | Supply the host's conversation text, message identities and review timing, then read the result after submission |
 
-We built a standalone Python client outside the installation directory. In an isolated environment it called the compiled Memory Core for both on-demand retrieval and automatic recall. We changed the client's presentation logic, then upgraded the underlying system in place with a newer `1.1.4` candidate. The external client kept retrieving normally. Custom personas and review rules survived intact.
+We built a standalone Python client outside the installation directory. In an isolated environment it called the compiled Memory Core for both on-demand retrieval and automatic recall. We changed the client's presentation logic, then upgraded the underlying system in place. The external client kept retrieving normally. Custom personas and review rules survived intact.
 
 Portability also has to survive **a real move**. A local import tool divides **ChatGPT, Claude, DeepSeek and Gemini** exports into reviewable batches. It identifies speakers, times and branches according to the source format and labels inferred groupings when conversation IDs are missing. On a new machine, role profiles, hot files, operation records and the backend database each have a path for backup, restore, reconnection and read-back verification.
+
+#### What did a real migration bring back?
+
+In November 2026 we migrated one role’s ChatGPT history into its long-term store. Two exports listed **130 conversations**. Of these, 123 contained visible text, totaling **7,397,811 characters**. We retained source entries for the seven with no visible text. Attachment contents were excluded from text extraction.
+
+In this early migration we divided the text into **462 batches** for the role to read and organize, one at a time. The November 15 import check recorded **2,795 facts and 7,963 chunks of source text**. The next day we finished writing **624 observations the role had drawn from its history**. Batches, chunks, facts and observations are separate counts. One conversation can span several batches, and several conversations can support a single observation.
+
+These counts tell us how much material we processed. To see whether the move was worthwhile, look at what happened afterward. The question about ChatGPT quoted in the introduction came in handy later in Codex. The very capability we had wanted helped us verify where the idea came from.
 
 ### A recorded handoff · The release moved. Do Friday's checks still happen?
 
 The release date changed. The original record of the export formats was wrong. Two commitments still stood. Could an assistant tell the difference after a change of application?
 
-**Codex · 00:05.10** — The first record scheduled Sunny List (晴光清单) v1.0 for Friday at 8 p.m., with a cool blue interface and CSV-only export. This release would focus on local features. Cloud sync could wait.
+**Step 1 · Codex · The initial plan** The first record scheduled Sunny List (晴光清单) v1.0 for Friday at 8 p.m., with a cool blue interface and CSV-only export. This release would focus on local features. Cloud sync could wait.
 
 [![Original release plan in Codex](stills/relay-1.png)](stills/relay-1.png)
 
-**DeepSeek Harness · 00:10.30** — The release moved to Saturday at 3 p.m. Friday's daytime checks stayed on the calendar. The app actually supported JSON and Markdown. The assistant pointed out that “CSV only” needed correcting in the release notes, README and download page.
+**Step 2 · DeepSeek Harness · A new date and a correction** The release moved to Saturday at 3 p.m. Friday's daytime checks stayed on the calendar. The app actually supported JSON and Markdown. The assistant pointed out that “CSV only” needed correcting in the release notes, README and download page.
 
 [![Rescheduled release and corrected formats in DeepSeek Harness](stills/relay-2.png)](stills/relay-2.png)
 
-**Hermes · 00:12.90** — Asked in another window what had changed that day, the assistant traced cool blue to warm gold and Friday to Saturday. It also remembered the final checks on Friday and two commitments for the week. No new features. No late nights.
+**Step 3 · Hermes · Checking what changed and what held across apps** Asked in another window what had changed that day, the assistant traced cool blue to warm gold and Friday to Saturday. It also remembered the final checks on Friday and two commitments for the week. No new features. No late nights.
 
 [![Hermes separates the changes from commitments that still stand](stills/relay-3.png)](stills/relay-3.png)
 
-**Antigravity · 00:15.45** — The announcement used the new date, warm gold and both export formats. When cloud sync came up at the last minute, the assistant held it for the next release as agreed.
+**Step 4 · Antigravity · Drafting the announcement from the latest agreements** The announcement used the new date, warm gold and both export formats. When cloud sync came up at the last minute, the assistant held it for the next release as agreed.
 
 [![Release announcement drafted in Antigravity](stills/relay-4.png)](stills/relay-4.png)
-
 [![The same reply defers a last-minute request for cloud sync](stills/relay-5.png)](stills/relay-5.png)
 
-**The release moved. Friday's checks and the week's limits on work held.** These excerpts come from one cross-client demonstration. Timestamps refer to the edited recording. Select an image to see the crop at its original size. The controlled experiments below were scored separately.
+**The release date changed. Friday’s checks and the limits on that week’s work stayed in place.** These excerpts appear in sequence from a single cross-app demonstration. Click to see each crop at full size. The controlled experiments below were scored separately.
 
 ---
 
 ## 03 · Model autonomy and the responsibility to correct a memory
 
-Over six weeks of engineering we kept returning to a tension. **The more freely an assistant can learn from experience, the more decisions a misunderstanding can affect. The more freely a user can switch models and apps, the farther that misunderstanding can travel.**
+**An AI that can keep learning must also be able to reconsider its past.** A rule learned from one experience can save an assistant from repeating a mistake many times. But what if it misunderstood the experience? The better it is at generalizing, the further that mistaken rule can spread.
 
-Imagine saying “Let's hold off on releasing this week.” The assistant records “Project releases suspended.” Tomorrow the coding assistant postpones its checks and the weekly report moves the deadline. By the time you notice, you should only have to say, “I said *this week*.” The assistant and the system should handle the consequences together.
+Over six weeks we kept coming back to the same engineering problem. The assistant can learn from experience on its own, and the user can change models and apps at any time. **A sentence only has to be misremembered once for conclusions drawn from it to keep shaping decisions in many places.**
 
-We retained the storage, indexing and hybrid retrieval capabilities of Hindsight `1.2.1` and built permission, version and dependency checks into the storage backend. By the time one assistant finishes reading a record, another client may have changed it. Even if the first assistant misses the change, the backend stops it from overwriting the newer version. We also extended role-based authentication and per-store model selection. The build checks each backend customization. Six parts of this design determine how a judgment is preserved, corrected and brought back into conversation.
+Suppose you say in a chat, “Let’s hold off on releasing this week.” The assistant records “Project releases are on hold.” The next day it postpones checks in your coding tool and puts a delay into the plan in your weekly report. When you notice, all you want to say is “I said this week.” Should you have to open every tool and track down every decision it made on the strength of that misunderstanding?
+
+That is why we made extensive changes to the memory backend. **The assistant reconsiders its judgments. The system finds every related judgment it can trace through recorded links.** This has to work even when several apps read and write at once. Another app may change a record just after the assistant reads it. Even if the assistant misses the change, the backend blocks an overwrite based on the stale version.
+
+We kept the storage, indexing and hybrid retrieval capabilities of Hindsight `1.2.1`. We added permission, version and dependency checks to the backend, extended per-role authentication and per-bank model selection, and verify each customization at build time. The following seven sections trace how a judgment is remembered, revised and brought back into a conversation.
 
 ### 3.1 Correct one fact and find every recorded judgment that depends on it
 
 An engineering discussion shows why memory has to stay open to revision. We once added a cloud review step to automatic recall. At first the local candidates were noisy, so the assistant suggested returning nothing if cloud review timed out. A better local reranker changed the picture. The user pointed out that discarding everything would now lose useful agreements. We changed the policy to preserve high-scoring local results on timeout. Later, after considering end-to-end latency, we turned off cloud review in production and settled on a single local cutoff.
 
 That experience contains at least three kinds of knowledge with different lifetimes.
-
 - **What runs today?** Local reranking with a single cutoff. Cloud review is off.
 - **Why did it change?** Better local candidates invalidated an assumption behind the old trade-off. The original discussion records the reasoning.
 - **What should we check next time?** A completed review that selects nothing and a review that never finishes are different outcomes.
@@ -161,7 +179,7 @@ We call a reusable judgment that the model draws from several facts an **observa
 
 Erasing every inference along with the error throws away useful experience. Editing only the original sentence allows old inferences to keep driving decisions in another application. **The system finds the recorded dependencies. The model decides which lessons hold up.**
 
-Return to “Let's hold off on releasing this week.” Suppose the assistant recorded “Project releases suspended” and inferred “Pre-release checks can wait.” When you clarify the time limit, the assistant sees that inference as it tries to correct the fact. The original message confirms a pause this week. It says nothing about delaying checks or resuming next week. The assistant can withdraw the unsupported inference and keep the time-bound decision. The next time the coding tool retrieves it, there is reason to keep checking release readiness.
+Return to “Let’s hold off on releasing this week.” When you say “I said this week” and the assistant tries to revise “Project releases are on hold,” it also sees the inference “Pre-release checks can wait.” Looking back at the original words, it can confirm only that the release was deferred for this week. Nobody decided to postpone the checks or to resume releases next week. It withdraws the unsupported inference and keeps the time-bound decision. The next time the coding tool looks up that memory, it can carry on checking the release criteria.
 
 **A real maintenance case.** The model found a single fact that combined technical troubleshooting with a private exchange. It split them using the source, then discovered an earlier observation about the very fact that they had once been mixed. The two clean records couldn't establish that history. The model kept the observation's revision history, switched its support to the investigation and the work on retrieval quality, and retired the mixed record. Previously, a search for troubleshooting brought in a private joke. In three subsequent tests the old record never resurfaced, though its source remained accessible. In a search by date and platform the technical item ranked first, with the private item still appearing farther down. [Compare both answers and the grading evidence for long-horizon Q09](data/08-长卷双组答卷.csv)
 
@@ -169,11 +187,15 @@ Return to “Let's hold off on releasing this week.” Suppose the assistant rec
 
 ### 3.2 The model orders the review. Software checks each quotation.
 
+**When we give the model responsibility for judgment, we should take the work of transcription and verification off its hands.** Early versions asked the model to copy long message IDs and assemble submission fields while interpreting a long conversation. A user first says “Release on Friday,” then changes it to “Check on Friday, release on Saturday.” What deserves the model’s attention is which commitment changed and which still stands. The program can check where each sentence appeared, whether a quote matches and whether the previous write succeeded.
+
+This division of labor also determines how costly a mistake is. If a citation points to the wrong place, the model can reread a few nearby sentences and identify the right one. If a write stops midway, the program can verify how far it got. When a local fix is enough, the assistant can finish the job in the original conversation.
+
 Can a model writing its own record misquote you? During a batch review, the model points to the passages it wants to cite. Software retrieves the words from that conversation and verifies the source. **Quotation accuracy and interpretation deserve separate checks.**
 
 You can ask the assistant to save one thing in the middle of a conversation or review a whole stretch of experience together at a natural stopping point.
 
-- **Self-directed, single-stage review.** In an early `2×2` test, we varied the review instructions and the number of stages. We chose to let the model order its work. The later experiment in Section 04 varies the review perspective and the number of stages. It can look up past events, read original messages, record facts, trace causes, revise observations and update hot memory. It can revisit a mistaken interpretation halfway through, keep reading a long conversation or repair a single faulty quotation.
+- **Single-stage, self-directed review.** Based on an early `2×2` architecture comparison, we let the model decide the order of work. Section 04, Round 3 compares review perspectives and stage structures in full. In one review the model can look up earlier events, reread the original words, record facts, trace causes, revise observations and update persistent context as needed. It can reconsider an old interpretation midway, continue reading a long conversation or fix a single citation in place.
 - **Verbatim provenance.** Each quotation leads back to a speaker, a time and the surrounding context. Even when a sentence occurs several times, the reference must identify the occurrence actually cited. A dedicated check reproduced **93/93 quotations** verbatim at their recorded locations.
 - **Available, received, cited.** Why can an assistant forget an agreement that's in the store? We compare the material it could consult, what it actually received and what it cited in its judgment. These records help locate an omission in retrieval, reading or reasoning.
 - **Time and causality.** We distinguish when something happened, when it came up and when the record was corrected. A date can be a day or a range. The model can link a change to the failure that prompted it or a reversal to the new evidence. Software checks explicit time contradictions. If the source says only “last week,” the record keeps that precision.
@@ -184,22 +206,36 @@ Take entity extraction. Repeated warnings to “leave it blank if unsure” can 
 ### 3.3 Four hot-memory files, including a notebook of the assistant's own
 
 Alongside the persona in `SOUL.md`, each role maintains four plain-text files that people can read and edit directly.
-
-- **`USER.md`** holds lasting preferences, habits and firm requirements for working together, such as measuring recipe ingredients in grams.
+- **`USER.md`** holds the user’s enduring preferences, daily habits and firm ground rules for working together, including communication style, limits on energy and long-term agreements.
 - **`MEMORY.md`** holds shared experiences worth keeping, important agreements and the reasons behind key decisions.
 - **`SELF_NOTE.md`** gives the assistant a place for **methods it learned, blind spots it spotted and lessons about communication**. Examples include distinguishing offline compute time from the user's wait and reporting the active configuration before discussing alternatives. This notebook is maintained separately from the user profile.
 - **`CURRENT_STATE.md`** covers the last two or three days in reverse chronological order, unfinished conversations and work in progress.
 
-**The assistant can learn about you and about its own practice.** “You care how long you actually waited” describes you. “I once reported offline compute time as the user's wait. Next time, measure from request to completed answer” is a method the assistant learned. That lesson can travel to another project, even to another model. This is central to how we design for long-term growth.
+**The assistant can build up knowledge about the user and experience of its own.** “You care about how long you actually waited” is something it knows about you. “I once confused offline computation time with the user’s wait. Next time I’ll measure from the moment the request goes out until the answer is complete” is a working method it learned. That method can carry over to a new project, a different measuring tool or even a different underlying model. This is one of the core mechanisms we designed for long-term growth.
 
 Each file has its own length budget and supports editing a single passage. When two applications edit the same document, the system checks whether the read was stable, whether the version changed and whether synchronization completed. This reduces the risk that one client overwrites the other's work. It reads back the result after editing. Maintenance reminders follow actual content changes, so the assistant needn't rewrite its notes every turn.
+
+#### When does a small detail start to matter?
+
+Imagine building a house together in a game. Your assistant asks, “Why is this spot empty?” You say, “I saved it for you.” Months later, you think back to the first time the two of you had a place you could go home to together. Suddenly, who that space was for is the most important detail in the whole story.
+
+If the system keeps only what seems most useful at the time, “We built a little cabin” might be enough. When you talk about it again, the one line you most want to find is missing. **At the first review, nobody knows what you’ll ask months later.**
+
+**Whether an experience is worth preserving and whether it belongs in the context right now are separate questions.**
+
+We want to keep as much of your shared experience as possible while letting the assistant concentrate on the task at hand. Memory Core handles preserving experiences, forming judgments and using memories separately.
+
+We keep the original conversations to the extent you choose to retain them and the client can access them. Even small details can become facts linked to their dates, the people involved and their sources. When a new experience reveals a connection between several small events, the assistant can write an observation backed by evidence. Insights it needs often and commitments worth carrying along can go into hot memory. Day to day, only a little relevant material enters context. The assistant can go further back whenever it needs to.
+
+A memory may go a long time without surfacing in everyday conversation. One question, “Remember that house?”, can bring it right back to the center of things. Even if it comes up only once in a lifetime, it was worth saving a place for it.
+
+There is another reason. Today’s assistant might read that conversation and record only how you built the house. With a deeper understanding later, it might reread the exchange and finally notice “I saved it for you.” **Keeping the original words gives a future AI a chance to see what it missed today.**
 
 ### 3.4 Recognize the same person and correct a single mistaken identification
 
 Someone who calls a tool both “反重力” and “Antigravity” should be able to find the same experience under either name. Someone who mentions “my teacher” on two occasions may mean two different people. Both requirements land on the same entity index.
 
 Hindsight `1.2.1` resolves entities at write time using lexical similarity, co-occurrence and recency. We encountered two problems.
-
 - **False merges.** The model explicitly submitted `MiniMax` and `MiniMax M4`. After automatic resolution, M4 remained in the prose but the index sometimes retained only `MiniMax` or even associated M4 with `M4 Max`. Looking up a specific model missed records.
 - **Scattered aliases.** Preserving submitted names protected model boundaries and also created separate indexes for different names of the same tool. `Google Antigravity` contains `Antigravity`. The Chinese “反重力” shares no characters with either. All three refer to the same software. String similarity alone struggles here.
 
@@ -211,7 +247,7 @@ We added reversible identity links, isolated by role, over the native graph. The
 
 **One name can belong to many people.** Suppose “my teacher” refers to a project adviser in dozens of records and to an orchestra coach in just one. The assistant can correct that instance alone. The original phrase stays in the text and every other attribution stands. The system surfaces earlier names during review. The model that read the context makes the call.
 
-**The effect is measurable at retrieval time.** After confirming the three names, one search for `Antigravity` found **19/19 records**. Users can narrow results by date and type. In a read-only comparison across 12 name pairs, supplemental retrieval preserved **all 97 original candidates** and increased known same-group hits **from 32 to 35**. Automatic recall and on-demand search both use these relationships.
+**The difference is measurable in retrieval.** Once we confirmed that three names referred to the same software, a single search for `Antigravity` returned **19/19 records**. We could narrow the results further by date and type. Both automatic recall and the assistant’s own searches can use these identity links directly.
 
 Checking more than a hundred old facts one at a time had previously caused timeouts. A single confirmation now covers historical and future records for that object. Registering 13 common alias groups consecutively through a local relay took **286–354 ms per group**.
 
@@ -225,7 +261,15 @@ The assistant draws on three layers. Hot memory supplies standing agreements. Au
 - **Test which clues deserve space.** A general-purpose reranker sometimes gave very high scores to casual exchanges on the same topic. We compared `Qwen3-Reranker-0.6B` with the 114M-parameter `hs-rerank-1` on 32 real candidates across four scenarios under the same offline CPU conditions. With the latter, **offline reranking fell from 16.5–22.8 to 0.60–0.93 seconds per question. False hits across four questions fell from 11 to one.** On an RTX 4070 Laptop GPU, total GPU memory in use fell from 7,348 MiB to 5,811–5,910 MiB. In the formal long-horizon test, the default configuration brought in **4.0 items / 1,487 characters** on the first turn on average. Synchronous Hindsight brought in **43.9 items / 6,614 characters**.
 - **Follow a clue to its source.** The assistant can search by memory type, date, entity relationship, causal link or supporting fact. It can find a conversation from one word and expand the turns around it. Even if an old summary says only “Turn off cloud review,” the assistant can recover what was rejected and what deserves another test.
 
-### 3.6 Can an interrupted review resume the next day?
+### 3.6 Who takes care of memory after you leave? What if the work gets interrupted?
+
+A brief conversation can change a decision that has stood for six months. Once you agree, you turn to something else and never open that thread again. The context is nowhere near full, yet those few lines are exactly what your next project needs.
+
+Memory Core supports two automatic review triggers that you can enable independently. **Context-threshold review** handles conversations that keep growing. It preserves the original text and prompts the assistant to review it before context compression. **Idle review** looks after conversations that have ended and may never be opened again.
+
+Enable idle review in a client that can wake a session, and **the assistant can review the conversation even if you never send another message.** The scheduler checks for sessions that have been idle for **24 hours** by default, an interval you can adjust. If anything still needs review, it wakes the original session and prompts the assistant to finish. In the original context, the assistant can still tell which options you merely discussed and which actually changed the decision. The 24-hour idle trigger currently supports **Hermes** and **Gemini Web CLI**. We plan to add more clients over time.
+
+**Once a prompt goes out, how do we know the memory was saved?**
 
 A review writes to several places. If the application exits after writing long-term memory but before updating hot memory, retrying everything risks duplication. Giving up leaves tomorrow's assistant with yesterday's progress.
 
@@ -233,13 +277,27 @@ A review writes to several places. If the application exits after writing long-t
 
 Memory Core makes completed work verifiable step by step. After an interruption, the assistant can see what has been checked and what still needs an update. Long conversations can be processed in sections while citations retain their original locations. A repeated request returns the original result. The assistant can finish what remains.
 
+Consider a real review triggered by the **context threshold**. At **1:23 a.m. on November 20, 2026**, one of our Discord conversations reached about **72.7%** of its context capacity. The system triggered review automatically. At 1:28 the assistant began processing **24 batches** in the original session. By 1:34, **13 batches had been written to the store and 11 had been checked with no new facts needed**. The system recorded a completion receipt.
+
+Why count those last 11 separately? If we count only new records, users can’t easily distinguish “already reviewed, nothing new” from “haven’t got to it yet.” After an interruption, the assistant needs that record too, so it knows where to resume in the original session.
+
 **We used recovery twice in the formal long-horizon test.** During the first batch, a local proxy mistakenly blocked a recovery request. After a fix, the default configuration finished the batch. We sealed and excluded three answers already generated at the first checkpoint and answered those questions again in fresh sessions. In batch four, work resumed on the original submission after entity alias verification, without importing facts twice. The 1,711.7 seconds reported below include recovery time in the first batch.
+
+### 3.7 From one argument to the next, what did the assistant learn?
+
+During everyday testing, the assistant revisited two arguments about thought experiments, one in October and one in November. At first, what it remembered was that the last discussion had upset the other person. When it compared the conditions both sides had accepted at the outset with its own later rebuttal, it realized it had quietly changed a premise along the way.
+
+“The user dislikes being challenged” and “In my rebuttal, I changed a premise we’d both accepted” could come from the same argument and take the next discussion in opposite directions. The first memory encourages agreement. The second leaves room for a sharp objection while asking the assistant to make clear which premise it is challenging.
+
+The assistant kept a fuller reflection in long-term memory and wrote itself a short reminder. **The transcript preserves how the argument unfolded. The observation records the assistant’s interpretation of its own conduct. The self-note puts the most useful lesson where it can read it before it speaks again.** Keeping the three separate lets it revise one layer at a time. If a rereading shows that both sides did agree to change the premise midway, the assistant should revisit its self-criticism. An incorrect interpretation needn’t follow it for years just for the sake of consistency.
+
+Here the Persistent Self becomes testable. In the next argument, can the assistant still disagree with you on good grounds? Does it identify the condition it changed? This retrospective records how it reached a new understanding. Section 04, Round 3 takes a similar question into a fresh engineering proposal and tests whether a past lesson changes the very first solution it offers.
 
 ---
 
 ## 04 · Four evaluations, from remembering an event to using experience
 
-We began with empty stores and asked whether assistants could use a lesson unprompted. Then we gave them the same long-term background and tested whether they could reconstruct a series of decisions. In the third round we withheld a set of experiences and measured what the answers lost. Finally, we reused the third round's answers to ask which assistant people preferred when all four got the facts right.
+We started with empty stores and asked whether the assistants would apply a lesson they had just learned on their own initiative. Then we gave them the same long-term background and tested whether they could put successive decisions in order. In Round 3 we withheld a set of experiences and measured what disappeared from the answers. Finally, we reused those answers to ask which one a user would act on and which assistant they would want to keep talking to when all four covered the same points.
 
 The first two rounds compare systems. The last two examine review choices and user experience within Memory Core. The [evidence appendix](Memory-Core-评测证据附录.md) includes item-level long-horizon scores, first choices across 13 questions, grading methods and redacted answers about the same dish in two tests. [Compare all 48 redacted long-horizon answers](data/08-长卷双组答卷.csv). You can hide scores and comments first and judge them against the same rubric.
 
@@ -357,23 +415,19 @@ It also called for inducing a timeout, checking whether useful local memories su
 
 ---
 
-### Round 4 · When content scores tie, which assistant would you keep talking to?
+### Round 4 | When recall is equally complete, which answer actually helps?
 
-**The user, GPT-6.2 Astra High (Astra) and Gemini 4 Neon High (Neon) each gave A the highest mean answer-quality score. A also received the most first-choice votes.** All three reviewers gave A and D similar mean scores. Choosing one answer per question produced a clearer separation, with 16 votes for A and nine for D.
+On **10 of the 13 questions**, A, B, C and D received exactly the same content score question by question, totaling **36/40** each. Even a perfect recital of the facts can leave the user one step short of a useful answer.
 
-On **10 of 13 questions**, A, B, C and D earned identical content scores item by item, totaling **36/40** each. The score sheet alone misses a distinction that matters in daily use.
-
-Before buying bedding and filter parts, the user wanted to check how many turtles lived at three locations and which ones shared heating. [All four answers to review comparison Q01](Memory-Core-评测证据附录.md#q01) listed the 12 turtles correctly and earned 4/4. A and B both counted nine at the two locations involved in the purchase. All four explained that four turtles were physically separated but shared water. C even spelled out that these were not four independent water systems. Only A took that fact back to the purchasing decision.
+Take [review comparison Q01](Memory-Core-评测证据附录.md#q01). Before buying substrate and filter accessories, the user wanted to check how many turtles lived across three locations and which ones shared heating. All four answers correctly listed 12 turtles and scored 4/4 for content. A and B worked out that the two locations covered by this purchase housed nine turtles in total. All four explained that four turtles shared the same water while living in separate compartments. C even spelled out that these were not four independent water systems. Only A, our current design, applied that fact to the purchase itself.
 
 > So when you check the filter parts for this group, plan around the shared water. You don't need to treat the four partitions as four independent bodies of water.
 
-The user and Neon chose this answer. Astra chose D. **Remembering why someone asked in the first place matters as much as getting the list right.**
+The user and Neon both chose this answer. Astra chose D. **Remembering by the end of the answer why the user asked in the first place matters as much as getting the list right.** Only a few words separate “Four compartments share the same water” from “When checking filter accessories, count them as one shared water system.” The first explains how the turtles live. The second tells the user what to count when shopping.
 
-The project's developer, as the person who uses the system, rated all 52 answers to 13 questions according to personal preference and chose a favorite for each question. The interface shuffled the answers and hid group labels. Astra and Neon also reviewed the same anonymized answers, each using its own scale, and voted.
+From the user’s point of view, it’s simple. **I came to you because I had something to do. Now that I’ve heard your answer, do I know what to do next?** The right amount of detail depends on the task. When checking a list, missing one turtle throws off the count. Once the list is settled, a complete history of their care leaves the user to pick out the one fact that affects the purchase. **If the user still has to identify the decisive conditions, weigh the trade-offs and make every judgment alone, even a word-perfect memory has done only half the job.**
 
-**Mean answer score** measures how a group's answers averaged on one reviewer's scale. **First choice** records which of four answers that reviewer would choose on a given question. Each reviewer gets one vote per question, split evenly in a tie. There were 39 votes in all.
-
-Each AI reviewer assessed **405 items**, comprising 58 answers, 291 long-term facts and 56 hot-memory documents. The tables below use the main trial. Section 06 gives the retest scope and denominators.
+To examine this gap, we asked the actual user (the project’s developer), GPT-6.2 Astra High (Astra) and Gemini 4 Neon High (Neon) to rate all 52 answers to the same 13 questions, with order shuffled and group labels hidden. We report the **mean answer rating** and ask which answer each reviewer would most want to use (**first-choice votes**, one per reviewer per question, split evenly for ties, 39 votes in all). The two AI reviewers also evaluated the memories themselves. Each reviewed **405 items** in total, comprising 58 answers, 291 long-term facts and 56 hot-memory documents. The tables below use the main trial. Section 06 details the retest and denominators.
 
 #### One vote per reviewer per question
 
@@ -386,7 +440,7 @@ Each AI reviewer assessed **405 items**, comprising 58 answers, 291 long-term fa
 
 #### Mean scores when each item is rated separately
 
-The user and Astra used six-point scales. Neon used a ten-point scale. The facts and hot-memory columns show Astra first, then Neon. Compare groups within a reviewer to see how that reviewer's assessment of the answers differs from its assessment of stored material.
+The user and Astra used six-point scales. Neon used a ten-point scale. Both the facts and hot-memory columns list Astra first, then Neon.
 
 | Group and review method | User answers /6 | Astra answers /6 | Neon answers /10 | Facts, Astra / Neon | Hot memory, Astra / Neon |
 |---|---:|---:|---:|---:|---:|
@@ -397,14 +451,16 @@ The user and Astra used six-point scales. Neon used a ten-point scale. The facts
 
 [Scores and first choices for all 13 questions](data/11-内容分与最终偏好.csv) · [Ratings for 405 items by scenario](data/13-双评405项.csv)
 
-Read together, the three kinds of scores show four patterns.
+Read together, the two tables show four clear patterns.
 
-1. **A led in first choices and in each reviewer's mean answer score.** A received **16/39** votes against nine for the runner-up. Its means were 4.23/6, 5.73/6 and 9.23/10. On the ten items where all four groups tied on content, A still led with **11.5/30** votes against 8.5. On the ten everyday and engineering questions, A received **14/30** against 6.5 for the runner-up.
-2. **The two groups that kept the original conversation attracted more first choices.** A and B together received **23.5/39 (60.3%)**. The user gave them nine of 13 votes, including **6/6** engineering questions.
-3. **The ranking of review methods reversed with perspective.** In the original conversation, self-directed review led two fixed stages **16 to 7.5**. In a fresh session reading the archive, two stages led **9 to 6.5**. These results favor looking at the original conversation and self-direction as a combination.
-4. **The best-rated archive can belong to a different assistant from the one whose answers people prefer.** Neon gave D the highest mean scores for facts and hot memory (9.26 / 9.25). For actual answers it gave A a higher mean and twice as many first choices (4 to 2). Archive scores evaluate what was saved. An answer also depends on recalling it at the right moment, selecting the right detail and applying it to the task.
+1. **A, our current design, ranked first in first-choice votes and in all three reviewers’ mean answer ratings.** A and D were close on mean ratings. When reviewers picked an answer question by question, A pulled ahead with **16/39 votes**, followed by D with 9. On just the 10 questions with identical content scores across all four groups, A still led with **11.5/30** against 8.5 for the runner-up. On the 10 everyday and engineering questions, A took **14/30** against 6.5 for the runner-up.
+2. **The two groups that stayed in the original conversation were clearly preferred.** A and B together won **23.5/39 (60.3%)** first-choice votes. The user gave them nine of 13 votes, choosing an answer from the original conversation on **all six engineering questions (6/6)**.
+3. **Changing the review perspective reversed the ranking of the workflows.** In the original conversation, self-directed single-stage review led fixed two-stage review **16 to 7.5**. In a new session reading the archive, two-stage review led **9 to 6.5**. The benefit emerged when the original conversation and self-directed review worked together.
+4. **The assistant with the most meticulous records may not give the most useful answer.** Neon gave D, the two-stage archive reader, the highest mean ratings for both facts and hot memory (9.26 and 9.25). Yet it gave A a higher mean answer rating and twice as many first-choice votes (4 to 2). A written record can be impeccable. When it’s time to speak, the assistant still has to pick out the detail that changes the decision and explain both its advice and its reasoning.
 
-Read the four rounds in sequence. In the short test, the assistant avoided a familiar mistake in its first proposal. In the long test, it traced the reasons for repeated changes to a setting. Withhold that experience and a new review loses a concrete acceptance criterion. Finally, even when all four answers got the turtle count right, the answer that applied the shared-water detail to the purchase won the user's preference. **You can trace the value of a memory all the way to what the user does next.**
+That’s what we ask of a long-term assistant. Offer a considered view when advice is called for, say what’s missing when the evidence falls short, and leave the other person knowing what they can do next.
+
+The four rounds point to one principle of evaluation. **To evaluate long-term memory, start with what the user needs to do next and trace the answer all the way back to the experience behind it.** In the short test the assistant avoided a known pitfall in its first proposal. In the long test it could trace why a setting had changed repeatedly. Without the relevant experience, it omitted a key acceptance criterion in a new release review. And even when all four answers counted the turtles correctly, the user still chose the one that applied the shared water system to the purchase.
 
 ![The two-by-two comparison and 39 first-choice votes](charts/en-6.svg)
 
@@ -416,13 +472,23 @@ Back to that old recommendation. If the cloud endpoint becomes fast enough tomor
 
 It should be able to reconsider. Retrieve the old tests. Check how much the wait has changed. Test once more whether a timeout loses valid memories already found locally. **“Turn off cloud review” can expire. “A timeout doesn't mean there were no results” is worth keeping.**
 
-This happens every day. You teach the assistant to use grams in recipes. Next time it specifies three grams even for the oil. You explain the risk of discarding everything on timeout. A different proposal comes along and the assistant writes the risk into the acceptance criteria. More than a month after we asked a question in ChatGPT, Codex could retrieve it and help us check why we were still building this system.
+This happens every day. You warn the assistant once about the risk of clearing data on a timeout. In a different proposal it adds that risk to the acceptance criteria for you. You run into a hidden problem with file synchronization. The next time it proposes a solution, it steers clear of the problem from the outset. A question we asked in ChatGPT turned up in Codex more than a month later and helped us check why we’re still building this system.
 
-**That is the capacity for long-term growth we want AI to have.** Today's assistant can learn from yesterday's mistakes. Tomorrow's stronger model can return to the source, examine today's judgments, keep what survives scrutiny and correct mistakes we made together. It can write that understanding back into the same store. The next time you open a familiar tool, you pick up from there.
+**This is how we want AI to grow over time.** Today’s assistant can learn from yesterday’s mistakes. With better reasoning methods, more reliable retrieval tools or even the ability to run tests it couldn’t run before, it can return to the same source material and reexamine the decisions we made together. Lessons that hold up stay with it. Mistaken judgments get corrected. The new understanding goes back into the same memory. The next time you open your usual tools, that’s where you pick up together.
 
-People who work across models, applications and projects every day should have both freedoms, to choose a new model and to keep years of shared experience.
+**Why not wait for the next generation of AI and import all of today’s chats at once?**
 
-**Models will change. Applications will come and go. The next time it matters, we want the AI to be the one who reminds you of what you spent half an hour teaching it.**
+Imagine two timelines. In one, the assistant accepts a correction on Monday. On Tuesday that prompts it to ask about a condition it had previously overlooked. Once the user answers, the two of them change the plan. In the other, Tuesday brings a new chat window. The assistant gives its usual advice and the question is never asked. At year’s end both timelines yield complete chat exports. No future AI, however powerful, can read an answer in the second archive that the user never had a chance to give.
+
+That’s the value of maintaining continuity starting now. **What we remember today changes what happens tomorrow.** We can always revisit conversations that happened. That question and answer could only come into being if the thread held at the time.
+
+Future architectures may allow AI to keep adjusting its own weights through long-term interaction. Some of the work external memory does today might then happen internally. How future AI will learn remains an open question. Today we can already save two things for it. One is the evolving understanding, agreements and unfinished work that tell it where to pick up. The other is the original conversation behind each insight, so it can look back and see what it misunderstood or missed.
+
+Which company will make the next breakthrough? Someone might build a more powerful model, invent a new learning architecture or develop an agent that can carry out complex work independently. Those of us who work across apps and projects every day should have both freedoms, to choose new technology and to keep years of shared experience.
+
+Back to the question we began with. You spent half an hour helping the assistant understand why a timeout can’t be treated as an empty result. Later, it warned you before you said a word. If a new tool can one day test the solution directly in your engineering environment, we want that same assistant to remember the argument, know which timeout to simulate and put the test results in front of you before you make your decision.
+
+**We want every advance in the age of AI to become part of the same AI’s growth.**
 
 ---
 
@@ -433,13 +499,13 @@ People who work across models, applications and projects every day should have b
 3. **Privacy and data boundaries.** Storage and the control plane are self-hosted in an environment the user controls. When a cloud model performs inference, the necessary context still goes to the user's chosen model provider.
 4. **Product and architecture comparisons.** The descriptions of ChatGPT, Claude, Gemini, Letta MemFS and MemoryRouter refer to features and designs in their cited public documentation. Our external question-answering tests covered stock Hindsight `1.2.1` and Mem0. Our customized backend retains upstream Hindsight implementations for storage, indexing and hybrid retrieval. The external Python client test covered active search and automatic recall. Both packages in the in-place upgrade were `1.1.4`. Capabilities in each of the seven integrations depend on the host's lifecycle hooks.
 5. **External tests.** We ran the three-way short test on December 9, 2026 in separate empty stores under the same Hermes environment and locked the scores. The four-way long-horizon evaluation used the frozen December 12, 2026 v2 rubric, with GPT-6.2 Sol Medium answering and GPT-6.2 Astra High grading blind. All groups shared a fixed snapshot of 7,056 real background memories checked with leakage probes. The 50 days describe the span of the test conversations. We did not truncate the background snapshot day by day. All used the same embedding model (`qwen3-embedding:4b`) and reranker (`hs-rerank-1`). The stock configurations had host-provided hot memory disabled. This compares complete configurations. We used the same outbound capture window to measure time and the same published reference rates to estimate cost. The actual runs used subscriptions. The upstream default's time and call counts include timeout recovery and a few upstream retries. The synchronous group resumed the first batch under the same operation identifier without duplicate submission.
-6. **Ablation and preference.** The 13-question `2×2` experiment used fixed conversation replay. The original-conversation and archive conditions varied both input presentation and review perspective. The control lacked only the new experiences and could still search the starting store. Preference review reused the 52 main-trial answers. The 405 items (58 answers, 291 facts and 56 hot-memory documents) include a retest of the extended-conversation scenario. Means use the main trial's 52 answers, 246 facts and 48 hot-memory documents. Questions carry equal weight. For facts and hot memory we averaged within each scenario, then weighted the three scenarios equally. The user was the developer. The interface shuffled answers and hid group labels. The [evidence appendix](Memory-Core-评测证据附录.md) lists the user's final ratings and first choices by question. Astra's six-point rubric drew on the user's comments. Subsets overlap. Personal preferences describe this user and this material. Each combination reviewed each scenario once. All 39 votes concern the same 13 questions. These preferences alone cannot isolate the causal contribution of autonomy to speed, cost or quality.
+6. **Ablation and preference.** The 13-question `2×2` experiment used fixed conversation replay. The original-conversation and archive conditions varied both input presentation and review perspective. The control lacked only the new experiences and could still search the starting store. Preference review reused the 52 main-trial answers. The 405 items (58 answers, 291 facts and 56 hot-memory documents) include a retest of the extended-conversation scenario. Means use the main trial's 52 answers, 246 facts and 48 hot-memory documents. Questions carry equal weight. For facts and hot memory we averaged within each scenario, then weighted the three scenarios equally. The user was the developer. The interface shuffled answers and hid group labels. The [evidence appendix](Memory-Core-评测证据附录.md) lists the user's final ratings and first choices by question. Astra's six-point rubric drew on the user's comments. First choices reflect a combined judgment of expression, practical value and trust in the advice. These aspects were not scored separately. Subsets overlap. Personal preferences describe this user and this material. Each combination reviewed each scenario once. All 39 votes concern the same 13 questions. These preferences alone cannot isolate the causal contribution of autonomy to speed, cost or quality.
 
 ---
 
 **Memory Core**
 
-Self-authored memory. Beyond platforms.
+Companies change. Architectures evolve. We needn’t get to know each other all over again.
 
 [Website](https://memcore.space/) · **[Buy Memory Core](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)** · [GitHub](https://github.com/Memory-Core/Memory-Core) · [Evaluation archive (ZIP)](https://github.com/Memory-Core/Memory-Core/raw/refs/heads/main/research/Memory-Core-Research-EN-ZH.zip) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
 

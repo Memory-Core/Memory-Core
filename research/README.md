@@ -2,18 +2,19 @@
 
 [Website](https://memcore.space/) · [GitHub](https://github.com/Memory-Core/Memory-Core) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
 
-**[Read in English](ARTICLE.md)　·　[阅读中文原文](技术正文.md)**
+| | English | 简体中文 |
+| --- | --- | --- |
+| Research · 技术研究 | [Article](ARTICLE.md) | [技术全文](技术正文.md) |
+| Founder · 创始人 | [Why I built Memory Core](FOUNDER.md) | [我为什么要做 Memory Core](创始人自述.md) |
+| Evidence · 评测 | [Evidence guide](EVIDENCE.md) | [评测证据附录](Memory-Core-评测证据附录.md) · [方法与数据字典](评测方法与数据字典.md) |
 
-[Evidence guide and data](EVIDENCE.md) · [评测证据附录](Memory-Core-评测证据附录.md) · [方法与数据字典](评测方法与数据字典.md)
+[Download the bilingual pack · 下载双语离线包](https://github.com/Memory-Core/Memory-Core/raw/refs/heads/main/research/Memory-Core-Research-EN-ZH.zip) · [SHA-256](SHA256.txt)
 
-Open **en.html** or **index.html** after extracting the offline bundle. Keep the folders together. The interactive archive and source excerpts retain the Chinese used for grading.
+After extraction, open **en.html** or **founder.html**. Keep all folders together. The interactive archive opens locally. Answers, reviewer notes, screenshots and source excerpts retain their original Chinese wording.
 
-解压后用浏览器打开 [英文网页](en.html) 或 [中文网页](index.html)。两种语言共用同一份评测资料，原答、评语和实录保留中文。
+解压后打开 [技术正文](index.html) 或 [创始人自述](创始人自述.html)，也可以直接打开 [交互评测档案](评测档案.html)。保留目录结构即可离线查阅。答卷、评语、实录和原文节选保留中文。
 
-
-用浏览器打开 [技术正文](index.html)，从文内链接进入 [评测档案](评测档案.html) 和 [样题附录](Memory-Core-评测证据附录.html)。离线使用时保留目录结构。评测档案用浏览器内置脚本交互，全部评测数据在本地读取。
-
-Markdown 阅读入口为 [技术正文](技术正文.md)、[样题附录](Memory-Core-评测证据附录.md)及[评测方法与数据字典](评测方法与数据字典.md)。图表位于 charts，下载数据位于 data。
+## Data · 数据表
 
 - [01-早期验证](data/01-早期验证.csv)　8 行
 - [02-短测逐题](data/02-短测逐题.csv)　24 行

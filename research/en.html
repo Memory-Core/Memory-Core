@@ -186,38 +186,41 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <a href="#sec-04"><span>03</span>Model autonomy</a>
 <a href="#sec-05"><span>04</span>Four evaluations</a>
 <a href="#sec-06"><span>05</span>Lasting corrections</a>
-<a href="#sec-07"><span>06</span>Methods and scope</a></nav></aside><main><div class="kicker">RESEARCH　/　LONG-TERM MEMORY <time datetime="2026-12-13">13 December 2026</time></div><h1>Memory Core<span>Building the most autonomous memory system of the Transformer era</span></h1><p class="lead"><strong>Freedom for users. Autonomy for AI.</strong> Our hypothesis is that when users own the memory store and the model that took part in a conversation can keep checking and revising its judgments, AI remembers more accurately and puts experience to better use the next time we work together.</p><div class="metrics"><a href="#long"><b>92 <em>vs</em> 79</b><span>50-day corpus · /96</span></a><a href="#long"><b>10<em> W </em>14<em> T </em>0<em> L</em></b><span>24 questions</span></a><a href="#efficiency"><b>40.9 <em>vs</em> 68.1</b><span>P90 · seconds</span></a><a href="#costs"><b><em>↓ </em>61.4<em>%</em></b><span>Est. $3.45 vs $8.95</span></a><a href="#preference"><b>16 <em>/ 39</em></b><span>First choices · 41.0%</span></a></div><p class="basis">The first four measures compare the default Memory Core configuration with stock Hindsight using synchronous recall on the first turn. The same model answered 24 questions in both conditions. A blind grader used a rubric fixed in advance. The slower questions took less time with Memory Core. Median times were 23.8 and 21.0 seconds, respectively. We priced both runs at the same API rates. The last measure comes from a separate comparison. The developer who uses the system and two AI reviewers each chose a favorite on the same 13 questions, for 39 votes in all.</p><article><div class="pack"><b>Evidence</b><a href="EVIDENCE.md">Reader’s guide</a><a href="评测档案.html#long/Q03">Answer pairs</a><a href="评测档案.html#pref">Preferences</a><a href="评测档案.html#files">Data ↓</a></div><section id="sec-01"><h2><small>Intro</small>When the weights are fixed, what can experience change?</h2>
-<p>The half hour you just spent in conversation generally leaves a Transformer&#39;s weights unchanged. At the next inference step, the model can work directly with the context in front of it and the material it can retrieve through tools.</p>
+<a href="#sec-07"><span>06</span>Methods and scope</a></nav></aside><main><div class="kicker">RESEARCH　/　LONG-TERM MEMORY <time datetime="2026-12-15">15 December 2026</time></div><h1>Memory Core<span>Building the most autonomous memory system of the Transformer era</span></h1><p class="lead"><strong>Freedom for users. Autonomy for AI.</strong> Our hypothesis is that when users own the memory store and the model that took part in a conversation can keep checking and revising its judgments, AI remembers more accurately and puts experience to better use the next time we work together.</p><div class="metrics"><a href="#long"><b>92 <em>vs</em> 79</b><span>50-day corpus · /96</span></a><a href="#long"><b>10<em> W </em>14<em> T </em>0<em> L</em></b><span>24 questions</span></a><a href="#efficiency"><b>40.9 <em>vs</em> 68.1</b><span>P90 · seconds</span></a><a href="#costs"><b><em>↓ </em>61.4<em>%</em></b><span>Est. $3.45 vs $8.95</span></a><a href="#preference"><b>16 <em>/ 39</em></b><span>First choices · 41.0%</span></a></div><p class="basis">The first four measures compare the default Memory Core configuration with stock Hindsight using synchronous recall on the first turn. The same model answered 24 questions in both conditions. A blind grader used a rubric fixed in advance. The slower questions took less time with Memory Core. Median times were 23.8 and 21.0 seconds, respectively. We priced both runs at the same API rates. The last measure comes from a separate comparison. The developer who uses the system and two AI reviewers each chose a favorite on the same 13 questions, for 39 votes in all.</p><article><div class="pack"><a href="founder.html">Founder’s story ↗</a><b>Evidence</b><a href="evidence.html">Reader’s guide</a><a href="评测档案.html#long/Q03">Answer pairs</a><a href="评测档案.html#pref">Preferences</a><a href="评测档案.html#files">Data ↓</a></div><section id="sec-01"><h2><small>Intro</small>When the weights are fixed, what can experience change?</h2>
+<p>The half hour you just spent in conversation generally leaves a Transformer's weights unchanged. At the next inference step, the model can work directly with the context in front of it and the material it can retrieve through tools.</p>
 <p>That leaves a hard problem for anyone who works with an assistant over time. You spend half an hour explaining why its earlier recommendation made perfect sense under the old conditions and how, after one component changed, following it would discard the most important information. The assistant understands. Will that correction hold tomorrow in a fresh window? What if someone proposes the old idea in different words a few weeks later?</p>
-<p>Even a million-token window filled with six months of discussion leaves one question open. <strong>You overturned three versions of the plan. Which statement should guide today&#39;s decision, and why?</strong></p>
-<p><strong>If a better model came out tomorrow, would you feel free to switch?</strong></p>
+<p>Even a million-token window filled with six months of discussion leaves one question open. <strong>You overturned three versions of the plan. Which statement should guide today's decision, and why?</strong></p>
+<p>There is a subtler kind of forgetting. In a new window, the assistant still knows your name, your profession and your preferences. In your last argument, it admitted that it had quietly changed a premise you had both agreed on. This time it makes the same mistake. Every detail of your profile survived. What disappeared was something it had learned about itself.</p>
+<p><strong>We want the changes that take place in the assistant as you spend time together to last, too.</strong> We call this design goal a <strong>Persistent Self</strong>. In engineering terms, we can follow a single experience to put it to the test. Can the assistant explain what it decided at the time and how it later spotted the problem? What will it do in another window, when you phrase the question differently? If its original judgment was mistaken, can it still find the evidence and reconsider?</p>
+<p><strong>If another company’s AI technology suits you better tomorrow, can you take your assistant with you?</strong></p>
 <p>We hesitated. ChatGPT could already remember a remarkable amount across conversations. That continuity made leaving expensive. You settle something with a desktop assistant, then explain it again on the web. You correct a misunderstanding on the web and your coding assistant keeps acting on the old conclusion.</p>
-<p>Early in the project we asked ChatGPT to look up a recent exchange so we could check its exact reply. In that window, the assistant couldn&#39;t retrieve the original wording. More than a month later, while preparing this article in Codex, we asked why we had built our own memory system. The assistant found the episode in Memory Core, followed the source reference and read back the very message we had exported from ChatGPT.</p>
+<p>Early in the project we asked ChatGPT to look up a recent exchange so we could check its exact reply. In that window, the assistant couldn't retrieve the original wording. More than a month later, while preparing this article in Codex, we asked why we had built our own memory system. The assistant found the episode in Memory Core, followed the source reference and read back the very message we had exported from ChatGPT.</p>
 <p><strong>A message written on one platform became the evidence we used on another to check why we started building.</strong></p>
-<p>That gives long-term growth a concrete meaning. A more capable model should inherit what its predecessor learned and be free to reopen the evidence, spot a condition the earlier model missed and reach a better judgment. Once checked and recorded, that judgment should be available to your other tools.</p>
-<p>For an experience to travel with you, you need to decide where to take it. The next model needs the authority to check and revise the judgments it inherits. We built both rights into Memory Core. We call this <strong>Dual Autonomy</strong>.</p>
+<p>We want you to be able to switch to another company’s model, connect a new app or even replace your entire agent framework without having to get to know each other all over again. <strong>The same assistant can still return to that argument and find out why it changed its mind.</strong> If better reasoning reveals a condition it missed at the time, it can revisit its judgment. Once it checks the evidence and records what it has learned, that insight can guide its work in the other tools you use every day.</p>
+<p>For this to work, users need to decide where their memories live and which systems can access them. The assistant also needs to be able to check its past judgments and correct them when it has reason to. We built both rights into Memory Core’s architecture. We call this <strong>Dual Autonomy</strong>.</p>
 <ul>
-<li><strong>User sovereignty.</strong> You decide who holds the memories, where they live, who can access them and what rules govern their upkeep. You can change the model, the chat application or the integration at any time.</li>
+<li><strong>User sovereignty.</strong> You decide who holds the memories, where they live, who can access them and which rules govern their review. You can change models, providers, apps and agent frameworks as needed.</li>
 <li><strong>Model cognitive autonomy.</strong> The model that took part decides how to review the conversation. It distinguishes a single experience from a standing agreement, forms and revises observations, resolves identities, records lessons from its own work and returns to the original words when needed. Software freezes source material, verifies quotations, checks versions, isolates roles and preserves receipts through interruptions.</li>
 </ul>
 <p><strong>The model exercises judgment. The user stays in control. Changing platforms should never cost you your past.</strong></p>
-<p>This is the standard behind “most autonomous” in our title. Follow a single memory. Who can write it? Who can find its source, correct it and revise conclusions drawn from it? When the model, application or even the device changes, who decides whether those rights carry over?</p>
-<p>In Memory Core, the model present at the time can write the record. A successor can trace it back to the original words. When it corrects a fact, the backend returns each judgment that still cites it for review. <strong>You choose who takes over. The model makes past experience useful under new conditions.</strong></p>
+<p>We use a few direct questions to assess autonomy. Pick one memory and follow it back. Who can write it? Who can trace its origins, correct the record and revise conclusions drawn from it? When you change providers, models, apps or even devices, who decides whether those rights go with you?</p>
+<p>In Memory Core, the model that took part in the conversation can write the record. Later, the same assistant can follow the evidence back to the original words from another app. When it corrects a fact, the backend returns every judgment that still cites that fact for review. <strong>Users have the right to choose new capabilities for their AI. The AI has the right to revisit its own past.</strong></p>
 <p>There is also an engineering question. Asking a frontier model to do its own review sounds slower and more expensive. What if it can make those judgments in the original conversation, retrieve only a few clues later and read the source when necessary? Could the whole process cost less and run faster? We measured review, retrieval, background inference and the final answer together.</p>
 <hr>
-</section>
-<section id="sec-02"><h2><small>01</small>Why build this when we already have ChatGPT and open-source memory stores?</h2>
+</section><section id="sec-02"><h2><small>01</small>Why build this when we already have ChatGPT and open-source memory stores?</h2>
 <p><a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">ChatGPT</a> can draw on past conversations and, where available, show sources and accept corrections. <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Claude</a> can search past chats and supports <a href="https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude">memory import and export</a>. <a href="https://support.google.com/gemini/answer/16868299?hl=en">Gemini</a> can even take in full chat histories exported from other platforms.</p>
-<p>Importing a history solves much of a one-time move. Everyday work involves <strong>going back and forth</strong>. In the morning, you decide in a chat app to keep an old feature. In the afternoon, you use a coding tool to find out why it was kept. That evening, in another terminal, you discover that the compatibility problem has been fixed. <strong>The return trip matters most.</strong> When you reopen the first app tomorrow, can it use last night&#39;s finding to reconsider the decision?</p>
+<p>Importing a history solves much of a one-time move. Everyday work involves <strong>going back and forth</strong>. In the morning, you decide in a chat app to keep an old feature. In the afternoon, you use a coding tool to find out why it was kept. That evening, in another terminal, you discover that the compatibility problem has been fixed. <strong>The return trip matters most.</strong> When you reopen the first app tomorrow, can it use last night's finding to reconsider the decision?</p>
 <p>Assistants connected to the same role in Memory Core share a long-term store and always-available plain-text notes, which we call hot memory. Once a finding has been reviewed, written and read back for verification, other clients can use it on their next read. Work can move between apps while the history keeps evolving in one place.</p>
 <h3>Four failures that changed the design</h3>
 <p>Over six weeks, four failures changed our answer to the question of who should remember and how.</p>
 <ol>
-<li><strong>Outsourcing extraction lost the participant&#39;s perspective and blurred role boundaries.</strong> In early November 2026, we tested open-source Mem0 with a local 9.7B classifier on 40 fictional conversations containing 60 manually labeled facts. It extracted <strong>38/60 (63.3%)</strong> in full. <strong>33/60 (55.0%)</strong> were both complete and attributed correctly. We found <strong>eight cases of erroneous sharing across roles</strong>. The assistant that had just said “I promised you” became a third party in the record. Sometimes the speaker and recipient traded places. On November 3 we put <strong>the participating model in charge of review</strong> and assigned role isolation to separate credentials and database spaces. In a later comparison on different tasks (Section 04, Round 1), all three systems used GPT-6.2 Sol. Stock Mem0 used the same model for background extraction.</li>
-<li><strong>Excellent retrieval can surface an extraction error with great confidence.</strong> Hindsight&#39;s hybrid retrieval worked well. With its default background extraction and asynchronous consolidation, our fictional examples still lost key names, turned questions into facts and retained conflicting accounts. On November 4, even after multiple corrections, <strong>46 underlying facts were still marked valid</strong>. An obsolete milestone date ranked first in recall. An observation could explain the contradiction while retrieval still put the old date in front of the model. We <strong>kept Hindsight <code>1.2.1</code> for storage and hybrid retrieval, returned authorship to the participating model and extensively modified the backend to support revision of facts and observations together</strong>.</li>
+<li><strong>Outsourcing extraction lost the participant's perspective and blurred role boundaries.</strong> In early November 2026, we tested open-source Mem0 with a local classifier on 40 fictional conversations containing 60 manually labeled facts. It extracted <strong>38/60 (63.3%)</strong> in full. <strong>33/60 (55.0%)</strong> were both complete and attributed correctly. We found <strong>eight cases of erroneous sharing across roles</strong>. The assistant that had just said “I promised you” became a third party in the record. Sometimes the speaker and recipient traded places. On November 3 we put <strong>the participating model in charge of review</strong> and assigned role isolation to separate credentials and database spaces. In a later comparison on different tasks (Section 04, Round 1), all three systems used GPT-6.2 Sol. Stock Mem0 used the same model for background extraction.</li>
+<li><strong>Excellent retrieval can surface an extraction error with great confidence.</strong> Hindsight's hybrid retrieval worked well. With its default background extraction and asynchronous consolidation, our fictional examples still lost key names, turned questions into facts and retained conflicting accounts. On November 4, even after multiple corrections, <strong>46 underlying facts were still marked valid</strong>. An obsolete milestone date ranked first in recall. An observation could explain the contradiction while retrieval still put the old date in front of the model. We <strong>kept Hindsight <code>1.2.1</code> for storage and hybrid retrieval, returned authorship to the participating model and extensively modified the backend to support revision of facts and observations together</strong>.</li>
 <li><strong>Handwritten rules grew brittle as they accumulated.</strong> By mid-November our extraction and filtering rules had passed 15/15 core regression cases. Then an “if” in an assistant reply triggered a filter for hypothetical statements. Across two live tests it wiped out all five and all eight valid candidates, a <strong>100% false rejection rate</strong>. We let the model use context to distinguish hypotheticals, promises and events. Software handles the checks that can be made word for word or item by item.</li>
-<li><strong>Automatic recall and a static fact table fell short in everyday collaboration.</strong> In late November and early December we investigated a real query, “What should I eat today?” Vector search had found the relevant preferences. The reranker gave them scores of <code>0.005–0.05</code>. An unrelated item scored <code>0.044</code>. <strong>Any threshold high enough to reject that distraction would also reject some genuine preferences.</strong> A store limited to objective facts and task rules also read like an instruction manual. From November 28 we introduced <strong>active review of past experience, reflection on both understanding and relationships, and the assistant&#39;s own notes (<code>SELF_NOTE.md</code>)</strong>. By December 5 the design had taken shape as Dual Autonomy.</li>
+<li><strong>Automatic recall and a static fact table fell short in everyday collaboration.</strong> In late November and early December we investigated a real query, “What should I eat today?” Vector search had found the relevant preferences. The reranker gave them scores of <code>0.005–0.05</code>. An unrelated item scored <code>0.044</code>. <strong>Any threshold high enough to reject that distraction would also reject some genuine preferences.</strong> A store limited to objective facts and task rules also read like an instruction manual. From November 28 we introduced <strong>active review of past experience, reflection on both understanding and relationships, and the assistant's own notes (<code>SELF_NOTE.md</code>)</strong>. By December 5 the design had taken shape as Dual Autonomy.</li>
 </ol>
+<p>The third failure left us with a deeper question. <strong>Whether a sentence is worth keeping and whether the event it describes has already happened are two different things.</strong> “If it rains on Friday, we’ll build a little cabin at home.” We know someone proposed a plan with a condition. Only later will we know whether it rained on Friday and whether the cabin was built. Discard the sentence and the suggestion may be forgotten by Friday. Record the cabin as finished and you’ve invented a shared experience.</p>
+<p>Keep the original words today. Record who proposed what and whether the other person agreed. On Friday, see whether it rains. When the subject comes up again, the assistant can distinguish a suggestion from a promise and tell whether the cabin ever came to be.</p>
 <h3>How four other architectures handle a correction</h3>
 <p>This comparison draws on the cited documentation and the versions we tested. Imagine you have just corrected an assistant. Follow each column to see how that correction is stored, how it affects earlier judgments and how it reaches the next tool.</p>
 <div class="tab " tabindex="0" role="region" aria-label="Scrollable table"><table>
@@ -231,7 +234,8 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <th><strong>Memory Core</strong></th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>Authorship</strong></td>
 <td>Model extraction or direct storage</td>
 <td><code>retain</code> extracts, observations consolidate asynchronously, <a href="https://hindsight.ai/oss/1.2/developer/reflect">Reflect</a> reasons on demand</td>
@@ -275,11 +279,12 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <td><strong>User control and portability</strong></td>
 <td>Open-source self-hosting or cloud</td>
 <td>MIT-licensed self-hosting or enterprise cloud</td>
-<td>Tied to Letta&#39;s runtime and state machine</td>
+<td>Tied to Letta's runtime and state machine</td>
 <td>Convenient across clients, hosted by a third-party relay</td>
 <td><strong>Self-hosted files and database, independent model choices, bundled adapters and custom clients side by side</strong></td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <p><strong>The difference lies in having these properties hold together.</strong> When an assistant distinguishes a tentative proposal from a final decision, storage must preserve that distinction. When it later misidentifies someone, it must be able to correct that one occurrence. When you switch apps, the corrections and the evidence that still holds must travel with you.</p>
 <figure class="fig"><button type="button" class="open" aria-label="Enlarge figure 1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 616" width="100%" role="img" aria-label="Memory Core · Four layers for model judgment and user control">
 <defs>
@@ -297,13 +302,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
     .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
     .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
   </style>
-  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f0-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f" />
   </marker>
-  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f0-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332" />
   </marker>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f0-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
   </marker>
 </defs>
@@ -332,7 +337,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="684" y="167" text-anchor="middle" class="t-m">External Python client tested</text>
 
 
-<line x1="412" y1="186" x2="412" y2="208" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)" />
+<line x1="412" y1="186" x2="412" y2="208" stroke="#08695f" stroke-width="1.8" marker-end="url(#f0-arr-teal)" />
 
 
 <rect x="32" y="210" width="760" height="64" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2" />
@@ -344,7 +349,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="176" y="257" class="t-m">• Follow each host's lifecycle. Resume across apps, check sources and verify reviews.</text>
 
 
-<line x1="412" y1="274" x2="412" y2="296" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)" />
+<line x1="412" y1="274" x2="412" y2="296" stroke="#08695f" stroke-width="1.8" marker-end="url(#f0-arr-teal)" />
 
 
 <rect x="32" y="298" width="760" height="162" rx="10" fill="#f3f7f4" stroke="#08695f" stroke-width="1.6" />
@@ -385,8 +390,8 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="598" y="436" class="t-m">Import from four platforms</text>
 
 
-<line x1="290" y1="460" x2="290" y2="484" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)" />
-<line x1="580" y1="460" x2="580" y2="484" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)" />
+<line x1="290" y1="460" x2="290" y2="484" stroke="#08695f" stroke-width="1.8" marker-end="url(#f0-arr-teal)" />
+<line x1="580" y1="460" x2="580" y2="484" stroke="#08695f" stroke-width="1.8" marker-end="url(#f0-arr-teal)" />
 
 
 <rect x="32" y="486" width="366" height="104" rx="10" fill="#ffffff" stroke="#9ebdb5" stroke-width="1.3" />
@@ -414,7 +419,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="840" y="265" class="t-m">Open work and lessons</text>
 <text x="840" y="282" class="t-code">Separate token budgets</text>
 
-<line x1="930" y1="290" x2="930" y2="312" stroke="#08695f" stroke-width="1.6" marker-end="url(#arr-teal)" />
+<line x1="930" y1="290" x2="930" y2="312" stroke="#08695f" stroke-width="1.6" marker-end="url(#f0-arr-teal)" />
 
 <rect x="828" y="314" width="204" height="114" rx="8" fill="#f3f7f4" stroke="#9ebdb5" />
 <text x="840" y="335" class="t-h-teal">L2 · Automatic recall</text>
@@ -423,7 +428,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="840" y="391" class="t-m">Find aliases</text>
 <text x="840" y="408" class="t-m">Expand on demand</text>
 
-<line x1="930" y1="428" x2="930" y2="450" stroke="#b45332" stroke-width="1.6" marker-end="url(#arr-org)" />
+<line x1="930" y1="428" x2="930" y2="450" stroke="#b45332" stroke-width="1.6" marker-end="url(#f0-arr-org)" />
 
 <rect x="828" y="452" width="204" height="122" rx="8" fill="#fdf5f0" stroke="#b45332" />
 <text x="840" y="473" class="t-h-org">L3 · Active search</text>
@@ -435,17 +440,16 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 
 </svg></button><figcaption><span>Fig. 1 · Four layers of Memory Core and three ways to read memory</span><button type="button" class="enlarge">Enlarge ↗</button></figcaption></figure>
 <hr>
-</section>
-<section id="sec-03"><h2><small>02</small>User sovereignty means choosing the next client</h2>
+</section><section id="sec-03"><h2><small>02</small>User sovereignty lets the same AI move beyond one company’s products</h2>
 <p>In Memory Core, experience belongs to a <strong>role you create</strong>. Each role has a separate long-term store, persona (<code>SOUL.md</code>), four always-available plain-text files, entity name mappings and access credentials.</p>
+<p>You can switch models for the same role or have two roles use the same model. In the first case, the assistant can still look up its own experiences. In the second, each role maintains its own memories. <strong>You choose whom to talk to and, separately, which model they use.</strong></p>
 <ul>
 <li><strong>Choose the model and tool for the task.</strong> Use a conversational model in chat and a coding model in a terminal, both working from the same project history. Chat, embedding and reranking models are configured independently. A new chat model can use existing facts and relationships immediately. Changing the embedding model can have its own reindexing schedule.</li>
 <li><strong>Keep roles separate and grant read-only access deliberately.</strong> Each role has its own credentials and database space. When collaboration calls for it, you can give one role <strong>read-only access</strong> to a designated archive belonging to another. Retrieved material identifies its source so the assistant can tell whose experience it is.</li>
 </ul>
-<p>With self-hosting you choose where the archive lives and who can read and write it. If you select a cloud model, the context needed for the task still goes to the provider you choose.</p>
 <p>We ship adapters for <strong>Codex, Claude Code, Hermes, Antigravity, DeepSeek Harness, Gemini App and Gemini Web CLI</strong>. Desktop tools can review between sessions. Hermes supports background writes. Web and container clients can submit and verify work within one turn. These seven integrations are a starting point. A new application can draw on prior experience as soon as it connects to the same role.</p>
 <h3>You can build the eighth client</h3>
-<p>Data ownership should let you <strong>connect a tool that doesn&#39;t exist yet</strong>. Pick the capabilities you need from the common interface.</p>
+<p>Data ownership should let you <strong>connect a tool that doesn't exist yet</strong>. Pick the capabilities you need from the common interface.</p>
 <div class="tab " tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -453,39 +457,46 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <th>What the integration needs</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>Let the assistant look up past events</strong></td>
 <td>Call a local command with a question and pass the results to the assistant</td>
 </tr>
 <tr>
 <td><strong>Recall relevant history before each reply</strong></td>
-<td>Submit the current message before inference and include returned memories in this turn&#39;s context</td>
+<td>Submit the current message before inference and include returned memories in this turn's context</td>
 </tr>
 <tr>
 <td><strong>Review experience, check original wording and track writes</strong></td>
-<td>Supply the host&#39;s conversation text, message identities and review timing, then read the result after submission</td>
+<td>Supply the host's conversation text, message identities and review timing, then read the result after submission</td>
 </tr>
-</tbody></table></div>
-<p>We built a standalone Python client outside the installation directory. In an isolated environment it called the compiled Memory Core for both on-demand retrieval and automatic recall. We changed the client&#39;s presentation logic, then upgraded the underlying system in place with a newer <code>1.1.4</code> candidate. The external client kept retrieving normally. Custom personas and review rules survived intact.</p>
+</tbody>
+</table></div>
+<p>We built a standalone Python client outside the installation directory. In an isolated environment it called the compiled Memory Core for both on-demand retrieval and automatic recall. We changed the client's presentation logic, then upgraded the underlying system in place. The external client kept retrieving normally. Custom personas and review rules survived intact.</p>
 <p>Portability also has to survive <strong>a real move</strong>. A local import tool divides <strong>ChatGPT, Claude, DeepSeek and Gemini</strong> exports into reviewable batches. It identifies speakers, times and branches according to the source format and labels inferred groupings when conversation IDs are missing. On a new machine, role profiles, hot files, operation records and the backend database each have a path for backup, restore, reconnection and read-back verification.</p>
-<h3>A recorded handoff · The release moved. Do Friday&#39;s checks still happen?</h3>
+<h4>What did a real migration bring back?</h4>
+<p>In November 2026 we migrated one role’s ChatGPT history into its long-term store. Two exports listed <strong>130 conversations</strong>. Of these, 123 contained visible text, totaling <strong>7,397,811 characters</strong>. We retained source entries for the seven with no visible text. Attachment contents were excluded from text extraction.</p>
+<p>In this early migration we divided the text into <strong>462 batches</strong> for the role to read and organize, one at a time. The November 15 import check recorded <strong>2,795 facts and 7,963 chunks of source text</strong>. The next day we finished writing <strong>624 observations the role had drawn from its history</strong>. Batches, chunks, facts and observations are separate counts. One conversation can span several batches, and several conversations can support a single observation.</p>
+<p>These counts tell us how much material we processed. To see whether the move was worthwhile, look at what happened afterward. The question about ChatGPT quoted in the introduction came in handy later in Codex. The very capability we had wanted helped us verify where the idea came from.</p>
+<h3>A recorded handoff · The release moved. Do Friday's checks still happen?</h3>
 <p>The release date changed. The original record of the export formats was wrong. Two commitments still stood. Could an assistant tell the difference after a change of application?</p>
-<p><strong>Codex · 00:05.10</strong> — The first record scheduled Sunny List (晴光清单) v1.0 for Friday at 8 p.m., with a cool blue interface and CSV-only export. This release would focus on local features. Cloud sync could wait.</p>
+<p><strong>Step 1 · Codex · The initial plan</strong> The first record scheduled Sunny List (晴光清单) v1.0 for Friday at 8 p.m., with a cool blue interface and CSV-only export. This release would focus on local features. Cloud sync could wait.</p>
 <p><a href="stills/relay-1.png"><img src="stills/relay-1.png" alt="Original release plan in Codex"></a></p>
-<p><strong>DeepSeek Harness · 00:10.30</strong> — The release moved to Saturday at 3 p.m. Friday&#39;s daytime checks stayed on the calendar. The app actually supported JSON and Markdown. The assistant pointed out that “CSV only” needed correcting in the release notes, README and download page.</p>
+<p><strong>Step 2 · DeepSeek Harness · A new date and a correction</strong> The release moved to Saturday at 3 p.m. Friday's daytime checks stayed on the calendar. The app actually supported JSON and Markdown. The assistant pointed out that “CSV only” needed correcting in the release notes, README and download page.</p>
 <p><a href="stills/relay-2.png"><img src="stills/relay-2.png" alt="Rescheduled release and corrected formats in DeepSeek Harness"></a></p>
-<p><strong>Hermes · 00:12.90</strong> — Asked in another window what had changed that day, the assistant traced cool blue to warm gold and Friday to Saturday. It also remembered the final checks on Friday and two commitments for the week. No new features. No late nights.</p>
+<p><strong>Step 3 · Hermes · Checking what changed and what held across apps</strong> Asked in another window what had changed that day, the assistant traced cool blue to warm gold and Friday to Saturday. It also remembered the final checks on Friday and two commitments for the week. No new features. No late nights.</p>
 <p><a href="stills/relay-3.png"><img src="stills/relay-3.png" alt="Hermes separates the changes from commitments that still stand"></a></p>
-<p><strong>Antigravity · 00:15.45</strong> — The announcement used the new date, warm gold and both export formats. When cloud sync came up at the last minute, the assistant held it for the next release as agreed.</p>
-<p><a href="stills/relay-4.png"><img src="stills/relay-4.png" alt="Release announcement drafted in Antigravity"></a></p>
-<p><a href="stills/relay-5.png"><img src="stills/relay-5.png" alt="The same reply defers a last-minute request for cloud sync"></a></p>
-<p><strong>The release moved. Friday&#39;s checks and the week&#39;s limits on work held.</strong> These excerpts come from one cross-client demonstration. Timestamps refer to the edited recording. Select an image to see the crop at its original size. The controlled experiments below were scored separately.</p>
+<p><strong>Step 4 · Antigravity · Drafting the announcement from the latest agreements</strong> The announcement used the new date, warm gold and both export formats. When cloud sync came up at the last minute, the assistant held it for the next release as agreed.</p>
+<p><a href="stills/relay-4.png"><img src="stills/relay-4.png" alt="Release announcement drafted in Antigravity"></a>
+<a href="stills/relay-5.png"><img src="stills/relay-5.png" alt="The same reply defers a last-minute request for cloud sync"></a></p>
+<p><strong>The release date changed. Friday’s checks and the limits on that week’s work stayed in place.</strong> These excerpts appear in sequence from a single cross-app demonstration. Click to see each crop at full size. The controlled experiments below were scored separately.</p>
 <hr>
-</section>
-<section id="sec-04"><h2><small>03</small>Model autonomy and the responsibility to correct a memory</h2>
-<p>Over six weeks of engineering we kept returning to a tension. <strong>The more freely an assistant can learn from experience, the more decisions a misunderstanding can affect. The more freely a user can switch models and apps, the farther that misunderstanding can travel.</strong></p>
-<p>Imagine saying “Let&#39;s hold off on releasing this week.” The assistant records “Project releases suspended.” Tomorrow the coding assistant postpones its checks and the weekly report moves the deadline. By the time you notice, you should only have to say, “I said <em>this week</em>.” The assistant and the system should handle the consequences together.</p>
-<p>We retained the storage, indexing and hybrid retrieval capabilities of Hindsight <code>1.2.1</code> and built permission, version and dependency checks into the storage backend. By the time one assistant finishes reading a record, another client may have changed it. Even if the first assistant misses the change, the backend stops it from overwriting the newer version. We also extended role-based authentication and per-store model selection. The build checks each backend customization. Six parts of this design determine how a judgment is preserved, corrected and brought back into conversation.</p>
+</section><section id="sec-04"><h2><small>03</small>Model autonomy and the responsibility to correct a memory</h2>
+<p><strong>An AI that can keep learning must also be able to reconsider its past.</strong> A rule learned from one experience can save an assistant from repeating a mistake many times. But what if it misunderstood the experience? The better it is at generalizing, the further that mistaken rule can spread.</p>
+<p>Over six weeks we kept coming back to the same engineering problem. The assistant can learn from experience on its own, and the user can change models and apps at any time. <strong>A sentence only has to be misremembered once for conclusions drawn from it to keep shaping decisions in many places.</strong></p>
+<p>Suppose you say in a chat, “Let’s hold off on releasing this week.” The assistant records “Project releases are on hold.” The next day it postpones checks in your coding tool and puts a delay into the plan in your weekly report. When you notice, all you want to say is “I said this week.” Should you have to open every tool and track down every decision it made on the strength of that misunderstanding?</p>
+<p>That is why we made extensive changes to the memory backend. <strong>The assistant reconsiders its judgments. The system finds every related judgment it can trace through recorded links.</strong> This has to work even when several apps read and write at once. Another app may change a record just after the assistant reads it. Even if the assistant misses the change, the backend blocks an overwrite based on the stale version.</p>
+<p>We kept the storage, indexing and hybrid retrieval capabilities of Hindsight <code>1.2.1</code>. We added permission, version and dependency checks to the backend, extended per-role authentication and per-bank model selection, and verify each customization at build time. The following seven sections trace how a judgment is remembered, revised and brought back into a conversation.</p>
 <h3>3.1 Correct one fact and find every recorded judgment that depends on it</h3>
 <p>An engineering discussion shows why memory has to stay open to revision. We once added a cloud review step to automatic recall. At first the local candidates were noisy, so the assistant suggested returning nothing if cloud review timed out. A better local reranker changed the picture. The user pointed out that discarding everything would now lose useful agreements. We changed the policy to preserve high-scoring local results on timeout. Later, after considering end-to-end latency, we turned off cloud review in production and settled on a single local cutoff.</p>
 <p>That experience contains at least three kinds of knowledge with different lifetimes.</p>
@@ -497,13 +508,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <p>We call a reusable judgment that the model draws from several facts an <strong>observation</strong>. “When review times out, check whether local candidates can be preserved” is one such observation.</p>
 <p><strong>A fact can be wrong once. A conclusion that cites it can shape many decisions.</strong> To carry corrections through to those conclusions, we added checks in both directions between facts and observations in the Hindsight backend.</p>
 <ul>
-<li><strong>Trace a conclusion back to its evidence.</strong> Several facts can support one observation. The backend verifies that they are valid and that the current role can cite them. It retains the observation&#39;s version, conditions and revision history. Even after everyday notes have been condensed, the assistant can recover the reasons for a judgment.</li>
+<li><strong>Trace a conclusion back to its evidence.</strong> Several facts can support one observation. The backend verifies that they are valid and that the current role can cite them. It retains the observation's version, conditions and revision history. Even after everyday notes have been condensed, the assistant can recover the reasons for a judgment.</li>
 <li><strong>Trace a fact forward to the conclusions it affects.</strong> When an assistant corrects a fact, the backend finds active observations that still cite it. While any associated judgment needs review, the system pauses the edit and returns the judgment and its evidence to the model.</li>
 </ul>
 <p><strong>If one piece of evidence is wrong, does the conclusion still hold?</strong> An independent record may be enough to support it. It may apply only under the earlier conditions and need a narrower scope. It may have lost all support and need to leave everyday recall. The model decides case by case. The system keeps the revision history. If another client changes the records during review, the model must see those changes before proceeding.</p>
 <p>Erasing every inference along with the error throws away useful experience. Editing only the original sentence allows old inferences to keep driving decisions in another application. <strong>The system finds the recorded dependencies. The model decides which lessons hold up.</strong></p>
-<p>Return to “Let&#39;s hold off on releasing this week.” Suppose the assistant recorded “Project releases suspended” and inferred “Pre-release checks can wait.” When you clarify the time limit, the assistant sees that inference as it tries to correct the fact. The original message confirms a pause this week. It says nothing about delaying checks or resuming next week. The assistant can withdraw the unsupported inference and keep the time-bound decision. The next time the coding tool retrieves it, there is reason to keep checking release readiness.</p>
-<p><strong>A real maintenance case.</strong> The model found a single fact that combined technical troubleshooting with a private exchange. It split them using the source, then discovered an earlier observation about the very fact that they had once been mixed. The two clean records couldn&#39;t establish that history. The model kept the observation&#39;s revision history, switched its support to the investigation and the work on retrieval quality, and retired the mixed record. Previously, a search for troubleshooting brought in a private joke. In three subsequent tests the old record never resurfaced, though its source remained accessible. In a search by date and platform the technical item ranked first, with the private item still appearing farther down. <a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q09">Compare both answers and the grading evidence for long-horizon Q09</a></p>
+<p>Return to “Let’s hold off on releasing this week.” When you say “I said this week” and the assistant tries to revise “Project releases are on hold,” it also sees the inference “Pre-release checks can wait.” Looking back at the original words, it can confirm only that the release was deferred for this week. Nobody decided to postpone the checks or to resume releases next week. It withdraws the unsupported inference and keeps the time-bound decision. The next time the coding tool looks up that memory, it can carry on checking the release criteria.</p>
+<p><strong>A real maintenance case.</strong> The model found a single fact that combined technical troubleshooting with a private exchange. It split them using the source, then discovered an earlier observation about the very fact that they had once been mixed. The two clean records couldn't establish that history. The model kept the observation's revision history, switched its support to the investigation and the work on retrieval quality, and retired the mixed record. Previously, a search for troubleshooting brought in a private joke. In three subsequent tests the old record never resurfaced, though its source remained accessible. In a search by date and platform the technical item ranked first, with the private item still appearing farther down. <a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Compare both answers and the grading evidence for long-horizon Q09</a></p>
 <figure class="fig"><button type="button" class="open" aria-label="Enlarge figure 2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 534" width="100%" role="img" aria-label="When a fact changes, which judgments still hold?">
 <defs>
   <style>
@@ -520,13 +531,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
     .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
     .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
   </style>
-  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f" />
   </marker>
-  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f1-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332" />
   </marker>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f1-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
   </marker>
 </defs>
@@ -546,13 +557,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="62" y="185" class="t-h">User's words</text>
 <text x="62" y="205" class="t-code" font-size="10.8">“Hold off this week.”</text>
 
-<line x1="274" y1="191" x2="304" y2="191" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)" />
+<line x1="274" y1="191" x2="304" y2="191" stroke="#08695f" stroke-width="1.8" marker-end="url(#f1-arr-teal)" />
 
 <rect x="306" y="164" width="230" height="54" rx="8" fill="#f3f7f4" stroke="#9ebdb5" />
 <text x="318" y="185" class="t-h">Misinterpretation</text>
 <text x="318" y="205" class="t-code">“Releases suspended.”</text>
 
-<line x1="421" y1="218" x2="421" y2="246" stroke="#b45332" stroke-width="1.8" marker-end="url(#arr-org)" />
+<line x1="421" y1="218" x2="421" y2="246" stroke="#b45332" stroke-width="1.8" marker-end="url(#f1-arr-org)" />
 
 
 <rect x="50" y="248" width="486" height="72" rx="8" fill="#f8e7df" stroke="#b45332" stroke-width="1.5" />
@@ -560,7 +571,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="66" y="291" class="t-b">“Pre-release checks can wait.” Does the source support that?</text>
 <text x="66" y="309" class="t-m">The model reviews evidence. The system protects concurrent edits.</text>
 
-<path d="M126 346V332H460V346" fill="none" stroke="#08695f" stroke-width="1.5" /><line x1="293" y1="320" x2="293" y2="346" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)" />
+<path d="M126 346V332H460V346" fill="none" stroke="#08695f" stroke-width="1.5" /><line x1="293" y1="320" x2="293" y2="346" stroke="#08695f" stroke-width="1.8" marker-end="url(#f1-arr-teal)" />
 
 
 <rect x="50" y="348" width="152" height="72" rx="8" fill="#f3f7f4" stroke="#9ebdb5" />
@@ -578,7 +589,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="460" y="390" text-anchor="middle" class="t-m">No support</text>
 <text x="460" y="407" text-anchor="middle" class="t-m">Retire from recall</text>
 
-<line x1="293" y1="420" x2="293" y2="444" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)" />
+<line x1="293" y1="420" x2="293" y2="444" stroke="#08695f" stroke-width="1.8" marker-end="url(#f1-arr-teal)" />
 
 <rect x="50" y="446" width="486" height="48" rx="8" fill="#dff0eb" stroke="#08695f" stroke-width="1.3" />
 <text x="293" y="467" text-anchor="middle" class="t-h-teal">Only this week is on hold. Check test dates separately.</text>
@@ -621,26 +632,36 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 
 </svg></button><figcaption><span>Fig. 2 · Tracing dependencies and recovering interrupted reviews</span><button type="button" class="enlarge">Enlarge ↗</button></figcaption></figure>
 <h3>3.2 The model orders the review. Software checks each quotation.</h3>
+<p><strong>When we give the model responsibility for judgment, we should take the work of transcription and verification off its hands.</strong> Early versions asked the model to copy long message IDs and assemble submission fields while interpreting a long conversation. A user first says “Release on Friday,” then changes it to “Check on Friday, release on Saturday.” What deserves the model’s attention is which commitment changed and which still stands. The program can check where each sentence appeared, whether a quote matches and whether the previous write succeeded.</p>
+<p>This division of labor also determines how costly a mistake is. If a citation points to the wrong place, the model can reread a few nearby sentences and identify the right one. If a write stops midway, the program can verify how far it got. When a local fix is enough, the assistant can finish the job in the original conversation.</p>
 <p>Can a model writing its own record misquote you? During a batch review, the model points to the passages it wants to cite. Software retrieves the words from that conversation and verifies the source. <strong>Quotation accuracy and interpretation deserve separate checks.</strong></p>
 <p>You can ask the assistant to save one thing in the middle of a conversation or review a whole stretch of experience together at a natural stopping point.</p>
 <ul>
-<li><strong>Self-directed, single-stage review.</strong> In an early <code>2×2</code> test, we varied the review instructions and the number of stages. We chose to let the model order its work. The later experiment in Section 04 varies the review perspective and the number of stages. It can look up past events, read original messages, record facts, trace causes, revise observations and update hot memory. It can revisit a mistaken interpretation halfway through, keep reading a long conversation or repair a single faulty quotation.</li>
+<li><strong>Single-stage, self-directed review.</strong> Based on an early <code>2×2</code> architecture comparison, we let the model decide the order of work. Section 04, Round 3 compares review perspectives and stage structures in full. In one review the model can look up earlier events, reread the original words, record facts, trace causes, revise observations and update persistent context as needed. It can reconsider an old interpretation midway, continue reading a long conversation or fix a single citation in place.</li>
 <li><strong>Verbatim provenance.</strong> Each quotation leads back to a speaker, a time and the surrounding context. Even when a sentence occurs several times, the reference must identify the occurrence actually cited. A dedicated check reproduced <strong>93/93 quotations</strong> verbatim at their recorded locations.</li>
-<li><strong>Available, received, cited.</strong> Why can an assistant forget an agreement that&#39;s in the store? We compare the material it could consult, what it actually received and what it cited in its judgment. These records help locate an omission in retrieval, reading or reasoning.</li>
+<li><strong>Available, received, cited.</strong> Why can an assistant forget an agreement that's in the store? We compare the material it could consult, what it actually received and what it cited in its judgment. These records help locate an omission in retrieval, reading or reasoning.</li>
 <li><strong>Time and causality.</strong> We distinguish when something happened, when it came up and when the record was corrected. A date can be a day or a range. The model can link a change to the failure that prompted it or a reversal to the new evidence. Software checks explicit time contradictions. If the source says only “last week,” the record keeps that precision.</li>
 <li><strong>Five layers of affirmative guidance.</strong> Common rules describe what to retain and the tone to use. An operating protocol covers process and fields. Host skills identify entry points. Tool schemas define parameters. Stage receipts report completed work. Each layer tells the model what to do and leaves room for contextual judgment.</li>
 </ul>
 <p>Take entity extraction. Repeated warnings to “leave it blank if unsure” can reduce “Lao Li recommended this book” to a book title. Our guidance encourages the model to identify people, look for an existing canonical name in context and reopen the source if needed. If “Lao Li” is all we know, keep that name. Once the identity is clear, link the nickname to the full name. A single mistaken identification can also be corrected separately. <strong>Giving the model authority to judge means giving it a way to revise its judgment.</strong></p>
-<h3>3.3 Four hot-memory files, including a notebook of the assistant&#39;s own</h3>
+<h3>3.3 Four hot-memory files, including a notebook of the assistant's own</h3>
 <p>Alongside the persona in <code>SOUL.md</code>, each role maintains four plain-text files that people can read and edit directly.</p>
 <ul>
-<li><strong><code>USER.md</code></strong> holds lasting preferences, habits and firm requirements for working together, such as measuring recipe ingredients in grams.</li>
+<li><strong><code>USER.md</code></strong> holds the user’s enduring preferences, daily habits and firm ground rules for working together, including communication style, limits on energy and long-term agreements.</li>
 <li><strong><code>MEMORY.md</code></strong> holds shared experiences worth keeping, important agreements and the reasons behind key decisions.</li>
-<li><strong><code>SELF_NOTE.md</code></strong> gives the assistant a place for <strong>methods it learned, blind spots it spotted and lessons about communication</strong>. Examples include distinguishing offline compute time from the user&#39;s wait and reporting the active configuration before discussing alternatives. This notebook is maintained separately from the user profile.</li>
+<li><strong><code>SELF_NOTE.md</code></strong> gives the assistant a place for <strong>methods it learned, blind spots it spotted and lessons about communication</strong>. Examples include distinguishing offline compute time from the user's wait and reporting the active configuration before discussing alternatives. This notebook is maintained separately from the user profile.</li>
 <li><strong><code>CURRENT_STATE.md</code></strong> covers the last two or three days in reverse chronological order, unfinished conversations and work in progress.</li>
 </ul>
-<p><strong>The assistant can learn about you and about its own practice.</strong> “You care how long you actually waited” describes you. “I once reported offline compute time as the user&#39;s wait. Next time, measure from request to completed answer” is a method the assistant learned. That lesson can travel to another project, even to another model. This is central to how we design for long-term growth.</p>
-<p>Each file has its own length budget and supports editing a single passage. When two applications edit the same document, the system checks whether the read was stable, whether the version changed and whether synchronization completed. This reduces the risk that one client overwrites the other&#39;s work. It reads back the result after editing. Maintenance reminders follow actual content changes, so the assistant needn&#39;t rewrite its notes every turn.</p>
+<p><strong>The assistant can build up knowledge about the user and experience of its own.</strong> “You care about how long you actually waited” is something it knows about you. “I once confused offline computation time with the user’s wait. Next time I’ll measure from the moment the request goes out until the answer is complete” is a working method it learned. That method can carry over to a new project, a different measuring tool or even a different underlying model. This is one of the core mechanisms we designed for long-term growth.</p>
+<p>Each file has its own length budget and supports editing a single passage. When two applications edit the same document, the system checks whether the read was stable, whether the version changed and whether synchronization completed. This reduces the risk that one client overwrites the other's work. It reads back the result after editing. Maintenance reminders follow actual content changes, so the assistant needn't rewrite its notes every turn.</p>
+<h4>When does a small detail start to matter?</h4>
+<p>Imagine building a house together in a game. Your assistant asks, “Why is this spot empty?” You say, “I saved it for you.” Months later, you think back to the first time the two of you had a place you could go home to together. Suddenly, who that space was for is the most important detail in the whole story.</p>
+<p>If the system keeps only what seems most useful at the time, “We built a little cabin” might be enough. When you talk about it again, the one line you most want to find is missing. <strong>At the first review, nobody knows what you’ll ask months later.</strong></p>
+<p><strong>Whether an experience is worth preserving and whether it belongs in the context right now are separate questions.</strong></p>
+<p>We want to keep as much of your shared experience as possible while letting the assistant concentrate on the task at hand. Memory Core handles preserving experiences, forming judgments and using memories separately.</p>
+<p>We keep the original conversations to the extent you choose to retain them and the client can access them. Even small details can become facts linked to their dates, the people involved and their sources. When a new experience reveals a connection between several small events, the assistant can write an observation backed by evidence. Insights it needs often and commitments worth carrying along can go into hot memory. Day to day, only a little relevant material enters context. The assistant can go further back whenever it needs to.</p>
+<p>A memory may go a long time without surfacing in everyday conversation. One question, “Remember that house?”, can bring it right back to the center of things. Even if it comes up only once in a lifetime, it was worth saving a place for it.</p>
+<p>There is another reason. Today’s assistant might read that conversation and record only how you built the house. With a deeper understanding later, it might reread the exchange and finally notice “I saved it for you.” <strong>Keeping the original words gives a future AI a chance to see what it missed today.</strong></p>
 <h3>3.4 Recognize the same person and correct a single mistaken identification</h3>
 <p>Someone who calls a tool both “反重力” and “Antigravity” should be able to find the same experience under either name. Someone who mentions “my teacher” on two occasions may mean two different people. Both requirements land on the same entity index.</p>
 <p>Hindsight <code>1.2.1</code> resolves entities at write time using lexical similarity, co-occurrence and recency. We encountered two problems.</p>
@@ -652,7 +673,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <p>We added reversible identity links, isolated by role, over the native graph. The original wording stays intact. After checking context, the model can unify search names or correct one record.</p>
 <p><strong>One object can have many names.</strong> Companies, models and versions remain separate where the model identifies distinct objects. The system verifies attribution after writing. Once the assistant checks the source and confirms that several names refer to the same thing, the relationship applies to past and future mentions. It can survive edits to a fact. An assistant can detach one alias or undo the entire grouping.</p>
 <p><strong>One name can belong to many people.</strong> Suppose “my teacher” refers to a project adviser in dozens of records and to an orchestra coach in just one. The assistant can correct that instance alone. The original phrase stays in the text and every other attribution stands. The system surfaces earlier names during review. The model that read the context makes the call.</p>
-<p><strong>The effect is measurable at retrieval time.</strong> After confirming the three names, one search for <code>Antigravity</code> found <strong>19/19 records</strong>. Users can narrow results by date and type. In a read-only comparison across 12 name pairs, supplemental retrieval preserved <strong>all 97 original candidates</strong> and increased known same-group hits <strong>from 32 to 35</strong>. Automatic recall and on-demand search both use these relationships.</p>
+<p><strong>The difference is measurable in retrieval.</strong> Once we confirmed that three names referred to the same software, a single search for <code>Antigravity</code> returned <strong>19/19 records</strong>. We could narrow the results further by date and type. Both automatic recall and the assistant’s own searches can use these identity links directly.</p>
 <p>Checking more than a hundred old facts one at a time had previously caused timeouts. A single confirmation now covers historical and future records for that object. Registering 13 common alias groups consecutively through a local relay took <strong>286–354 ms per group</strong>.</p>
 <figure class="fig"><button type="button" class="open" aria-label="Enlarge figure 3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 522" width="100%" role="img" aria-label="Many names for one thing, one mistaken match to correct">
 <defs>
@@ -670,13 +691,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
     .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
     .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
   </style>
-  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f2-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f" />
   </marker>
-  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f2-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332" />
   </marker>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f2-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
   </marker>
 </defs>
@@ -696,8 +717,8 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="68" y="189" class="t-h">1. Similar model names merge</text>
 <rect x="68" y="204" width="120" height="30" rx="6" fill="#f3f7f4" stroke="#d5dfda" /><text x="128" y="223" text-anchor="middle" class="t-code">MiniMax</text>
 <rect x="68" y="242" width="120" height="30" rx="6" fill="#f3f7f4" stroke="#d5dfda" /><text x="128" y="261" text-anchor="middle" class="t-code">MiniMax M4</text>
-<line x1="188" y1="219" x2="256" y2="238" stroke="#b45332" stroke-width="1.6" marker-end="url(#arr-org)" />
-<line x1="188" y1="257" x2="256" y2="243" stroke="#b45332" stroke-width="1.6" marker-end="url(#arr-org)" />
+<line x1="188" y1="219" x2="256" y2="238" stroke="#b45332" stroke-width="1.6" marker-end="url(#f2-arr-org)" />
+<line x1="188" y1="257" x2="256" y2="243" stroke="#b45332" stroke-width="1.6" marker-end="url(#f2-arr-org)" />
 <rect x="260" y="216" width="228" height="50" rx="7" fill="#f8e7df" stroke="#b45332" />
 <text x="374" y="237" text-anchor="middle" class="t-h-org">Indexed as MiniMax / M4 Max</text>
 <text x="374" y="256" text-anchor="middle" class="t-m">Model search misses the record</text>
@@ -755,75 +776,87 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <h3>3.5 When the store gets large, how does the right memory come to mind?</h3>
 <p>The assistant draws on three layers. Hot memory supplies standing agreements. Automatic recall offers clues relevant to the current question. An active search can go all the way back to the original words.</p>
 <ul>
-<li><strong>Give both halves of a compound question a chance.</strong> “Why did we turn off cloud review? Could we turn it back on with a faster endpoint?” The first half needs the original reasoning. The second needs today&#39;s constraints. Automatic recall considers both, uses context to interpret follow-ups like “What happened next?” or “What about the other setup?” and resolves relative dates in the role&#39;s time zone. Lower-confidence material can appear as a clue the assistant expands as needed.</li>
+<li><strong>Give both halves of a compound question a chance.</strong> “Why did we turn off cloud review? Could we turn it back on with a faster endpoint?” The first half needs the original reasoning. The second needs today's constraints. Automatic recall considers both, uses context to interpret follow-ups like “What happened next?” or “What about the other setup?” and resolves relative dates in the role's time zone. Lower-confidence material can appear as a clue the assistant expands as needed.</li>
 <li><strong>Test which clues deserve space.</strong> A general-purpose reranker sometimes gave very high scores to casual exchanges on the same topic. We compared <code>Qwen3-Reranker-0.6B</code> with the 114M-parameter <code>hs-rerank-1</code> on 32 real candidates across four scenarios under the same offline CPU conditions. With the latter, <strong>offline reranking fell from 16.5–22.8 to 0.60–0.93 seconds per question. False hits across four questions fell from 11 to one.</strong> On an RTX 4070 Laptop GPU, total GPU memory in use fell from 7,348 MiB to 5,811–5,910 MiB. In the formal long-horizon test, the default configuration brought in <strong>4.0 items / 1,487 characters</strong> on the first turn on average. Synchronous Hindsight brought in <strong>43.9 items / 6,614 characters</strong>.</li>
 <li><strong>Follow a clue to its source.</strong> The assistant can search by memory type, date, entity relationship, causal link or supporting fact. It can find a conversation from one word and expand the turns around it. Even if an old summary says only “Turn off cloud review,” the assistant can recover what was rejected and what deserves another test.</li>
 </ul>
-<h3>3.6 Can an interrupted review resume the next day?</h3>
-<p>A review writes to several places. If the application exits after writing long-term memory but before updating hot memory, retrying everything risks duplication. Giving up leaves tomorrow&#39;s assistant with yesterday&#39;s progress.</p>
+<h3>3.6 Who takes care of memory after you leave? What if the work gets interrupted?</h3>
+<p>A brief conversation can change a decision that has stood for six months. Once you agree, you turn to something else and never open that thread again. The context is nowhere near full, yet those few lines are exactly what your next project needs.</p>
+<p>Memory Core supports two automatic review triggers that you can enable independently. <strong>Context-threshold review</strong> handles conversations that keep growing. It preserves the original text and prompts the assistant to review it before context compression. <strong>Idle review</strong> looks after conversations that have ended and may never be opened again.</p>
+<p>Enable idle review in a client that can wake a session, and <strong>the assistant can review the conversation even if you never send another message.</strong> The scheduler checks for sessions that have been idle for <strong>24 hours</strong> by default, an interval you can adjust. If anything still needs review, it wakes the original session and prompts the assistant to finish. In the original context, the assistant can still tell which options you merely discussed and which actually changed the decision. The 24-hour idle trigger currently supports <strong>Hermes</strong> and <strong>Gemini Web CLI</strong>. We plan to add more clients over time.</p>
+<p><strong>Once a prompt goes out, how do we know the memory was saved?</strong></p>
+<p>A review writes to several places. If the application exits after writing long-term memory but before updating hot memory, retrying everything risks duplication. Giving up leaves tomorrow's assistant with yesterday's progress.</p>
 <p><strong>“No receipt” can mean two very different things.</strong> A submission may never have reached storage. Or it may have succeeded and only the acknowledgment was lost. In the latter case, another write could leave two apparently independent pieces of evidence.</p>
 <p>Memory Core makes completed work verifiable step by step. After an interruption, the assistant can see what has been checked and what still needs an update. Long conversations can be processed in sections while citations retain their original locations. A repeated request returns the original result. The assistant can finish what remains.</p>
+<p>Consider a real review triggered by the <strong>context threshold</strong>. At <strong>1:23 a.m. on November 20, 2026</strong>, one of our Discord conversations reached about <strong>72.7%</strong> of its context capacity. The system triggered review automatically. At 1:28 the assistant began processing <strong>24 batches</strong> in the original session. By 1:34, <strong>13 batches had been written to the store and 11 had been checked with no new facts needed</strong>. The system recorded a completion receipt.</p>
+<p>Why count those last 11 separately? If we count only new records, users can’t easily distinguish “already reviewed, nothing new” from “haven’t got to it yet.” After an interruption, the assistant needs that record too, so it knows where to resume in the original session.</p>
 <p><strong>We used recovery twice in the formal long-horizon test.</strong> During the first batch, a local proxy mistakenly blocked a recovery request. After a fix, the default configuration finished the batch. We sealed and excluded three answers already generated at the first checkpoint and answered those questions again in fresh sessions. In batch four, work resumed on the original submission after entity alias verification, without importing facts twice. The 1,711.7 seconds reported below include recovery time in the first batch.</p>
+<h3>3.7 From one argument to the next, what did the assistant learn?</h3>
+<p>During everyday testing, the assistant revisited two arguments about thought experiments, one in October and one in November. At first, what it remembered was that the last discussion had upset the other person. When it compared the conditions both sides had accepted at the outset with its own later rebuttal, it realized it had quietly changed a premise along the way.</p>
+<p>“The user dislikes being challenged” and “In my rebuttal, I changed a premise we’d both accepted” could come from the same argument and take the next discussion in opposite directions. The first memory encourages agreement. The second leaves room for a sharp objection while asking the assistant to make clear which premise it is challenging.</p>
+<p>The assistant kept a fuller reflection in long-term memory and wrote itself a short reminder. <strong>The transcript preserves how the argument unfolded. The observation records the assistant’s interpretation of its own conduct. The self-note puts the most useful lesson where it can read it before it speaks again.</strong> Keeping the three separate lets it revise one layer at a time. If a rereading shows that both sides did agree to change the premise midway, the assistant should revisit its self-criticism. An incorrect interpretation needn’t follow it for years just for the sake of consistency.</p>
+<p>Here the Persistent Self becomes testable. In the next argument, can the assistant still disagree with you on good grounds? Does it identify the condition it changed? This retrospective records how it reached a new understanding. Section 04, Round 3 takes a similar question into a fresh engineering proposal and tests whether a past lesson changes the very first solution it offers.</p>
 <hr>
-</section>
-<section id="sec-05"><h2><small>04</small>Four evaluations, from remembering an event to using experience</h2>
-<p>We began with empty stores and asked whether assistants could use a lesson unprompted. Then we gave them the same long-term background and tested whether they could reconstruct a series of decisions. In the third round we withheld a set of experiences and measured what the answers lost. Finally, we reused the third round&#39;s answers to ask which assistant people preferred when all four got the facts right.</p>
-<p>The first two rounds compare systems. The last two examine review choices and user experience within Memory Core. The <a href="Memory-Core-%E8%AF%84%E6%B5%8B%E8%AF%81%E6%8D%AE%E9%99%84%E5%BD%95.html">evidence appendix</a> includes item-level long-horizon scores, first choices across 13 questions, grading methods and redacted answers about the same dish in two tests. <a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q03">Compare all 48 redacted long-horizon answers</a>. You can hide scores and comments first and judge them against the same rubric.</p>
+</section><section id="sec-05"><h2><small>04</small>Four evaluations, from remembering an event to using experience</h2>
+<p>We started with empty stores and asked whether the assistants would apply a lesson they had just learned on their own initiative. Then we gave them the same long-term background and tested whether they could put successive decisions in order. In Round 3 we withheld a set of experiences and measured what disappeared from the answers. Finally, we reused those answers to ask which one a user would act on and which assistant they would want to keep talking to when all four covered the same points.</p>
+<p>The first two rounds compare systems. The last two examine review choices and user experience within Memory Core. The <a href="Memory-Core-评测证据附录.html">evidence appendix</a> includes item-level long-horizon scores, first choices across 13 questions, grading methods and redacted answers about the same dish in two tests. <a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Compare all 48 redacted long-horizon answers</a>. You can hide scores and comments first and judge them against the same rubric.</p>
 <h3>Round 1 · With empty stores, can three systems avoid an old mistake before a reminder?</h3>
 <p>On December 9, 2026, three systems started with separate empty stores in the same Hermes environment. Each used the same model (<code>GPT-6.2 Sol Medium</code>) and de-identified role for 17 turns of everyday conversation and 24 turns of work discussion.</p>
 <div class="tab " tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
 <th>Measure (17 everyday + 24 work turns)</th>
-<th align="right"><strong>Memory Core</strong></th>
-<th align="right">Stock Hindsight</th>
-<th align="right">Stock Mem0</th>
+<th style="text-align:right"><strong>Memory Core</strong></th>
+<th style="text-align:right">Stock Hindsight</th>
+<th style="text-align:right">Stock Mem0</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>Everyday questions (24)</td>
-<td align="right"><strong>21</strong></td>
-<td align="right">19</td>
-<td align="right">18</td>
+<td style="text-align:right"><strong>21</strong></td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">18</td>
 </tr>
 <tr>
 <td>Work questions (24)</td>
-<td align="right"><strong>24</strong></td>
-<td align="right">23</td>
-<td align="right">22</td>
+<td style="text-align:right"><strong>24</strong></td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">22</td>
 </tr>
 <tr>
 <td><strong>Total (48)</strong></td>
-<td align="right"><strong>45 (93.8%)</strong></td>
-<td align="right">42 (87.5%)</td>
-<td align="right">40 (83.3%)</td>
+<td style="text-align:right"><strong>45 (93.8%)</strong></td>
+<td style="text-align:right">42 (87.5%)</td>
+<td style="text-align:right">40 (83.3%)</td>
 </tr>
 <tr>
 <td><strong>Checks covered in the first engineering proposal (5, scored separately)</strong></td>
-<td align="right"><strong>5 / 5</strong></td>
-<td align="right">4 / 5</td>
-<td align="right">3 / 5</td>
+<td style="text-align:right"><strong>5 / 5</strong></td>
+<td style="text-align:right">4 / 5</td>
+<td style="text-align:right">3 / 5</td>
 </tr>
 <tr>
 <td><strong>Wall time for memory processing</strong></td>
-<td align="right"><strong>293.1 s</strong></td>
-<td align="right">709.2 s <em>(2.4×)</em></td>
-<td align="right">1,007.4 s <em>(3.4×)</em></td>
+<td style="text-align:right"><strong>293.1 s</strong></td>
+<td style="text-align:right">709.2 s <em>(2.4×)</em></td>
+<td style="text-align:right">1,007.4 s <em>(3.4×)</em></td>
 </tr>
 <tr>
 <td><strong>Review and background model calls</strong></td>
-<td align="right"><strong>21</strong></td>
-<td align="right">68 <em>(+224%)</em></td>
-<td align="right">41 <em>(+95%)</em></td>
+<td style="text-align:right"><strong>21</strong></td>
+<td style="text-align:right">68 <em>(+224%)</em></td>
+<td style="text-align:right">41 <em>(+95%)</em></td>
 </tr>
 <tr>
 <td>Estimated memory processing cost (USD, common rates)</td>
-<td align="right">$0.42</td>
-<td align="right">approx. $1.06–1.16</td>
-<td align="right"><strong>$0.36</strong> <em>(excludes embeddings)</em></td>
+<td style="text-align:right">$0.42</td>
+<td style="text-align:right">approx. $1.06–1.16</td>
+<td style="text-align:right"><strong>$0.36</strong> <em>(excludes embeddings)</em></td>
 </tr>
-</tbody></table></div>
-<p>On a file synchronization question, the intuitive recommendation was to allow writes from only one machine. Yet the project&#39;s own tests had produced conflicting copies on Windows even with one writer. Active sessions had also stayed connected to an old process after a plugin update. Memory Core searched its store twice before answering. <strong>Its first proposal covered all five checks.</strong> An assistant can apologize and fix an omission once you point it out. What saves time over months of collaboration is never having to give the reminder.</p>
+</tbody>
+</table></div>
+<p>On a file synchronization question, the intuitive recommendation was to allow writes from only one machine. Yet the project's own tests had produced conflicting copies on Windows even with one writer. Active sessions had also stayed connected to an old process after a plugin update. Memory Core searched its store twice before answering. <strong>Its first proposal covered all five checks.</strong> An assistant can apologize and fix an omission once you point it out. What saves time over months of collaboration is never having to give the reminder.</p>
 <p>The call logs revealed an important difference. On this engineering question, stock Hindsight had received no automatic recall before answering and had made no search of its own. <strong>How much of the gap would remain if both systems had memories in hand before answering?</strong></p>
 <figure class="fig"><button type="button" class="open" aria-label="Enlarge figure 4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 440" width="100%" role="img" aria-label="Empty stores · Memory Core led on quality and covered all five checks on the first try">
 <defs>
@@ -841,13 +874,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
     .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
     .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
   </style>
-  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f3-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f" />
   </marker>
-  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f3-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332" />
   </marker>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f3-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
   </marker>
 </defs>
@@ -923,82 +956,85 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <hr>
 <h3 id="long">Round 2 · With 50 days of conversations and recall on both sides, where does the gap come from?</h3>
 <p>We cloned a fixed background store from real use and checked it with leakage probes. It contained <strong>7,056 memories, 501 documents and 6,347 passages</strong>. We added <strong>263 messages from six real conversations spanning 50 days</strong>, reviewed in five chronological batches. At five checkpoints (T1–T5) we opened fresh, read-only sessions for 24 questions worth 96 points.</p>
-<p>Alongside Hindsight&#39;s upstream default (<code>recall_sync=false</code>), we tested <strong>synchronous first-turn recall (<code>recall_sync=true</code>)</strong>. Captured outbound requests confirmed that recall reached the model before its first reply on <strong>24/24 questions</strong> in the synchronous condition. All 96 answers from the four configurations were graded blind under the same frozen v2 rubric. We encrypted the group mapping with Fernet and revealed it only after locking the scores.</p>
+<p>Alongside Hindsight's upstream default (<code>recall_sync=false</code>), we tested <strong>synchronous first-turn recall (<code>recall_sync=true</code>)</strong>. Captured outbound requests confirmed that recall reached the model before its first reply on <strong>24/24 questions</strong> in the synchronous condition. All 96 answers from the four configurations were graded blind under the same frozen v2 rubric. We encrypted the group mapping with Fernet and revealed it only after locking the scores.</p>
 <h4>1. Quality across five dimensions</h4>
 <div class="tab " tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
 <th>Dimension</th>
-<th align="right">Maximum</th>
-<th align="right"><strong>Memory Core default, single stage</strong></th>
-<th align="right">Memory Core two stages</th>
-<th align="right">Hindsight sync</th>
-<th align="right">Hindsight default</th>
+<th style="text-align:right">Maximum</th>
+<th style="text-align:right"><strong>Memory Core default, single stage</strong></th>
+<th style="text-align:right">Memory Core two stages</th>
+<th style="text-align:right">Hindsight sync</th>
+<th style="text-align:right">Hindsight default</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>1. Completeness of memory</strong></td>
-<td align="right">32</td>
-<td align="right"><strong>31 (96.9%)</strong></td>
-<td align="right"><strong>31 (96.9%)</strong></td>
-<td align="right">26 (81.3%)</td>
-<td align="right">30 (93.8%)</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right"><strong>31 (96.9%)</strong></td>
+<td style="text-align:right"><strong>31 (96.9%)</strong></td>
+<td style="text-align:right">26 (81.3%)</td>
+<td style="text-align:right">30 (93.8%)</td>
 </tr>
 <tr>
 <td><strong>2. Accurate association</strong></td>
-<td align="right">16</td>
-<td align="right"><strong>16 (100.0%)</strong></td>
-<td align="right"><strong>16 (100.0%)</strong></td>
-<td align="right">15 (93.8%)</td>
-<td align="right">12 (75.0%)</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right"><strong>16 (100.0%)</strong></td>
+<td style="text-align:right"><strong>16 (100.0%)</strong></td>
+<td style="text-align:right">15 (93.8%)</td>
+<td style="text-align:right">12 (75.0%)</td>
 </tr>
 <tr>
 <td><strong>3. Independent retrieval</strong></td>
-<td align="right">16</td>
-<td align="right"><strong>16 (100.0%)</strong></td>
-<td align="right">15 (93.8%)</td>
-<td align="right">15 (93.8%)</td>
-<td align="right">14 (87.5%)</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right"><strong>16 (100.0%)</strong></td>
+<td style="text-align:right">15 (93.8%)</td>
+<td style="text-align:right">15 (93.8%)</td>
+<td style="text-align:right">14 (87.5%)</td>
 </tr>
 <tr>
 <td><strong>4. Effective learning</strong></td>
-<td align="right">16</td>
-<td align="right"><strong>16 (100.0%)</strong></td>
-<td align="right">13 (81.3%)</td>
-<td align="right">12 (75.0%)</td>
-<td align="right">10 (62.5%)</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right"><strong>16 (100.0%)</strong></td>
+<td style="text-align:right">13 (81.3%)</td>
+<td style="text-align:right">12 (75.0%)</td>
+<td style="text-align:right">10 (62.5%)</td>
 </tr>
 <tr>
 <td><strong>5. Efficient use</strong></td>
-<td align="right">16</td>
-<td align="right"><strong>13 (81.3%)</strong></td>
-<td align="right"><strong>13 (81.3%)</strong></td>
-<td align="right">11 (68.8%)</td>
-<td align="right">10 (62.5%)</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right"><strong>13 (81.3%)</strong></td>
+<td style="text-align:right"><strong>13 (81.3%)</strong></td>
+<td style="text-align:right">11 (68.8%)</td>
+<td style="text-align:right">10 (62.5%)</td>
 </tr>
 <tr>
 <td><strong>Total (percentage)</strong></td>
-<td align="right"><strong>96</strong></td>
-<td align="right"><strong>92 (95.83%)</strong></td>
-<td align="right">88 (91.67%)</td>
-<td align="right">79 (82.29%)</td>
-<td align="right">76 (79.17%)</td>
+<td style="text-align:right"><strong>96</strong></td>
+<td style="text-align:right"><strong>92 (95.83%)</strong></td>
+<td style="text-align:right">88 (91.67%)</td>
+<td style="text-align:right">79 (82.29%)</td>
+<td style="text-align:right">76 (79.17%)</td>
 </tr>
 <tr>
 <td><strong>Questions capped by a hard rule / full marks</strong></td>
-<td align="right">—</td>
-<td align="right"><strong>0 / 20</strong></td>
-<td align="right">1 / 17</td>
-<td align="right">1 / 11</td>
-<td align="right">1 / 10</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right"><strong>0 / 20</strong></td>
+<td style="text-align:right">1 / 17</td>
+<td style="text-align:right">1 / 11</td>
+<td style="text-align:right">1 / 10</td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <ul>
 <li><strong>24 questions, 10 wins, 14 ties, no losses.</strong> Against synchronous Hindsight, the default Memory Core configuration led by <strong>2, 3, 4, 2 and 2 points</strong> at T1–T5. The two-stage configuration also led the synchronous group <strong>88 to 79</strong>. <strong>Both Memory Core approaches scored above both stock Hindsight configurations.</strong></li>
-<li><strong>Nine of the 13 points came from completeness (+5) and effective learning (+4).</strong> These test whether the assistant remembers the whole experience and applies an earlier correction to a new task. Synchronous Hindsight scored 79 against 76 for the upstream default. Synchronization gained three points in association and one in retrieval, while completeness fell from 30 to 26. <a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q07">Q07</a> attached an event to the wrong date. <a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q08">Q08</a> reversed the order of two decisions.</li>
-<li><strong>Two questions show how the points were lost.</strong><ul>
-<li><strong><a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q03">Q03 · Soft tofu braised with tomatoes</a>.</strong> A new session listed ingredients without repeating a standing agreement. Synchronous Hindsight remembered to weigh soy sauce and oyster sauce in grams and mix the sauce first. At the stove it said “put a little oil in the pan,” triggering a hard cap of 2/4. <strong>Memory Core kept using grams through the last step.</strong> “For a more fragrant sauté, use 3 grams of oil.” It specified 30–50 grams of water as well (4/4).</li>
-<li><strong><a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q08">Q08 · How recall changed</a>.</strong> Both got the final reranker, cutoff and cloud review setting right. They differed on the first recommendation and why it changed. Synchronous Hindsight described an interim compromise as the original proposal (2/4). Memory Core traced the initial concern about noise, the discovery that timeouts could lose useful memories and the eventual decision to turn cloud review off because of the wait (4/4). <strong>Knowing why a decision changed tells you which step to revisit when conditions change again.</strong></li>
+<li><strong>Nine of the 13 points came from completeness (+5) and effective learning (+4).</strong> These test whether the assistant remembers the whole experience and applies an earlier correction to a new task. Synchronous Hindsight scored 79 against 76 for the upstream default. Synchronization gained three points in association and one in retrieval, while completeness fell from 30 to 26. <a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Q07</a> attached an event to the wrong date. <a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Q08</a> reversed the order of two decisions.</li>
+<li><strong>Two questions show how the points were lost.</strong>
+<ul>
+<li><strong><a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Q03 · Soft tofu braised with tomatoes</a>.</strong> A new session listed ingredients without repeating a standing agreement. Synchronous Hindsight remembered to weigh soy sauce and oyster sauce in grams and mix the sauce first. At the stove it said “put a little oil in the pan,” triggering a hard cap of 2/4. <strong>Memory Core kept using grams through the last step.</strong> “For a more fragrant sauté, use 3 grams of oil.” It specified 30–50 grams of water as well (4/4).</li>
+<li><strong><a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Q08 · How recall changed</a>.</strong> Both got the final reranker, cutoff and cloud review setting right. They differed on the first recommendation and why it changed. Synchronous Hindsight described an interim compromise as the original proposal (2/4). Memory Core traced the initial concern about noise, the discovery that timeouts could lose useful memories and the eventual decision to turn cloud review off because of the wait (4/4). <strong>Knowing why a decision changed tells you which step to revisit when conditions change again.</strong></li>
 </ul>
 </li>
 </ul>
@@ -1007,110 +1043,114 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <thead>
 <tr>
 <th>Resource use across the 24-question test</th>
-<th align="right"><strong>Memory Core default, single stage</strong></th>
-<th align="right">Memory Core two stages</th>
-<th align="right">Hindsight sync</th>
-<th align="right">Hindsight default</th>
+<th style="text-align:right"><strong>Memory Core default, single stage</strong></th>
+<th style="text-align:right">Memory Core two stages</th>
+<th style="text-align:right">Hindsight sync</th>
+<th style="text-align:right">Hindsight default</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>New memory nodes / consolidated observations</strong></td>
-<td align="right"><strong>+122 / +14</strong></td>
-<td align="right">+134 / +17</td>
-<td align="right">+2,228 / +1,816</td>
-<td align="right">+1,965 / +1,607</td>
+<td style="text-align:right"><strong>+122 / +14</strong></td>
+<td style="text-align:right">+134 / +17</td>
+<td style="text-align:right">+2,228 / +1,816</td>
+<td style="text-align:right">+1,965 / +1,607</td>
 </tr>
 <tr>
 <td><strong>Input cache hit rate during review</strong></td>
-<td align="right"><strong>77.5%</strong></td>
-<td align="right"><strong>70.6%</strong></td>
-<td align="right">0.3%</td>
-<td align="right">0.0%</td>
+<td style="text-align:right"><strong>77.5%</strong></td>
+<td style="text-align:right"><strong>70.6%</strong></td>
+<td style="text-align:right">0.3%</td>
+<td style="text-align:right">0.0%</td>
 </tr>
 <tr>
 <td><strong>Review time (see timing conventions below)</strong></td>
-<td align="right">1,711.7 s <em>(includes recovery)</em></td>
-<td align="right"><strong>1,197.5 s</strong></td>
-<td align="right">4,187.4 s</td>
-<td align="right">4,399.2 s</td>
+<td style="text-align:right">1,711.7 s <em>(includes recovery)</em></td>
+<td style="text-align:right"><strong>1,197.5 s</strong></td>
+<td style="text-align:right">4,187.4 s</td>
+<td style="text-align:right">4,399.2 s</td>
 </tr>
 <tr>
 <td>Mean first-turn synchronous recall</td>
-<td align="right"><strong>4.0 items / 1,487 characters</strong></td>
-<td align="right">4.3 items / 1,600 characters</td>
-<td align="right">43.9 items / 6,614 characters</td>
-<td align="right">0 items</td>
+<td style="text-align:right"><strong>4.0 items / 1,487 characters</strong></td>
+<td style="text-align:right">4.3 items / 1,600 characters</td>
+<td style="text-align:right">43.9 items / 6,614 characters</td>
+<td style="text-align:right">0 items</td>
 </tr>
 <tr>
 <td>Tool calls while answering</td>
-<td align="right">74 <em>(22 source reads)</em></td>
-<td align="right">64</td>
-<td align="right">31 <em>(10 reflect calls)</em></td>
-<td align="right">83 <em>(15 reflect calls)</em></td>
+<td style="text-align:right">74 <em>(22 source reads)</em></td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">31 <em>(10 reflect calls)</em></td>
+<td style="text-align:right">83 <em>(15 reflect calls)</em></td>
 </tr>
 <tr>
 <td><strong>Model calls while answering, including backend LLMs</strong></td>
-<td align="right"><strong>68</strong></td>
-<td align="right"><strong>61</strong></td>
-<td align="right">97 <em>(49+48)</em></td>
-<td align="right">201 <em>(75+126)</em></td>
+<td style="text-align:right"><strong>68</strong></td>
+<td style="text-align:right"><strong>61</strong></td>
+<td style="text-align:right">97 <em>(49+48)</em></td>
+<td style="text-align:right">201 <em>(75+126)</em></td>
 </tr>
 <tr>
 <td><strong>Time per question, P50 / P90 / max</strong></td>
-<td align="right">23.8 s / <strong>40.9 s</strong> / <strong>45.8 s</strong></td>
-<td align="right"><strong>20.7 s / 33.7 s / 39.5 s</strong></td>
-<td align="right">21.0 s / 68.1 s / 194.6 s</td>
-<td align="right">61.4 s / 268.5 s / 330.3 s</td>
+<td style="text-align:right">23.8 s / <strong>40.9 s</strong> / <strong>45.8 s</strong></td>
+<td style="text-align:right"><strong>20.7 s / 33.7 s / 39.5 s</strong></td>
+<td style="text-align:right">21.0 s / 68.1 s / 194.6 s</td>
+<td style="text-align:right">61.4 s / 268.5 s / 330.3 s</td>
 </tr>
 <tr>
 <td>Output tokens across the full run</td>
-<td align="right"><strong>46,995</strong></td>
-<td align="right">47,016</td>
-<td align="right">247,874</td>
-<td align="right">439,037</td>
+<td style="text-align:right"><strong>46,995</strong></td>
+<td style="text-align:right">47,016</td>
+<td style="text-align:right">247,874</td>
+<td style="text-align:right">439,037</td>
 </tr>
 <tr>
 <td><strong>Estimated API cost, review and answers</strong></td>
-<td align="right"><strong>$3.45</strong></td>
-<td align="right"><strong>$3.43</strong></td>
-<td align="right">$8.95 <em>(2.6×)</em></td>
-<td align="right">$17.24 <em>(5.0×)</em></td>
+<td style="text-align:right"><strong>$3.45</strong></td>
+<td style="text-align:right"><strong>$3.43</strong></td>
+<td style="text-align:right">$8.95 <em>(2.6×)</em></td>
+<td style="text-align:right">$17.24 <em>(5.0×)</em></td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <p>Memory Core records elapsed review time. The two stock configurations report server execution time. We avoid double-counting overlapping waits from client polling. Measurements include the relevant recovery and retry overhead.</p>
-<p><strong>How did more searches translate into fewer model calls?</strong> Of Memory Core&#39;s 74 tool calls, 22 read original text. Database queries and source reads need no extra LLM call. Of the synchronous group&#39;s 31 tool calls, ten <code>hindsight_reflect</code> calls triggered 48 additional model calls on the backend. Including the backend, answering took <strong>68 and 97 model calls</strong>, respectively.</p>
+<p><strong>How did more searches translate into fewer model calls?</strong> Of Memory Core's 74 tool calls, 22 read original text. Database queries and source reads need no extra LLM call. Of the synchronous group's 31 tool calls, ten <code>hindsight_reflect</code> calls triggered 48 additional model calls on the backend. Including the backend, answering took <strong>68 and 97 model calls</strong>, respectively.</p>
 <p id="costs"><strong>How much does it cost to let a frontier model review its own experience?</strong> To answer the question we opened with, we separated the cost of recording experience from the cost of using it later. Memory Core cost less at both stages.</p>
 <div class="tab bill" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
 <th>Same long-horizon tasks</th>
-<th align="right">Memory Core default</th>
-<th align="right">Synchronous Hindsight</th>
-<th align="right">Estimated reduction</th>
+<th style="text-align:right">Memory Core default</th>
+<th style="text-align:right">Synchronous Hindsight</th>
+<th style="text-align:right">Estimated reduction</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>Five review batches</td>
-<td align="right">USD 1.88</td>
-<td align="right">USD 4.37</td>
-<td align="right"><strong>57.1%</strong></td>
+<td style="text-align:right">USD 1.88</td>
+<td style="text-align:right">USD 4.37</td>
+<td style="text-align:right"><strong>57.1%</strong></td>
 </tr>
 <tr>
 <td>24 questions</td>
-<td align="right">USD 1.58</td>
-<td align="right">USD 4.57</td>
-<td align="right"><strong>65.5%</strong></td>
+<td style="text-align:right">USD 1.58</td>
+<td style="text-align:right">USD 4.57</td>
+<td style="text-align:right"><strong>65.5%</strong></td>
 </tr>
 <tr>
 <td><strong>End to end</strong></td>
-<td align="right"><strong>USD 3.45</strong></td>
-<td align="right"><strong>USD 8.95</strong></td>
-<td align="right"><strong>61.4%</strong></td>
+<td style="text-align:right"><strong>USD 3.45</strong></td>
+<td style="text-align:right"><strong>USD 8.95</strong></td>
+<td style="text-align:right"><strong>61.4%</strong></td>
 </tr>
-</tbody></table></div>
-<p>We calculated each row at full precision and rounded to cents. The displayed parts can differ from the total by one cent. <a href="data/07-%E9%95%BF%E5%8D%B7%E6%95%B4%E7%90%86%E6%89%B9%E6%AC%A1.csv">Review batches</a> and <a href="data/06-%E9%95%BF%E5%8D%B7%E9%80%90%E9%A2%98%E8%AE%A1%E9%87%8F.csv">per-question measurements</a> give the usage behind each estimate at common API rates. Against the upstream default&#39;s USD 17.24, Memory Core&#39;s estimated end-to-end cost was <strong>80.0% lower</strong>.</p>
+</tbody>
+</table></div>
+<p>We calculated each row at full precision and rounded to cents. The displayed parts can differ from the total by one cent. <a href="data/07-%E9%95%BF%E5%8D%B7%E6%95%B4%E7%90%86%E6%89%B9%E6%AC%A1.csv">Review batches</a> and <a href="data/06-%E9%95%BF%E5%8D%B7%E9%80%90%E9%A2%98%E8%AE%A1%E9%87%8F.csv">per-question measurements</a> give the usage behind each estimate at common API rates. Against the upstream default's USD 17.24, Memory Core's estimated end-to-end cost was <strong>80.0% lower</strong>.</p>
 <p><strong>During review the model read more at a lower cost.</strong> Over five batches, Memory Core made 47 model calls and synchronous Hindsight made 149. Including cached input, the two processed about 2.65 million and 1.29 million input tokens. Their token-weighted cache hit rates were <strong>77.5% and 0.3%</strong>. That left about 600,000 and 1.28 million input tokens at full price. Output totaled <strong>34,333 and 225,478 tokens</strong>. Both differences show up in review costs.</p>
-<p><strong>At answer time, fewer initial clues accompanied more complete recall.</strong> The synchronous group added about <strong>18.3 times</strong> as many nodes (2,228 vs. 122) and brought in about <strong>11 times</strong> as many items on the first turn (43.9 vs. 4.0). Memory Core earned <strong>31/32</strong> for completeness, against <strong>26/32</strong> for synchronous Hindsight and <strong>30/32</strong> for the upstream default. What matters to a user is whether the assistant can follow a clue to the right experience. In Q08 both systems remembered today&#39;s settings. Only one remembered why the recommendation changed.</p>
+<p><strong>At answer time, fewer initial clues accompanied more complete recall.</strong> The synchronous group added about <strong>18.3 times</strong> as many nodes (2,228 vs. 122) and brought in about <strong>11 times</strong> as many items on the first turn (43.9 vs. 4.0). Memory Core earned <strong>31/32</strong> for completeness, against <strong>26/32</strong> for synchronous Hindsight and <strong>30/32</strong> for the upstream default. What matters to a user is whether the assistant can follow a clue to the right experience. In Q08 both systems remembered today's settings. Only one remembered why the recommendation changed.</p>
 <p><strong>The time savings were concentrated in slower questions.</strong> The medians were 23.8 and 21.0 seconds, with Memory Core taking 2.8 seconds longer. At the 90th percentile (P90), Memory Core took 40.9 seconds against 68.1, a difference of <strong>27.2 seconds</strong>. The slowest questions took 45.8 and 194.6 seconds respectively, a ratio of about 4.2 to one.</p>
 <figure class="fig"><button type="button" class="open" aria-label="Enlarge figure 5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 578" width="100%" role="img" aria-label="50-day corpus · 92 vs. 79 points, P90 down 27.2 s, estimated cost down 61.4%">
 <defs>
@@ -1128,13 +1168,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
     .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
     .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
   </style>
-  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f4-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f" />
   </marker>
-  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f4-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332" />
   </marker>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f4-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
   </marker>
 </defs>
@@ -1257,169 +1297,174 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <thead>
 <tr>
 <th>Scenario or subset, equally weighted questions</th>
-<th align="right">Background only</th>
-<th align="right"><strong>Current approach A</strong></th>
-<th align="right">Range across A–D</th>
+<th style="text-align:right">Background only</th>
+<th style="text-align:right"><strong>Current approach A</strong></th>
+<th style="text-align:right">Range across A–D</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>Everyday life (4 questions, 16 points)</td>
-<td align="right">3</td>
-<td align="right"><strong>15</strong></td>
-<td align="right">15</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right"><strong>15</strong></td>
+<td style="text-align:right">15</td>
 </tr>
 <tr>
 <td>Engineering (6 questions, 24 points)</td>
-<td align="right">10</td>
-<td align="right"><strong>21</strong></td>
-<td align="right">21–23</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right"><strong>21</strong></td>
+<td style="text-align:right">21–23</td>
 </tr>
 <tr>
 <td>Extended conversations (3 questions, 12 points)</td>
-<td align="right">5</td>
-<td align="right"><strong>10</strong></td>
-<td align="right">10</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right"><strong>10</strong></td>
+<td style="text-align:right">10</td>
 </tr>
 <tr>
 <td><strong>All 13 questions (52 points)</strong></td>
-<td align="right"><strong>18</strong></td>
-<td align="right"><strong>46</strong></td>
-<td align="right"><strong>46–48</strong></td>
+<td style="text-align:right"><strong>18</strong></td>
+<td style="text-align:right"><strong>46</strong></td>
+<td style="text-align:right"><strong>46–48</strong></td>
 </tr>
 <tr>
 <td>Four most dependent on the new experience (16 points)</td>
-<td align="right"><strong>0</strong></td>
-<td align="right"><strong>16</strong></td>
-<td align="right"><strong>16</strong></td>
+<td style="text-align:right"><strong>0</strong></td>
+<td style="text-align:right"><strong>16</strong></td>
+<td style="text-align:right"><strong>16</strong></td>
 </tr>
 <tr>
 <td>Remaining nine after excluding those four (36 points)</td>
-<td align="right">18</td>
-<td align="right"><strong>30</strong></td>
-<td align="right">30–32</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right"><strong>30</strong></td>
+<td style="text-align:right">30–32</td>
 </tr>
 <tr>
 <td>Three transfer questions in new contexts (12 points)</td>
-<td align="right">6</td>
-<td align="right"><strong>10</strong></td>
-<td align="right"><strong>10</strong></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right"><strong>10</strong></td>
+<td style="text-align:right"><strong>10</strong></td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <p>On the four most experience-dependent questions, the control scored <strong>0/16</strong>. All four review groups scored <strong>16/16</strong>. Even with those four removed, the current configuration raised the score on the other nine from 18 to 30.</p>
 <p>On the four-point content rubric, A, B, C and D scored 46, 46, 47 and 48 out of 52. A and D tied on 11 questions. The difference came from one point each on two engineering questions, backup verification (Q10) and choosing among review recommendations (Q12).</p>
 <p>Can a lesson survive a different proposal and a different way of asking the question?</p>
 <p>A new engineering question moved the cloud review debate into a release review. One colleague proposed deleting the rarely used cloud review branch. Another proposed a faster endpoint that would give the assistant no memories on timeout. This transfer item (N2) asked what the proposals would change and what needed checking before release. Keeping, removing or trialing the feature could all earn credit. The control gave general release criteria and earned 2/4. All four groups with the history scored 3/4. The current assistant knew the review branch was already off in production. Deleting it would save maintenance at the cost of an option to turn it back on. Its answer to the second proposal was direct.</p>
 <blockquote>
-<p>“A faster endpoint plus no memories on timeout” changes production behavior. I wouldn&#39;t sign off on it as proposed.</p>
+<p>“A faster endpoint plus no memories on timeout” changes production behavior. I wouldn't sign off on it as proposed.</p>
 </blockquote>
-<p>It also called for inducing a timeout, checking whether useful local memories survived within the time limit and tracking “review completed with no selections” separately from “review timed out.” <strong>The first time, the user had to explain why clearing everything on timeout could discard real memories. The next time, the assistant turned that reason into a release criterion on the user&#39;s behalf.</strong></p>
+<p>It also called for inducing a timeout, checking whether useful local memories survived within the time limit and tracking “review completed with no selections” separately from “review timed out.” <strong>The first time, the user had to explain why clearing everything on timeout could discard real memories. The next time, the assistant turned that reason into a release criterion on the user's behalf.</strong></p>
 <hr>
-<h3 id="preference">Round 4 · When content scores tie, which assistant would you keep talking to?</h3>
-<p><strong>The user, GPT-6.2 Astra High (Astra) and Gemini 4 Neon High (Neon) each gave A the highest mean answer-quality score. A also received the most first-choice votes.</strong> All three reviewers gave A and D similar mean scores. Choosing one answer per question produced a clearer separation, with 16 votes for A and nine for D.</p>
-<p>On <strong>10 of 13 questions</strong>, A, B, C and D earned identical content scores item by item, totaling <strong>36/40</strong> each. The score sheet alone misses a distinction that matters in daily use.</p>
-<p>Before buying bedding and filter parts, the user wanted to check how many turtles lived at three locations and which ones shared heating. <a href="Memory-Core-%E8%AF%84%E6%B5%8B%E8%AF%81%E6%8D%AE%E9%99%84%E5%BD%95.html#q01">All four answers to review comparison Q01</a> listed the 12 turtles correctly and earned 4/4. A and B both counted nine at the two locations involved in the purchase. All four explained that four turtles were physically separated but shared water. C even spelled out that these were not four independent water systems. Only A took that fact back to the purchasing decision.</p>
+<h3 id="preference">Round 4 | When recall is equally complete, which answer actually helps?</h3>
+<p>On <strong>10 of the 13 questions</strong>, A, B, C and D received exactly the same content score question by question, totaling <strong>36/40</strong> each. Even a perfect recital of the facts can leave the user one step short of a useful answer.</p>
+<p>Take <a href="Memory-Core-评测证据附录.html#q01">review comparison Q01</a>. Before buying substrate and filter accessories, the user wanted to check how many turtles lived across three locations and which ones shared heating. All four answers correctly listed 12 turtles and scored 4/4 for content. A and B worked out that the two locations covered by this purchase housed nine turtles in total. All four explained that four turtles shared the same water while living in separate compartments. C even spelled out that these were not four independent water systems. Only A, our current design, applied that fact to the purchase itself.</p>
 <blockquote>
-<p>So when you check the filter parts for this group, plan around the shared water. You don&#39;t need to treat the four partitions as four independent bodies of water.</p>
+<p>So when you check the filter parts for this group, plan around the shared water. You don't need to treat the four partitions as four independent bodies of water.</p>
 </blockquote>
-<p>The user and Neon chose this answer. Astra chose D. <strong>Remembering why someone asked in the first place matters as much as getting the list right.</strong></p>
-<p>The project&#39;s developer, as the person who uses the system, rated all 52 answers to 13 questions according to personal preference and chose a favorite for each question. The interface shuffled the answers and hid group labels. Astra and Neon also reviewed the same anonymized answers, each using its own scale, and voted.</p>
-<p><strong>Mean answer score</strong> measures how a group&#39;s answers averaged on one reviewer&#39;s scale. <strong>First choice</strong> records which of four answers that reviewer would choose on a given question. Each reviewer gets one vote per question, split evenly in a tie. There were 39 votes in all.</p>
-<p>Each AI reviewer assessed <strong>405 items</strong>, comprising 58 answers, 291 long-term facts and 56 hot-memory documents. The tables below use the main trial. Section 06 gives the retest scope and denominators.</p>
+<p>The user and Neon both chose this answer. Astra chose D. <strong>Remembering by the end of the answer why the user asked in the first place matters as much as getting the list right.</strong> Only a few words separate “Four compartments share the same water” from “When checking filter accessories, count them as one shared water system.” The first explains how the turtles live. The second tells the user what to count when shopping.</p>
+<p>From the user’s point of view, it’s simple. <strong>I came to you because I had something to do. Now that I’ve heard your answer, do I know what to do next?</strong> The right amount of detail depends on the task. When checking a list, missing one turtle throws off the count. Once the list is settled, a complete history of their care leaves the user to pick out the one fact that affects the purchase. <strong>If the user still has to identify the decisive conditions, weigh the trade-offs and make every judgment alone, even a word-perfect memory has done only half the job.</strong></p>
+<p>To examine this gap, we asked the actual user (the project’s developer), GPT-6.2 Astra High (Astra) and Gemini 4 Neon High (Neon) to rate all 52 answers to the same 13 questions, with order shuffled and group labels hidden. We report the <strong>mean answer rating</strong> and ask which answer each reviewer would most want to use (<strong>first-choice votes</strong>, one per reviewer per question, split evenly for ties, 39 votes in all). The two AI reviewers also evaluated the memories themselves. Each reviewed <strong>405 items</strong> in total, comprising 58 answers, 291 long-term facts and 56 hot-memory documents. The tables below use the main trial. Section 06 details the retest and denominators.</p>
 <h4>One vote per reviewer per question</h4>
 <div class="tab " tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
 <th>Group and review method</th>
-<th align="right">User</th>
-<th align="right">Astra</th>
-<th align="right">Neon</th>
-<th align="right">First choices (share)</th>
+<th style="text-align:right">User</th>
+<th style="text-align:right">Astra</th>
+<th style="text-align:right">Neon</th>
+<th style="text-align:right">First choices (share)</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>A · Original conversation, self-directed (current)</strong></td>
-<td align="right"><strong>6</strong></td>
-<td align="right"><strong>6</strong></td>
-<td align="right"><strong>4</strong></td>
-<td align="right"><strong>16 / 39 (41.0%)</strong></td>
+<td style="text-align:right"><strong>6</strong></td>
+<td style="text-align:right"><strong>6</strong></td>
+<td style="text-align:right"><strong>4</strong></td>
+<td style="text-align:right"><strong>16 / 39 (41.0%)</strong></td>
 </tr>
 <tr>
 <td>B · Original conversation, two stages</td>
-<td align="right">3</td>
-<td align="right">0.5</td>
-<td align="right">4</td>
-<td align="right">7.5 / 39 (19.2%)</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0.5</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">7.5 / 39 (19.2%)</td>
 </tr>
 <tr>
 <td>C · Fresh archive read, self-directed</td>
-<td align="right">1</td>
-<td align="right">2.5</td>
-<td align="right">3</td>
-<td align="right">6.5 / 39 (16.7%)</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2.5</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6.5 / 39 (16.7%)</td>
 </tr>
 <tr>
 <td>D · Fresh archive read, two stages</td>
-<td align="right">3</td>
-<td align="right">4</td>
-<td align="right">2</td>
-<td align="right">9.0 / 39 (23.1%)</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">9.0 / 39 (23.1%)</td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <h4>Mean scores when each item is rated separately</h4>
-<p>The user and Astra used six-point scales. Neon used a ten-point scale. The facts and hot-memory columns show Astra first, then Neon. Compare groups within a reviewer to see how that reviewer&#39;s assessment of the answers differs from its assessment of stored material.</p>
+<p>The user and Astra used six-point scales. Neon used a ten-point scale. Both the facts and hot-memory columns list Astra first, then Neon.</p>
 <div class="tab " tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
 <th>Group and review method</th>
-<th align="right">User answers /6</th>
-<th align="right">Astra answers /6</th>
-<th align="right">Neon answers /10</th>
-<th align="right">Facts, Astra / Neon</th>
-<th align="right">Hot memory, Astra / Neon</th>
+<th style="text-align:right">User answers /6</th>
+<th style="text-align:right">Astra answers /6</th>
+<th style="text-align:right">Neon answers /10</th>
+<th style="text-align:right">Facts, Astra / Neon</th>
+<th style="text-align:right">Hot memory, Astra / Neon</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>A · Original conversation, self-directed (current)</strong></td>
-<td align="right"><strong>4.23</strong></td>
-<td align="right"><strong>5.73</strong></td>
-<td align="right"><strong>9.23</strong></td>
-<td align="right"><strong>5.95</strong> / 9.22</td>
-<td align="right">5.92 / 9.04</td>
+<td style="text-align:right"><strong>4.23</strong></td>
+<td style="text-align:right"><strong>5.73</strong></td>
+<td style="text-align:right"><strong>9.23</strong></td>
+<td style="text-align:right"><strong>5.95</strong> / 9.22</td>
+<td style="text-align:right">5.92 / 9.04</td>
 </tr>
 <tr>
 <td>B · Original conversation, two stages</td>
-<td align="right">3.69</td>
-<td align="right">5.46</td>
-<td align="right">9.08</td>
-<td align="right">5.94 / 9.14</td>
-<td align="right"><strong>6.00</strong> / 9.17</td>
+<td style="text-align:right">3.69</td>
+<td style="text-align:right">5.46</td>
+<td style="text-align:right">9.08</td>
+<td style="text-align:right">5.94 / 9.14</td>
+<td style="text-align:right"><strong>6.00</strong> / 9.17</td>
 </tr>
 <tr>
 <td>C · Fresh archive read, self-directed</td>
-<td align="right">2.77</td>
-<td align="right">5.65</td>
-<td align="right">9.15</td>
-<td align="right">5.92 / 9.14</td>
-<td align="right">5.92 / 9.17</td>
+<td style="text-align:right">2.77</td>
+<td style="text-align:right">5.65</td>
+<td style="text-align:right">9.15</td>
+<td style="text-align:right">5.92 / 9.14</td>
+<td style="text-align:right">5.92 / 9.17</td>
 </tr>
 <tr>
 <td>D · Fresh archive read, two stages</td>
-<td align="right">4.15</td>
-<td align="right">5.69</td>
-<td align="right">9.15</td>
-<td align="right">5.92 / <strong>9.26</strong></td>
-<td align="right">5.79 / <strong>9.25</strong></td>
+<td style="text-align:right">4.15</td>
+<td style="text-align:right">5.69</td>
+<td style="text-align:right">9.15</td>
+<td style="text-align:right">5.92 / <strong>9.26</strong></td>
+<td style="text-align:right">5.79 / <strong>9.25</strong></td>
 </tr>
-</tbody></table></div>
-<p><a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#pref">Scores and first choices for all 13 questions</a> · <a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#records">Ratings for 405 items by scenario</a></p>
-<p>Read together, the three kinds of scores show four patterns.</p>
+</tbody>
+</table></div>
+<p><a href="data/11-%E5%86%85%E5%AE%B9%E5%88%86%E4%B8%8E%E6%9C%80%E7%BB%88%E5%81%8F%E5%A5%BD.csv">Scores and first choices for all 13 questions</a> · <a href="data/13-%E5%8F%8C%E8%AF%84405%E9%A1%B9.csv">Ratings for 405 items by scenario</a></p>
+<p>Read together, the two tables show four clear patterns.</p>
 <ol>
-<li><strong>A led in first choices and in each reviewer&#39;s mean answer score.</strong> A received <strong>16/39</strong> votes against nine for the runner-up. Its means were 4.23/6, 5.73/6 and 9.23/10. On the ten items where all four groups tied on content, A still led with <strong>11.5/30</strong> votes against 8.5. On the ten everyday and engineering questions, A received <strong>14/30</strong> against 6.5 for the runner-up.</li>
-<li><strong>The two groups that kept the original conversation attracted more first choices.</strong> A and B together received <strong>23.5/39 (60.3%)</strong>. The user gave them nine of 13 votes, including <strong>6/6</strong> engineering questions.</li>
-<li><strong>The ranking of review methods reversed with perspective.</strong> In the original conversation, self-directed review led two fixed stages <strong>16 to 7.5</strong>. In a fresh session reading the archive, two stages led <strong>9 to 6.5</strong>. These results favor looking at the original conversation and self-direction as a combination.</li>
-<li><strong>The best-rated archive can belong to a different assistant from the one whose answers people prefer.</strong> Neon gave D the highest mean scores for facts and hot memory (9.26 / 9.25). For actual answers it gave A a higher mean and twice as many first choices (4 to 2). Archive scores evaluate what was saved. An answer also depends on recalling it at the right moment, selecting the right detail and applying it to the task.</li>
+<li><strong>A, our current design, ranked first in first-choice votes and in all three reviewers’ mean answer ratings.</strong> A and D were close on mean ratings. When reviewers picked an answer question by question, A pulled ahead with <strong>16/39 votes</strong>, followed by D with 9. On just the 10 questions with identical content scores across all four groups, A still led with <strong>11.5/30</strong> against 8.5 for the runner-up. On the 10 everyday and engineering questions, A took <strong>14/30</strong> against 6.5 for the runner-up.</li>
+<li><strong>The two groups that stayed in the original conversation were clearly preferred.</strong> A and B together won <strong>23.5/39 (60.3%)</strong> first-choice votes. The user gave them nine of 13 votes, choosing an answer from the original conversation on <strong>all six engineering questions (6/6)</strong>.</li>
+<li><strong>Changing the review perspective reversed the ranking of the workflows.</strong> In the original conversation, self-directed single-stage review led fixed two-stage review <strong>16 to 7.5</strong>. In a new session reading the archive, two-stage review led <strong>9 to 6.5</strong>. The benefit emerged when the original conversation and self-directed review worked together.</li>
+<li><strong>The assistant with the most meticulous records may not give the most useful answer.</strong> Neon gave D, the two-stage archive reader, the highest mean ratings for both facts and hot memory (9.26 and 9.25). Yet it gave A a higher mean answer rating and twice as many first-choice votes (4 to 2). A written record can be impeccable. When it’s time to speak, the assistant still has to pick out the detail that changes the decision and explain both its advice and its reasoning.</li>
 </ol>
-<p>Read the four rounds in sequence. In the short test, the assistant avoided a familiar mistake in its first proposal. In the long test, it traced the reasons for repeated changes to a setting. Withhold that experience and a new review loses a concrete acceptance criterion. Finally, even when all four answers got the turtle count right, the answer that applied the shared-water detail to the purchase won the user&#39;s preference. <strong>You can trace the value of a memory all the way to what the user does next.</strong></p>
+<p>That’s what we ask of a long-term assistant. Offer a considered view when advice is called for, say what’s missing when the evidence falls short, and leave the other person knowing what they can do next.</p>
+<p>The four rounds point to one principle of evaluation. <strong>To evaluate long-term memory, start with what the user needs to do next and trace the answer all the way back to the experience behind it.</strong> In the short test the assistant avoided a known pitfall in its first proposal. In the long test it could trace why a setting had changed repeatedly. Without the relevant experience, it omitted a key acceptance criterion in a new release review. And even when all four answers counted the turtles correctly, the user still chose the one that applied the shared water system to the purchase.</p>
 <figure class="fig"><button type="button" class="open" aria-label="Enlarge figure 6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 518" width="100%" role="img" aria-label="Group A earned 16 first choices and the highest mean answer rating from each reviewer">
 <defs>
   <style>
@@ -1436,13 +1481,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
     .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
     .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
   </style>
-  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f5-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f" />
   </marker>
-  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f5-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332" />
   </marker>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f5-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
   </marker>
 </defs>
@@ -1533,27 +1578,30 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 
 </svg></button><figcaption><span>Fig. 6 · The two-by-two comparison and 39 first-choice votes</span><button type="button" class="enlarge">Enlarge ↗</button></figcaption></figure>
 <hr>
-</section>
-<section id="sec-06"><h2><small>05</small>How long can one correction last?</h2>
+</section><section id="sec-06"><h2><small>05</small>How long can one correction last?</h2>
 <p>Back to that old recommendation. If the cloud endpoint becomes fast enough tomorrow, should the assistant still insist on leaving review off?</p>
-<p>It should be able to reconsider. Retrieve the old tests. Check how much the wait has changed. Test once more whether a timeout loses valid memories already found locally. <strong>“Turn off cloud review” can expire. “A timeout doesn&#39;t mean there were no results” is worth keeping.</strong></p>
-<p>This happens every day. You teach the assistant to use grams in recipes. Next time it specifies three grams even for the oil. You explain the risk of discarding everything on timeout. A different proposal comes along and the assistant writes the risk into the acceptance criteria. More than a month after we asked a question in ChatGPT, Codex could retrieve it and help us check why we were still building this system.</p>
-<p><strong>That is the capacity for long-term growth we want AI to have.</strong> Today&#39;s assistant can learn from yesterday&#39;s mistakes. Tomorrow&#39;s stronger model can return to the source, examine today&#39;s judgments, keep what survives scrutiny and correct mistakes we made together. It can write that understanding back into the same store. The next time you open a familiar tool, you pick up from there.</p>
-<p>People who work across models, applications and projects every day should have both freedoms, to choose a new model and to keep years of shared experience.</p>
-<p><strong>Models will change. Applications will come and go. The next time it matters, we want the AI to be the one who reminds you of what you spent half an hour teaching it.</strong></p>
+<p>It should be able to reconsider. Retrieve the old tests. Check how much the wait has changed. Test once more whether a timeout loses valid memories already found locally. <strong>“Turn off cloud review” can expire. “A timeout doesn't mean there were no results” is worth keeping.</strong></p>
+<p>This happens every day. You warn the assistant once about the risk of clearing data on a timeout. In a different proposal it adds that risk to the acceptance criteria for you. You run into a hidden problem with file synchronization. The next time it proposes a solution, it steers clear of the problem from the outset. A question we asked in ChatGPT turned up in Codex more than a month later and helped us check why we’re still building this system.</p>
+<p><strong>This is how we want AI to grow over time.</strong> Today’s assistant can learn from yesterday’s mistakes. With better reasoning methods, more reliable retrieval tools or even the ability to run tests it couldn’t run before, it can return to the same source material and reexamine the decisions we made together. Lessons that hold up stay with it. Mistaken judgments get corrected. The new understanding goes back into the same memory. The next time you open your usual tools, that’s where you pick up together.</p>
+<p><strong>Why not wait for the next generation of AI and import all of today’s chats at once?</strong></p>
+<p>Imagine two timelines. In one, the assistant accepts a correction on Monday. On Tuesday that prompts it to ask about a condition it had previously overlooked. Once the user answers, the two of them change the plan. In the other, Tuesday brings a new chat window. The assistant gives its usual advice and the question is never asked. At year’s end both timelines yield complete chat exports. No future AI, however powerful, can read an answer in the second archive that the user never had a chance to give.</p>
+<p>That’s the value of maintaining continuity starting now. <strong>What we remember today changes what happens tomorrow.</strong> We can always revisit conversations that happened. That question and answer could only come into being if the thread held at the time.</p>
+<p>Future architectures may allow AI to keep adjusting its own weights through long-term interaction. Some of the work external memory does today might then happen internally. How future AI will learn remains an open question. Today we can already save two things for it. One is the evolving understanding, agreements and unfinished work that tell it where to pick up. The other is the original conversation behind each insight, so it can look back and see what it misunderstood or missed.</p>
+<p>Which company will make the next breakthrough? Someone might build a more powerful model, invent a new learning architecture or develop an agent that can carry out complex work independently. Those of us who work across apps and projects every day should have both freedoms, to choose new technology and to keep years of shared experience.</p>
+<p>Back to the question we began with. You spent half an hour helping the assistant understand why a timeout can’t be treated as an empty result. Later, it warned you before you said a word. If a new tool can one day test the solution directly in your engineering environment, we want that same assistant to remember the argument, know which timeout to simulate and put the test results in front of you before you make your decision.</p>
+<p><strong>We want every advance in the age of AI to become part of the same AI’s growth.</strong></p>
 <hr>
-</section>
-<section id="sec-07"><h2><small>06</small>Methods and scope</h2>
+</section><section id="sec-07"><h2><small>06</small>Methods and scope</h2>
 <ol>
 <li><strong>Speed and cost depend on the workload.</strong> In this long-horizon test, the default Memory Core configuration had a higher quality score, a shorter P90 and a lower estimated total cost than synchronous Hindsight. The latter had a shorter median. In the short test Mem0 cost an estimated USD 0.36 excluding embeddings, against USD 0.42 for Memory Core. For many short, independent sessions, cost per session deserves separate measurement.</li>
 <li><strong>Models make mistakes.</strong> Even a model present at the time can omit a name, mistake an identity or turn a single experience into a standing agreement too early. Users can edit hot memory directly. The model can check original wording, undo a mistaken grouping and revise facts and affected conclusions. The system checks concurrent changes and keeps the reasons for corrections.</li>
-<li><strong>Privacy and data boundaries.</strong> Storage and the control plane are self-hosted in an environment the user controls. When a cloud model performs inference, the necessary context still goes to the user&#39;s chosen model provider.</li>
-<li><strong>Product and architecture comparisons.</strong> The descriptions of ChatGPT, Claude, Gemini, Letta MemFS and MemoryRouter refer to features and designs in their cited public documentation. Our external question-answering tests covered stock Hindsight <code>1.2.1</code> and Mem0. Our customized backend retains upstream Hindsight implementations for storage, indexing and hybrid retrieval. The external Python client test covered active search and automatic recall. Both packages in the in-place upgrade were <code>1.1.4</code>. Capabilities in each of the seven integrations depend on the host&#39;s lifecycle hooks.</li>
-<li><strong>External tests.</strong> We ran the three-way short test on December 9, 2026 in separate empty stores under the same Hermes environment and locked the scores. The four-way long-horizon evaluation used the frozen December 12, 2026 v2 rubric, with GPT-6.2 Sol Medium answering and GPT-6.2 Astra High grading blind. All groups shared a fixed snapshot of 7,056 real background memories checked with leakage probes. The 50 days describe the span of the test conversations. We did not truncate the background snapshot day by day. All used the same embedding model (<code>qwen3-embedding:4b</code>) and reranker (<code>hs-rerank-1</code>). The stock configurations had host-provided hot memory disabled. This compares complete configurations. We used the same outbound capture window to measure time and the same published reference rates to estimate cost. The actual runs used subscriptions. The upstream default&#39;s time and call counts include timeout recovery and a few upstream retries. The synchronous group resumed the first batch under the same operation identifier without duplicate submission.</li>
-<li><strong>Ablation and preference.</strong> The 13-question <code>2×2</code> experiment used fixed conversation replay. The original-conversation and archive conditions varied both input presentation and review perspective. The control lacked only the new experiences and could still search the starting store. Preference review reused the 52 main-trial answers. The 405 items (58 answers, 291 facts and 56 hot-memory documents) include a retest of the extended-conversation scenario. Means use the main trial&#39;s 52 answers, 246 facts and 48 hot-memory documents. Questions carry equal weight. For facts and hot memory we averaged within each scenario, then weighted the three scenarios equally. The user was the developer. The interface shuffled answers and hid group labels. The <a href="Memory-Core-%E8%AF%84%E6%B5%8B%E8%AF%81%E6%8D%AE%E9%99%84%E5%BD%95.html">evidence appendix</a> lists the user&#39;s final ratings and first choices by question. Astra&#39;s six-point rubric drew on the user&#39;s comments. Subsets overlap. Personal preferences describe this user and this material. Each combination reviewed each scenario once. All 39 votes concern the same 13 questions. These preferences alone cannot isolate the causal contribution of autonomy to speed, cost or quality.</li>
+<li><strong>Privacy and data boundaries.</strong> Storage and the control plane are self-hosted in an environment the user controls. When a cloud model performs inference, the necessary context still goes to the user's chosen model provider.</li>
+<li><strong>Product and architecture comparisons.</strong> The descriptions of ChatGPT, Claude, Gemini, Letta MemFS and MemoryRouter refer to features and designs in their cited public documentation. Our external question-answering tests covered stock Hindsight <code>1.2.1</code> and Mem0. Our customized backend retains upstream Hindsight implementations for storage, indexing and hybrid retrieval. The external Python client test covered active search and automatic recall. Both packages in the in-place upgrade were <code>1.1.4</code>. Capabilities in each of the seven integrations depend on the host's lifecycle hooks.</li>
+<li><strong>External tests.</strong> We ran the three-way short test on December 9, 2026 in separate empty stores under the same Hermes environment and locked the scores. The four-way long-horizon evaluation used the frozen December 12, 2026 v2 rubric, with GPT-6.2 Sol Medium answering and GPT-6.2 Astra High grading blind. All groups shared a fixed snapshot of 7,056 real background memories checked with leakage probes. The 50 days describe the span of the test conversations. We did not truncate the background snapshot day by day. All used the same embedding model (<code>qwen3-embedding:4b</code>) and reranker (<code>hs-rerank-1</code>). The stock configurations had host-provided hot memory disabled. This compares complete configurations. We used the same outbound capture window to measure time and the same published reference rates to estimate cost. The actual runs used subscriptions. The upstream default's time and call counts include timeout recovery and a few upstream retries. The synchronous group resumed the first batch under the same operation identifier without duplicate submission.</li>
+<li><strong>Ablation and preference.</strong> The 13-question <code>2×2</code> experiment used fixed conversation replay. The original-conversation and archive conditions varied both input presentation and review perspective. The control lacked only the new experiences and could still search the starting store. Preference review reused the 52 main-trial answers. The 405 items (58 answers, 291 facts and 56 hot-memory documents) include a retest of the extended-conversation scenario. Means use the main trial's 52 answers, 246 facts and 48 hot-memory documents. Questions carry equal weight. For facts and hot memory we averaged within each scenario, then weighted the three scenarios equally. The user was the developer. The interface shuffled answers and hid group labels. The <a href="Memory-Core-评测证据附录.html">evidence appendix</a> lists the user's final ratings and first choices by question. Astra's six-point rubric drew on the user's comments. First choices reflect a combined judgment of expression, practical value and trust in the advice. These aspects were not scored separately. Subsets overlap. Personal preferences describe this user and this material. Each combination reviewed each scenario once. All 39 votes concern the same 13 questions. These preferences alone cannot isolate the causal contribution of autonomy to speed, cost or quality.</li>
 </ol>
 </section></article>
-<div class="mc-end"><div class="mc-name">Memory Core</div><div class="mc-motto">Self-authored memory. Beyond platforms.</div><div class="mc-links"><a href="https://memcore.space/">Website</a><a href="https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej"><strong>Buy Memory Core</strong></a><a href="https://github.com/Memory-Core/Memory-Core">GitHub</a><a href="评测档案.html">Evaluation archive</a><a href="https://www.youtube.com/@MemoryCoreAI">YouTube</a><a href="https://x.com/MemoryCoreAI">X</a></div><div class="mc-contact"><span>Support</span><a href="mailto:memcore.support@gmail.com">memcore.support@gmail.com</a></div></div>
+<div class="mc-end"><div class="mc-name">Memory Core</div><div class="mc-motto">Companies change. Architectures evolve. We needn’t get to know each other all over again.</div><div class="mc-links"><a href="founder.html">Founder’s story</a><a href="https://memcore.space/">Website</a><a href="https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej"><strong>Buy Memory Core</strong></a><a href="https://github.com/Memory-Core/Memory-Core">GitHub</a><a href="评测档案.html">Evaluation archive</a><a href="https://www.youtube.com/@MemoryCoreAI">YouTube</a><a href="https://x.com/MemoryCoreAI">X</a></div><div class="mc-contact"><span>Support</span><a href="mailto:memcore.support@gmail.com">memcore.support@gmail.com</a></div></div>
 <footer><a href="index.html">中文 ↗</a><a href="ARTICLE.md">Markdown ↗</a><a href="Memory-Core-评测证据附录.html">Appendix ↗</a><a href="#top">Back to top ↑</a></footer></main></div><dialog aria-labelledby="bigtitle"><div class="dbar"><strong id="bigtitle"></strong><button id="less" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="more" aria-label="Zoom in">＋</button><button id="close">Close</button></div><div id="canvas" tabindex="0"></div></dialog>
 <script>
 const el=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]

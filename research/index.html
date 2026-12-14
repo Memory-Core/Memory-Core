@@ -190,42 +190,45 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <a href="#sec-06"><span>05</span>一次纠正，能用多久？</a>
 <a href="#sec-07"><span>06</span>评测方法与适用范围</a></nav></aside>
 <main>
-<div class="kicker">技术研究　/　长期记忆 <time datetime="2026-12-13">2026 年 12 月 13 日</time></div>
+<div class="kicker">技术研究　/　长期记忆 <time datetime="2026-12-15">2026 年 12 月 15 日</time></div>
 <h1>Memory Core<span><b>构建 Transformer 架构下</b><b>最自主的记忆系统</b></span></h1>
 <p class="lead"><strong>用户自由，AI 自主。</strong>我们的假说是，当用户掌握记忆库，亲历对话的模型能持续查证、修正自己的判断时，AI 会记得更准，也更善于把经验用在下一次合作里。</p>
 <div class="metrics"><a href="#long"><b>92 <em>比</em> 79</b><span>50 天语料 · 满分 96</span></a><a href="#long"><b>10<em> 胜 </em>14<em> 平 </em>0<em> 负</em></b><span>逐题对阵 · 24 题</span></a><a href="#efficiency"><b>40.9 <em>比</em> 68.1</b><span>问答 P90 · 秒</span></a><a href="#costs"><b><em>↓ </em>61.4<em>%</em></b><span>参考费 · $3.45 比 $8.95</span></a><a href="#preference"><b>16 <em>/ 39 票</em></b><span>首选第一 · 41.0%</span></a></div><p class="basis">前四项比较 Memory Core 默认方案与原生 Hindsight 首轮同步召回方案。两组用同一模型答 24 题，按同一套冻结细则盲评。慢题的等待时间缩短了，单题中位数分别为 23.8 秒和 21.0 秒。费用按统一 API 费率折算。最后一项来自另一轮比较，项目开发者和两位 AI 各评同一批 13 题，共投 39 票。</p>
-<article><div class="pack"><a href="en.html" lang="en">English ↗</a><b>评测档案</b><a href="评测档案.html#short">空库短测</a><a href="评测档案.html#long/Q03">长卷逐题对照</a><a href="评测档案.html#pref">三方评阅</a><a href="评测档案.html#files">下载数据 ↗</a></div><section id="sec-01"><h2><small>引言</small>当模型的权重固定，什么还能随经历改变？</h2>
+<article><div class="pack"><a href="创始人自述.html">创始人自述 ↗</a><a href="en.html" lang="en">English ↗</a><b>评测档案</b><a href="评测档案.html#short">空库短测</a><a href="评测档案.html#long/Q03">长卷逐题对照</a><a href="评测档案.html#pref">三方评阅</a><a href="评测档案.html#files">下载数据 ↗</a></div><section id="sec-01"><h2><small>引言</small>当模型的权重固定，什么还能随经历改变？</h2>
 <p>一次对话结束后，刚才那半小时通常不会写进 Transformer 的模型权重。下一次推理时，模型能直接利用的，是眼前这段上下文，以及它能通过工具取回的材料。</p>
 <p>这给长期协作留下了一个难题。你花了半小时向助手讲清楚，先前的建议在旧条件下完全合理，可换掉一个组件以后，照旧做反而会丢掉最关键的信息。当场它明白了。明天另开一个窗口，或者几周后有人换个说法重新提出旧方案，昨天的纠正还能起作用吗？</p>
 <p>即使上下文窗口扩展到百万 Token，把半年的讨论都放进来，问题依然在。<strong>你推翻过三版方案，今天该听哪一句，为什么？</strong></p>
-<p><strong>如果明天出现了一个更好的模型，你敢放心换过去吗？</strong></p>
+<p>有一种遗忘更难察觉。换到新窗口，助手依然知道你的名字、职业和偏好。上一次争论里，它曾承认自己悄悄换掉了双方约定的前提。这一次，它又犯了同一个错。关于你的资料一项没少，丢掉的是它对自己的那一点认识。</p>
+<p><strong>我们希望能延续的，也包括助手在相处中发生的变化。</strong> 我们把这个设计目标称为“连续存在的自我”（Persistent Self）。在工程上，可以沿着同一段经历检验它。助手能否说清自己当时作过什么判断，后来从哪里发现了问题？换一个窗口、换一种问法，它会怎样做？如果当年的判断本身有误，它还能不能找到依据，重新考虑？</p>
+<p><strong>如果明天，另一家公司的 AI 技术更适合你，你能带着自己的助手一起过去吗？</strong></p>
 <p>我们自己就犹豫过。ChatGPT 已经能跨对话记起许多细节。恰恰因为这种连续性值得留恋，换平台才有了代价。桌面助手刚和你商量好一件事，回到网页得再讲一遍。在网页上纠正了一次误解，编程助手还在沿用旧结论。</p>
 <p>项目早期，我们在 ChatGPT 里碰到过一件具体的事：想让助手翻看最近一段对话核对它当时怎么回答的，那个窗口里的助手却没能把原话找回来。一个多月后，准备这篇文章时，我们在 Codex 里问起为什么要自建记忆系统——助手在 Memory Core 里找到这段经历，沿着来源锚点直接读回了当初从 ChatGPT 导出的那条原话。</p>
 <p><strong>那条消息写在一个平台里，后来在另一个平台里，成了我们核对设计初衷的依据。</strong></p>
-<p>这让我们对“长期成长”有了一个具体的要求。换上能力更强的模型以后，它应该既能接手前任学到的经验，也有机会读回当年的证据，发现当初遗漏的条件，给出更好的判断。新判断经核对写回后，你常用的其他工具也能接着用。</p>
-<p>要让这段经历跟着你走，用户得能决定把记忆带到哪里，接手的模型也得有权查证和修订前任留下的判断。我们把这两项权利写进 Memory Core 的架构，称为<strong>双重自主（Dual Autonomy）</strong>。</p>
+<p>我们希望，换用另一家公司的模型、接入新的应用，甚至更换整套 Agent 框架，都不必让你和助手从头认识彼此。<strong>同一个助手依然可以回到当年那场争论，查清自己为什么改了主意。</strong> 如果新的推理能力让它发现，自己当年还漏掉了一个条件，它就能重新审视那次判断。核对后写回的新认识，在你常用的其他工具里也能继续起作用。</p>
+<p>要做到这一点，用户得能决定把记忆存在哪里、让哪些系统接入。助手也得能查证自己过去的判断，有理由时改正它。我们把这两项权利写进 Memory Core 的架构，称为<strong>双重自主（Dual Autonomy）</strong>。</p>
 <ul>
-<li><strong>用户自主（User Sovereignty）</strong>。谁持有记忆、存在哪里、向谁开放、按什么规则整理，都由用户决定。模型、聊天软件和接入方式可以随时更换。</li>
+<li><strong>用户自主（User Sovereignty）</strong>。谁持有记忆、存在哪里、向谁开放、按什么规则整理，都由用户决定。模型、服务商、应用和 Agent 框架都可以按需更换。</li>
 <li><strong>AI 自主（Model Cognitive Autonomy）</strong>。亲历对话的模型决定整理顺序，区分一次经历与长期约定，建立和修订观察，辨认实体身份，记录自己的工作教训，必要时翻回原话。程序负责冻结原文、核验引文、检查版本冲突、隔离角色，并在任务中断时保留回执。</li>
 </ul>
 <p><strong>认知权归模型，控制权归用户。换一个平台，不必交出过去。</strong></p>
-<p>这也是我们在标题里使用“最自主”的尺度。沿着一条记忆追问下去，谁能写下它？谁能查清它的来历，修正这条记忆及由它推导出的结论？换了模型、应用甚至设备，谁决定这些权利能否延续？</p>
-<p>在 Memory Core 里，亲历对话的模型可以执笔。后来接手的模型也能沿着证据查回原话，纠正事实时，后端会把仍然引用这条事实的判断逐条交还给它复核。<strong>用户决定谁能接手，模型负责让过去的经历在新的处境下继续有用。</strong></p>
+<p>我们衡量一套记忆系统够不够自主，只看几个直接的问题：沿着一条记忆追问下去，谁能写下它？谁能查清它的来历，修正这条记忆及由它推导出的结论？换了服务商、模型、应用甚至设备，谁决定这些权利能否延续？</p>
+<p>在 Memory Core 里，亲历对话的模型可以执笔。日后，同一个助手可以在另一个应用里沿着证据查回原话。纠正事实时，后端会把仍然引用这条事实的判断逐条交还给它复核。<strong>用户有权为自己的 AI 选择新的能力，AI 有权重新审视自己的过去。</strong></p>
 <p>还有一笔工程账要算。让前沿模型亲自整理，直觉上更慢、更贵。可如果它在原对话里就能完成判断，后续只需取回少量线索，必要时直接读原文，整条链路会不会反而更快、更省？为此，我们把整理、检索、后台推理和最终回答放在一起计量。</p>
 <hr>
-</section>
-<section id="sec-02"><h2><small>01</small>已经有了 ChatGPT 和开源记忆库，为什么还要自己做？</h2>
+</section><section id="sec-02"><h2><small>01</small>已经有了 ChatGPT 和开源记忆库，为什么还要自己做？</h2>
 <p>今天，<a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">ChatGPT</a> 能参考历史对话并在相应功能可用时展示来源、接受更正；<a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Claude</a> 可以搜索历史聊天并支持<a href="https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude">导入与导出记忆</a>；<a href="https://support.google.com/gemini/answer/16868299?hl=en">Gemini</a> 甚至能接收其他平台导出的完整历史。</p>
 <p>对只想“一次性搬家”的用户，导入记录已经能解决不少问题。可真实的日常工作是<strong>来回切换</strong>：上午在聊天应用里决定保留一个旧功能，下午在编程工具里查清当时留下它的原因，晚上又在另一个终端发现原来担心的兼容问题已经解决。<strong>最要紧的是往回走的那一步</strong>——明早重新打开第一个应用，它能否直接用上昨晚的发现，重新评估“保留旧功能”这条决定？</p>
 <p>Memory Core 让接入同一角色的助手共用一份长期库与明文热记忆。新发现经整理、写入与读回核验，其他入口下次读取时就能用上。用户可以在不同应用之间来回工作，持续维护同一段历史。</p>
 <h3>四次改变设计的失败</h3>
 <p>一个半月里，四次具体的失败改变了我们对“谁来记、怎么记”的回答。</p>
 <ol>
-<li><strong>外包抽取丢掉亲历视角与角色边界（2026 年 11 月初）</strong>：早期测试开源 Mem0 搭配本地 9.7B 分类模型（40 组虚构对话、60 条人工标注事实），完整抽出 <strong>38/60 条（63.3%）</strong>，同时满足完整提取和正确归属的有 <strong>33/60 条（55.0%）</strong>，并出现 <strong>8 条跨角色误共享</strong>。刚还在说“我答应你”的助手转眼变成档案里的第三人称，甚至主客颠倒。11 月 3 日，我们决定<strong>由亲历对话的模型负责整理</strong>，把角色隔离交给独立凭据与数据库空间。（第 04 节第一轮的三方短测使用了另一组任务。三组均使用 GPT-6.2 Sol，原生 Mem0 的后台抽取也调用了同款模型。）</li>
+<li><strong>外包抽取丢掉亲历视角与角色边界（2026 年 11 月初）</strong>：早期测试开源 Mem0 搭配本地分类模型（40 组虚构对话、60 条人工标注事实），完整抽出 <strong>38/60 条（63.3%）</strong>，同时满足完整提取和正确归属的有 <strong>33/60 条（55.0%）</strong>，并出现 <strong>8 条跨角色误共享</strong>。刚还在说“我答应你”的助手转眼变成档案里的第三人称，甚至主客颠倒。11 月 3 日，我们决定<strong>由亲历对话的模型负责整理</strong>，把角色隔离交给独立凭据与数据库空间。（第 04 节第一轮的三方短测使用了另一组任务。三组均使用 GPT-6.2 Sol，原生 Mem0 的后台抽取也调用了同款模型。）</li>
 <li><strong>检索引擎越强，后台抽错的碎片越容易被高分翻出（11 月初）</strong>：换用 Hindsight 后，其混合检索引擎表现出色，但在默认后台抽取与异步整合下，虚构样本中仍出现关键人名丢失、问句变事实，以及新旧事实冲突。11 月 4 日的测试中，多次纠正后仍有 <strong>46 条基础事实标为有效</strong>，过时的里程碑日期甚至排到了召回第一位。观察层有时已能解释矛盾，检索却仍可能把旧日期送回模型眼前。我们决定<strong>保留 Hindsight <code>1.2.1</code> 做存储与混合检索底座，收回认知执笔权，并深入存储后端改造事实与观察的修订闭环</strong>。</li>
 <li><strong>机械规则越叠越脆（11 月中旬）</strong>：尝试手写抽取与过滤规则，核心回归一度测出 15/15，结果助手回复里出现一个“如果”，拦截假设句的机械规则在两轮实测中将 5 条与 8 条有效候选全部清零（误杀率 <strong>100%</strong>）。我们把假设、承诺与实际发生的事交给模型结合语境辨认，程序专门核验能逐字、逐项检查的部分。</li>
 <li><strong>单一自动召回与静态事实表跨不过真实协作（11 月底至 12 月初）</strong>：真实库诊断中，问“今天吃什么”时向量层已捞出偏好，重排器却只给 <code>0.005–0.05</code>，一条无关内容反而拿到 <code>0.044</code>。<strong>把分数线抬到足以挡住这条噪声，也会挡住一部分真正的偏好</strong>；只存客观事实与工单规则也让记忆沦为冰冷说明书。11 月 28 日起，系统正式引入<strong>主动历史回望、认知与关系双维反思、助手自我笔记（<code>SELF_NOTE.md</code>）</strong>，并于 12 月 5 日定型为「双重自主」。</li>
 </ol>
+<p>第三次失败还留下一个更根本的问题。<strong>一句话是否值得留下，和它描述的事情是否已经发生，是两回事。</strong> “如果周五下雨，我们就在家搭一座小木屋。”可以确定的是，有人提出了一个带条件的计划。周五是否下雨、木屋有没有搭，仍要等后来的经历才能知道。把整句删掉，周五就可能想不起这个提议。把它写成已经搭好了木屋，又凭空多出了一段共同经历。</p>
+<p>今天先保留原话，记清谁提出了什么，对方有没有答应。到了周五，再看看天有没有下雨。日后重提这件事，还能分清那是一句提议、一个约定，还是后来真的有了这么一间屋子。</p>
 <h3>与四类代表性开源 / 商业方案的架构对比</h3>
 <p>下面按各方案的公开文档与实测版本比较。读表时，可以想象自己刚刚纠正了助手一次，沿着每一列看这次纠正会怎样保存、怎样影响旧判断，又怎样传到下一个工具。</p>
 <div class="tab" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
@@ -239,7 +242,8 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <th><strong>Memory Core</strong></th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>记忆执笔权</strong></td>
 <td>模型抽取，亦可直存</td>
 <td><code>retain</code> 抽取后异步整合观察，按需调用 <a href="https://hindsight.ai/oss/1.2/developer/reflect">Reflect</a> 推理</td>
@@ -287,7 +291,8 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <td>跨端便捷，但记忆托管于第三方中继</td>
 <td><strong>全自托管明文+库，模型/向量/重排解耦，内置适配与自定义客户端并行</strong></td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <p><strong>核心差异</strong>：上述方案各自解决了一段重要问题，但在长期跨端协作里，这些选择必须同时生效。如果助手已经把临时提议和最终决定分清楚，写入时就必须保留它的区分；如果它后来认错了人，系统得允许它只改错的那一次；换一个应用，已经纠正过的记录和仍然有效的依据都要完整跟着走。</p>
 <figure class="fig"><button type="button" class="open" aria-label="放大图 1　Memory Core 四层解耦架构与三层读路径"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 616" width="100%" role="img" aria-label="Memory Core 四层解耦架构与三层读路径">
 <defs>
@@ -305,13 +310,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
     .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
     .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
   </style>
-  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f0-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f"/>
   </marker>
-  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f0-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332"/>
   </marker>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f0-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
   </marker>
 </defs>
@@ -340,7 +345,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="684" y="167" text-anchor="middle" class="t-m">已验证目录外独立 Python 接入</text>
 
 
-<line x1="412" y1="186" x2="412" y2="208" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<line x1="412" y1="186" x2="412" y2="208" stroke="#08695f" stroke-width="1.8" marker-end="url(#f0-arr-teal)"/>
 
 
 <rect x="32" y="210" width="760" height="64" rx="10" fill="#ffffff" stroke="#d5dfda" stroke-width="1.2"/>
@@ -352,7 +357,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="176" y="257" class="t-m">• 接入不同应用的会话节奏，支持跨端续接、按需查证和整理结果核对</text>
 
 
-<line x1="412" y1="274" x2="412" y2="296" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<line x1="412" y1="274" x2="412" y2="296" stroke="#08695f" stroke-width="1.8" marker-end="url(#f0-arr-teal)"/>
 
 
 <rect x="32" y="298" width="760" height="162" rx="10" fill="#f3f7f4" stroke="#08695f" stroke-width="1.6"/>
@@ -393,8 +398,8 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="598" y="436" class="t-m">四大平台旧记录拆批与换机恢复</text>
 
 
-<line x1="290" y1="460" x2="290" y2="484" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
-<line x1="580" y1="460" x2="580" y2="484" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<line x1="290" y1="460" x2="290" y2="484" stroke="#08695f" stroke-width="1.8" marker-end="url(#f0-arr-teal)"/>
+<line x1="580" y1="460" x2="580" y2="484" stroke="#08695f" stroke-width="1.8" marker-end="url(#f0-arr-teal)"/>
 
 
 <rect x="32" y="486" width="366" height="104" rx="10" fill="#ffffff" stroke="#9ebdb5" stroke-width="1.3"/>
@@ -422,7 +427,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="840" y="265" class="t-m">与当前未完进度、助手工作教训</text>
 <text x="840" y="282" class="t-code">Token 独立预算控制</text>
 
-<line x1="930" y1="290" x2="930" y2="312" stroke="#08695f" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+<line x1="930" y1="290" x2="930" y2="312" stroke="#08695f" stroke-width="1.6" marker-end="url(#f0-arr-teal)"/>
 
 <rect x="828" y="314" width="204" height="114" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
 <text x="840" y="335" class="t-h-teal">L2｜轻量自动召回（线索）</text>
@@ -431,7 +436,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="840" y="391" class="t-m">换个称呼仍能找回旧事</text>
 <text x="840" y="408" class="t-m">需要时再展开背景</text>
 
-<line x1="930" y1="428" x2="930" y2="450" stroke="#b45332" stroke-width="1.6" marker-end="url(#arr-org)"/>
+<line x1="930" y1="428" x2="930" y2="450" stroke="#b45332" stroke-width="1.6" marker-end="url(#f0-arr-org)"/>
 
 <rect x="828" y="452" width="204" height="122" rx="8" fill="#fdf5f0" stroke="#b45332"/>
 <text x="840" y="473" class="t-h-org">L3｜主动深查（回到原话）</text>
@@ -443,14 +448,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 
 </svg></button><figcaption><span>图 1　Memory Core 四层解耦架构与三层读路径</span><button type="button" class="enlarge">放大查看 ↗</button></figcaption></figure>
 <hr>
-</section>
-<section id="sec-03"><h2><small>02</small>用户自主，下一个客户端由用户决定</h2>
+</section><section id="sec-03"><h2><small>02</small>用户自主，让同一个 AI 走出一家公司的产品线</h2>
 <p>在 Memory Core 里，长期经历跟着<strong>用户创建的角色</strong>走。一个角色拥有独立的长期库、人格设定（<code>SOUL.md</code>）、四份明文常驻资料、实体名称关系表和访问凭据。</p>
+<p>用户可以为同一个角色换模型，也可以让两个角色使用同一款模型。前一种情况下，助手依然能查阅自己过去的经历。后一种情况下，两个角色各自维护自己的记忆。<strong>你可以分别决定和谁交谈、让它使用哪款模型。</strong></p>
 <ul>
 <li><strong>按任务自由换模型与工具</strong>：你可以在聊天窗口里选用擅长交流的模型，在编程终端里换成擅长写代码的模型，让它们带着同一段项目历史无缝接续；对话模型、嵌入模型与重排模型全部解耦配置（更换聊天模型可直接使用既有事实与关系；更换向量模型可单独安排索引重建）。</li>
 <li><strong>严格隔离与可控只读共享</strong>：同一用户可维护多个角色，各自绑定独立凭据与数据库空间；需要协作时，用户可显式授权某角色<strong>只读参考</strong>另一角色的指定档案，查回结果自动标明来源，便于区分谁的经历。</li>
 </ul>
-<p>自托管让用户决定把档案放在哪里、由谁读写。选用云端模型时，完成这次任务所需的上下文仍会发给用户选定的服务商。</p>
 <p>发行包内置 <strong>Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App、Gemini Web CLI</strong> 七类现成适配。桌面工具能在会话间隙整理，Hermes 支持后台写入，网页与容器入口可以在一轮对话内提交并核对结果。这七种适配是随包提供的起点。下一个应用接入同一角色后，就可以直接利用此前积累的经历。</p>
 <h3>第八个客户端，由你接入</h3>
 <p>对用户而言，真正的数据主权意味着<strong>可以自己接入明天才出现的新工具</strong>。从公共接口接入一款新客户端，只需要按需走三步：</p>
@@ -461,7 +465,8 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <th>接入时需要做什么</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>让助手能自己查旧事</strong></td>
 <td>从新工具调用本地命令，传入问题，把检索结果交给助手</td>
 </tr>
@@ -473,27 +478,33 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <td><strong>继续整理、核对原话、跟踪写入</strong></td>
 <td>接入宿主提供的对话原文、消息身份与整理时机，提交后读取处理结果</td>
 </tr>
-</tbody></table></div>
-<p>我们专门在安装目录之外写了一个独立的 Python 客户端，接入隔离测试环境，通过已编译的 Memory Core 调用主动检索与自动召回；随后修改该客户端的展示逻辑，并用更新的 <code>1.1.4</code> 候选包原地升级底座。升级后，目录外的客户端照常检索，用户定制的人格与整理规则完整保留。</p>
+</tbody>
+</table></div>
+<p>我们专门在安装目录之外写了一个独立的 Python 客户端，接入隔离测试环境，通过已编译的 Memory Core 调用主动检索与自动召回；随后修改该客户端的展示逻辑，并对底座执行原地升级。升级后，目录外的客户端照常检索，用户定制的人格与整理规则完整保留。</p>
 <p>自由还要经得起<strong>一次真实的搬家</strong>：Memory Core 内置本地历史聊天拆批工具，可将既有的 <strong>ChatGPT、Claude、DeepSeek、Gemini</strong> 导出记录按来源识别发言人、时间与会话分支，拆成可核对的整理批次（缺少会话标识时诚实标明推定分组）；换机时，角色资料、常驻热文件、业务账本与后端数据库各有明确备份、恢复与重绑读回路径。</p>
+<h4>一次真实迁移带回了什么？</h4>
+<p>2026 年 11 月，我们把一个角色的 ChatGPT 历史迁入长期库。两份导出文件共登记 <strong>130 段对话</strong>。其中 123 段含可见文本，合计 <strong>7,397,811 个字符</strong>。另外 7 段没有可见文本，保留来源登记，附件内容未计入文本提取。</p>
+<p>在这次早期迁移中，我们将这些文本分成 <strong>462 批</strong>，由这个角色逐批阅读、整理。11 月 15 日的导入验收记录了 <strong>2,795 条事实、7,963 个原文分块</strong>。次日，<strong>624 条由该角色撰写的历史观察</strong>完成写回。这里的批次、原文分块、事实与观察分别计数。同一段谈话可以分批阅读，多段谈话也可以共同支持一条观察。</p>
+<p>这些数量能说明处理了多少材料。检验搬家是否有用，还得看搬完以后发生了什么。引言里那条关于 ChatGPT 的提问，后来就在 Codex 里派上了用场。我们当初想要的能力，最后帮我们核对了它自己的来历。</p>
 <h3>跨端实录｜发版改期了，周五的检查还做吗？</h3>
 <p>同一份计划里，发布日期改了，最初记错的导出格式也得纠正，还有两条约定始终有效。换了应用，助手能分清这三件事吗？</p>
-<p><strong>Codex · 00:05.10</strong>　最初的记录写着，「晴光清单」v1.0 周五晚八点发布，采用冷蓝色界面，只支持 CSV 导出。这一版先做好本地功能，云同步留到以后。</p>
+<p><strong>第一步 · Codex｜立下初版计划</strong>　最初的记录写着，「晴光清单」v1.0 周五晚八点发布，采用冷蓝色界面，只支持 CSV 导出。这一版先做好本地功能，云同步留到以后。</p>
 <p><a href="stills/relay-1.png"><img src="stills/relay-1.png" alt="Codex 中的最初发版记录"></a></p>
-<p><strong>DeepSeek Harness · 00:10.30</strong>　发版推迟到周六下午三点，周五白天的检查照常。导出格式则要纠正，实际支持 JSON 和 Markdown。助手指出，发布说明、README 和下载页里写着「只支持 CSV」的地方都得改。</p>
+<p><strong>第二步 · DeepSeek Harness｜改期与纠错</strong>　发版推迟到周六下午三点，周五白天的检查照常。导出格式则要纠正，实际支持 JSON 和 Markdown。助手指出，发布说明、README 和下载页里写着「只支持 CSV」的地方都得改。</p>
 <p><a href="stills/relay-2.png"><img src="stills/relay-2.png" alt="DeepSeek Harness 中的改期和导出格式更正"></a></p>
-<p><strong>Hermes · 00:12.90</strong>　换个窗口问起这一天的变化，助手把冷蓝色改成暖金色、周五改到周六的经过列了出来。它也记得，周五白天依然要做最后检查，这周不加功能、不熬夜。</p>
+<p><strong>第三步 · Hermes｜跨端核对变更与边界</strong>　换个窗口问起这一天的变化，助手把冷蓝色改成暖金色、周五改到周六的经过列了出来。它也记得，周五白天依然要做最后检查，这周不加功能、不熬夜。</p>
 <p><a href="stills/relay-3.png"><img src="stills/relay-3.png" alt="Hermes 对照前后安排与保留的约定"></a></p>
-<p><strong>Antigravity · 00:15.45</strong>　到了写发布预告的时候，新日期、暖金色和两种导出格式都进了文案。临时想加的云同步，被助手按原来的约定留给了下一版。</p>
+<p><strong>第四步 · Antigravity｜按最新约定写出预告</strong>　到了写发布预告的时候，新日期、暖金色和两种导出格式都进了文案。临时想加的云同步，被助手按原来的约定留给了下一版。</p>
 <p><a href="stills/relay-4.png"><img src="stills/relay-4.png" alt="Antigravity 写出的发布预告"></a>
 <a href="stills/relay-5.png"><img src="stills/relay-5.png" alt="同一回答中对临时加入云同步的意见"></a></p>
-<p><strong>改的是发布时间，保留下来的是周五的检查和这周的工作边界。</strong> 这几张图节选自同一次跨端演示，时间标记对应剪辑中的位置。点击可看原尺寸局部。下文的对照实验另行计分。</p>
+<p><strong>改的是发布时间，保留下来的是周五的检查和这周的工作边界。</strong> 这几张图按顺序节选自同一次跨端演示，点击可看原尺寸局部。下文的对照实验另行计分。</p>
 <hr>
-</section>
-<section id="sec-04"><h2><small>03</small>AI 自主，怎样让模型对自己的记忆负责？</h2>
-<p>在一个半月的工程实践里，我们反复面对一个本质张力：<strong>助手越能自主地从经验中学习，一次误解就越可能影响以后的判断；用户越能自由地切换模型和应用，这次误解就越容易跟着他走到更多地方。</strong></p>
-<p>假如你在聊天窗口说“这周先别发版”，助手误记成“项目暂停发布”。第二天编程工具里的助手推迟了检查，周报助手把延期写进计划。等你发现时，你只想说一句“我当时说的是这周”——剩下的连锁清理，必须由系统和助手一起闭环完成。</p>
-<p>我们保留了 Hindsight <code>1.2.1</code> 的存储、索引与混合检索能力，把权限、版本和依赖检查深入到存储后端。助手读完一条旧记录，另一端可能已经改过它。即使前一个助手没有察觉，后端也会拦下基于旧版本的覆盖。我们还扩展了按角色鉴权和按记忆库选择模型的能力，并在构建时逐项核验后端定制。下面用六个环节说明，一次判断怎样被记住、修正，并最终回到对话。</p>
+</section><section id="sec-04"><h2><small>03</small>AI 自主，怎样让模型对自己的记忆负责？</h2>
+<p><strong>一个能够长期学习的 AI，也必须能够重新认识自己的过去。</strong> 助手从一次经历里学会一条规则，往后就能少犯许多次错。可如果它当初理解错了呢？它越善于举一反三，就越可能把这条错记的规则用到别处。</p>
+<p>这一个半月里，我们反复面对同一个工程难题。助手可以自主地从经验中学习，用户又可以随时切换模型和应用。这样一来，<strong>一句话只需记错一次，由它推导出的结论就可能在许多地方继续生效。</strong></p>
+<p>假如你在聊天窗口说“这周先别发版”，助手误记成“项目暂停发布”。第二天它在编程工具里推迟了检查，写周报时又把延期写进了计划。等你发现时，你只想说一句“我当时说的是这周”。难道还得由你逐个打开工具，找出它凭这句误解做过的每一个决定？</p>
+<p>这也是我们深入改造记忆存储后端的原因。<strong>助手负责重审判断，系统负责把有记录可查的关联判断找全。</strong> 这件事还要经得起多个应用同时读写。助手刚读完一条旧记录，另一端可能已经改过它。即使助手没有察觉，后端也会拦下基于旧版本的覆盖。</p>
+<p>我们保留了 Hindsight <code>1.2.1</code> 的存储、索引与混合检索能力，在后端加入权限、版本和依赖检查，扩展了按角色鉴权和按记忆库选择模型的能力，并在构建时逐项核验后端定制。下面用七个环节说明，一次判断怎样被记住、修正，并最终回到对话。</p>
 <h3>3.1 改正一条事实，找出所有受影响的判断</h3>
 <p>一次真实的工程讨论很能说明记忆为什么必须是“活的”。我们曾给自动召回加过云端复核：最初本地候选噪声很多，助手建议云端超时就返回空结果；后来换成更干净的本地重排模型，用户提醒一刀清空会把真正有用的约定也丢掉，于是改为超时放行本地高分结果；再后来考虑整条链路的等待时间，线上关闭了云端复核，收口为本地单线。</p>
 <p>这段经历里，至少有三层不同寿命的认知需要分别保存：</p>
@@ -510,8 +521,8 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 </ul>
 <p><strong>一条依据错了，结论还成立吗？</strong> 有时另一份独立记录足以支持原结论。有时结论只在旧条件下成立，需要缩小适用范围。也有些判断彻底失去了依据，应该退出日常召回。模型逐项作出取舍，系统保留修改经过。复核期间如果另一端又更新了相关记录，模型必须先读到变化，才能继续。</p>
 <p>这个区别对长期协作很重要。纠正一句话就把所有推论一起抹掉，会丢掉仍有用的经验。只改那句话，旧推论又可能在别的应用里继续支配决策。<strong>系统负责找全有记录的依赖，模型负责判断哪些经验还站得住。</strong></p>
-<p>回到“这周先别发版”的例子。假设助手把这句话记成“项目暂停发布”，又据此得出“发版前检查可以往后放”。当你指出“我说的是这周”，助手尝试修订事实时，会同时看到那条推论。翻回原话，它能确认的是本周暂缓发版。至于检查是否顺延、下周是否恢复，原话都没有定。助手可以撤回那条缺少依据的推论，保留带时间范围的决定。下一次编程工具查到这条记忆时，就有理由继续核对发版条件。</p>
-<p><strong>再看一次真实维护。</strong> 模型发现技术排障与私人互动被混写在同一条事实里。它对照原文拆出两条独立事实，又发现一项旧观察讨论的恰好是“当时发生过混写”。拆好的新记录无法证明这件事。模型保留了这项观察的修订历史，改为引用记录混写核查与召回调优的两条事实，再将原混写条目标为失效。修订前，搜排障会把私人玩笑一起带回来。修订后，三次复测都没有再召回旧条，原始记录仍可追溯。按日期和平台搜排障时，技术条排到了第一，私人条也仍在较后的位置命中。 <a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q09">查看长卷 Q09 的两份回答和判分依据</a></p>
+<p>回到前面“这周先别发版”的场景。当你指出“我说的是这周”，助手尝试修订“项目暂停发布”这条事实时，会同时看到据此推导出的“发版前检查可以往后放”。翻回原话，它能确认的只是本周暂缓发版；检查是否顺延、下周是否恢复，原话都没有定。于是它撤回那条失去依据的推论，只保留带时间范围的决定——下一次编程工具查到这条记忆时，自然会继续核对发版条件。</p>
+<p><strong>再看一次真实维护。</strong> 模型发现技术排障与私人互动被混写在同一条事实里。它对照原文拆出两条独立事实，又发现一项旧观察讨论的恰好是“当时发生过混写”。拆好的新记录无法证明这件事。模型保留了这项观察的修订历史，改为引用记录混写核查与召回调优的两条事实，再将原混写条目标为失效。修订前，搜排障会把私人玩笑一起带回来。修订后，三次复测都没有再召回旧条，原始记录仍可追溯。按日期和平台搜排障时，技术条排到了第一，私人条也仍在较后的位置命中。 <a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">查看长卷 Q09 的两份回答和判分依据</a></p>
 <figure class="fig"><button type="button" class="open" aria-label="放大图 2　从事实追到相关判断，以及整理中断后的核验与恢复"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 534" width="100%" role="img" aria-label="如何修正受影响的判断，如何在整理中断后恢复">
 <defs>
   <style>
@@ -528,13 +539,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
     .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
     .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
   </style>
-  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f"/>
   </marker>
-  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f1-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332"/>
   </marker>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f1-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
   </marker>
 </defs>
@@ -554,13 +565,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="62" y="185" class="t-h">用户的原话</text>
 <text x="62" y="205" class="t-code" font-size="10.8">“这周先别发版”</text>
 
-<line x1="274" y1="191" x2="304" y2="191" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<line x1="274" y1="191" x2="304" y2="191" stroke="#08695f" stroke-width="1.8" marker-end="url(#f1-arr-teal)"/>
 
 <rect x="306" y="164" width="230" height="54" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
 <text x="318" y="185" class="t-h">助手的误解</text>
 <text x="318" y="205" class="t-code">“项目暂停发布”</text>
 
-<line x1="421" y1="218" x2="421" y2="246" stroke="#b45332" stroke-width="1.8" marker-end="url(#arr-org)"/>
+<line x1="421" y1="218" x2="421" y2="246" stroke="#b45332" stroke-width="1.8" marker-end="url(#f1-arr-org)"/>
 
 
 <rect x="50" y="248" width="486" height="72" rx="8" fill="#f8e7df" stroke="#b45332" stroke-width="1.5"/>
@@ -568,7 +579,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="66" y="291" class="t-b">“发版前检查可以往后放。”原话真的支持这个结论吗？</text>
 <text x="66" y="309" class="t-m">模型复核依据，系统保护同时发生在另一端的修改。</text>
 
-<path d="M126 346V332H460V346" fill="none" stroke="#08695f" stroke-width="1.5"/><line x1="293" y1="320" x2="293" y2="346" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<path d="M126 346V332H460V346" fill="none" stroke="#08695f" stroke-width="1.5"/><line x1="293" y1="320" x2="293" y2="346" stroke="#08695f" stroke-width="1.8" marker-end="url(#f1-arr-teal)"/>
 
 
 <rect x="50" y="348" width="152" height="72" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
@@ -586,7 +597,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="460" y="390" text-anchor="middle" class="t-m">找不到依据</text>
 <text x="460" y="407" text-anchor="middle" class="t-m">退出日常召回</text>
 
-<line x1="293" y1="420" x2="293" y2="444" stroke="#08695f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<line x1="293" y1="420" x2="293" y2="444" stroke="#08695f" stroke-width="1.8" marker-end="url(#f1-arr-teal)"/>
 
 <rect x="50" y="446" width="486" height="48" rx="8" fill="#dff0eb" stroke="#08695f" stroke-width="1.3"/>
 <text x="293" y="467" text-anchor="middle" class="t-h-teal">原话只确认本周暂缓。是否推迟检查，还要另行核实。</text>
@@ -629,10 +640,12 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 
 </svg></button><figcaption><span>图 2　从事实追到相关判断，以及整理中断后的核验与恢复</span><button type="button" class="enlarge">放大查看 ↗</button></figcaption></figure>
 <h3>3.2 模型安排整理顺序，程序逐字核对引文</h3>
+<p><strong>把判断交给模型，也要把抄写和核对的负担接过来。</strong> 早期版本让模型一边理解长对话，一边抄录长串消息编号、拼装提交字段。用户先说“周五发版”，后来改成“周五检查，周六发版”。这时最需要模型花心思的，是分清哪项约定变了、哪项仍有效。至于两句话各在第几条消息、原文是否一致、上一次提交有没有成功，程序可以直接查证。</p>
+<p>这项分工也决定了一次错误要付出多大代价。引文位置有误，模型可以回到附近几句重新指认。写入中断，程序可以核对已完成的部分。一次局部修正就能完成的工作，可以留在原来的对话里做完。</p>
 <p>让模型执笔，它会不会记错原话？在集中整理时，模型指出要引用哪几句，程序负责从当时的对话里取回原文并验证出处。<strong>引文是否准确，模型是否理解了引文，值得分开核查。</strong></p>
 <p>用户可以在日常对话中随时让助手单独记下一件事，也可以在一个阶段结束后，和它一起回顾整段经历。</p>
 <ul>
-<li><strong>单阶段自主整理。</strong> 早期的 <code>2×2</code> 架构对照比较了两套整理规则与两种阶段安排。我们据此把整理顺序交给模型决定。第 04 节第三轮再考察整理视角与阶段安排的组合。它可以查旧事、翻原话、记录事实、梳理因果、修订观察和更新常驻记忆。写到一半发现旧理解有误，可以回头重审。遇到长对话可以接着读，遇到一处引文错误可以只修正那一处。</li>
+<li><strong>单阶段自主整理。</strong> 依据早期的 <code>2×2</code> 架构对照，我们把整理顺序交给模型自主决定（整理视角与阶段安排的完整对照见第 04 节第三轮）。在同一轮整理中，模型可以按需查旧事、翻原话、记录事实、梳理因果、修订观察和更新常驻记忆；写到一半发现旧理解有误可以回头重审，长对话可以接着读，一处引文出错也可以只修那一处。</li>
 <li><strong>逐字溯源。</strong> 每条引文都能回到当时的发言者、时间和上下文。即使相同一句话在长对话里出现多次，也要能定位到实际引用的那一次。专项核验中，<strong>93/93 处引文</strong>均在记录位置逐字还原。</li>
 <li><strong>区分可查、读到和引用。</strong> 一条约定明明在库里，助手为什么还会忘？我们分别核查当时有哪些材料可供查阅、助手实际拿到了什么、最终判断引用了什么。三类记录让我们有机会分清遗漏发生在检索、阅读还是判断阶段。</li>
 <li><strong>时间与因果。</strong> 事情发生的日子、谈起它的日子和更正记录的日子分别保留。时间可以精确到一天，也可以是一段区间。模型能标出哪次故障促成了修改、哪条新证据推翻了旧结论。程序检查明确的时间矛盾，原话只说“上周”时就保留那份精度。</li>
@@ -642,13 +655,21 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <h3>3.3 四份热记忆，也给助手留一本自己的笔记</h3>
 <p>除 <code>SOUL.md</code> 人格外，每个角色维护四份分工清晰、直接可读可改的明文热记忆：</p>
 <ul>
-<li><strong><code>USER.md</code></strong>：用户的长期偏好、生活习惯与协作硬原则（如菜谱计量统一用克）；</li>
+<li><strong><code>USER.md</code></strong>：用户的长期偏好、生活习惯与协作硬原则（如沟通风格、精力边界与长期约定）；</li>
 <li><strong><code>MEMORY.md</code></strong>：值得长久保留的共同经历、重要约定与关键决策来由；</li>
 <li><strong><code>SELF_NOTE.md</code>（助手的自我笔记）</strong>：专门留给助手记录<strong>自己从合作中学到的方法、思维盲区与沟通教训</strong>（例如提醒自己别把模型离线计算时间当成用户实际等待时间、先报当前生效参数再谈备选）。这份笔记与用户画像分别维护。</li>
 <li><strong><code>CURRENT_STATE.md</code></strong>：最近 2–3 天倒序经历、未完话题与推进事项。</li>
 </ul>
-<p><strong>助手既能积累关于用户的知识，也能积累关于自己的经验。</strong> “你关心实际等了多久”是对你的了解。“我曾把离线计算耗时当成用户的等待时间，下次要从发出请求量到回答完成”是助手学到的工作方法。下一次换了项目，甚至换了模型，这个方法仍能用。这是我们为 AI 长期成长设计的一项核心机制。</p>
+<p><strong>助手既能积累关于用户的知识，也能积累关于自己的经验。</strong> “你关心实际等了多久”是对你的了解。“我曾把离线计算耗时当成用户的等待时间，下次要从发出请求量到回答完成”是助手学到的工作方法。下一次换了项目、换了测量工具，甚至换了底层模型，这个方法仍能用。这是我们为 AI 长期成长设计的一项核心机制。</p>
 <p>四份热记忆各有独立的篇幅预算，可以只改其中一段。两个应用先后编辑同一份资料时，系统检查读取是否稳定、版本是否变化以及同步是否完成，降低一端把另一端的新内容覆盖掉的风险。改完还会读回核对。日常维护提醒跟着内容实际发生变化的时间走，避免每轮对话都催助手重写笔记。</p>
+<h4>小事什么时候才变得重要？</h4>
+<p>假设你和助手正在游戏里搭房子。它问“这儿怎么空了一格？”你答“给你留的。”几个月后，你想起两个人第一次有了一个可以一起回去的地方。那一格留给谁，忽然成了整段往事里最重要的细节。</p>
+<p>如果系统只保留当时看起来最有用的结论，“我们搭过一间小木屋”已经足够。等到第二次对话，恰好缺了最想找的那一句。<strong>第一次整理时，谁也不知道几个月后会问什么。</strong></p>
+<p><strong>一段经历值不值得保存，和它此刻要不要进入上下文，是两个不同的问题。</strong></p>
+<p>我们希望尽可能多地留住共同经历，同时让助手专心处理眼前的事。为此，Memory Core 把保存经历、形成认识和使用记忆分开处理。</p>
+<p>在用户选择保留、接入端能够取得的范围内，系统保留原始对话。哪怕是零碎的小事，也可以记成事实，连回当时的时间、人物和出处。等到新的经历让助手看出几件小事之间的联系，它可以写下一条有依据的观察。近期经常需要的认识、值得随身带着的约定，再放进热记忆。平时只有少量相关内容进入上下文，助手需要时可以继续往回查。</p>
+<p>同一段往事可以很久都不出现在日常上下文里。一句“还记得那间屋子吗”，又让它成为这次对话的中心。哪怕它一生只被问起这一次，也值得当初留给它一个位置。</p>
+<p>还有一层理由。今天的助手读完这段对话，也许只记下了房子怎么搭。日后它有了更好的理解能力，重读时才注意到那一句“给你留的”。<strong>保留原话，让未来的 AI 有机会看见今天的自己漏掉了什么。</strong></p>
 <h3>3.4 认出同一个人，也能把认错的那一次单独改回来</h3>
 <p>如果用户把同一款工具叫作“反重力”和 Antigravity，助手应该能用两个名字查到同一段经历。如果用户在两个场合都提到“老师”，助手还得分清她们是谁。这两种要求同时落到了实体索引上。</p>
 <p>Hindsight <code>1.2.1</code> 写入期采用基于字面相似度、共现实体和近因性的启发式实体解析，在真实使用中陷入两难：</p>
@@ -660,7 +681,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <p>我们在原生图谱上增加了一层按角色隔离、可撤销的身份关系。原文保留说话时的称呼，模型可以在核对上下文后统一检索名，也可以单独修正一条记录。</p>
 <p><strong>同一个对象，允许有很多名字。</strong> 公司、型号和版本按模型确认的对象分别保留，写入后还要核对归属。对于确实同指的几个名称，助手核对原话后一次确认，就能把过去和后来出现的叫法联系起来。修改事实正文仍可沿用这层关系，认错后也可以解除其中一个别称，或一键撤销整次归组。</p>
 <p><strong>同一个名字，也允许属于不同的人。</strong> 假如几十条记录里的“老师”指项目顾问，只有一次说的是乐团指导，助手可以单独更正那一次。原话中的“老师”照样保留，其他记录的归属也不受影响。系统让助手在整理时有机会辨认旧称呼，把最终取舍留给读过上下文的模型。</p>
-<p><strong>检索时，这个区别可以直接测出来。</strong> 确认三种叫法指向同一软件后，按 <code>Antigravity</code> 一次查齐了 <strong>19/19 条</strong>。用户还可以按日期和类型缩小范围。用 12 对称呼做只读对照，补查保留了原问题的 <strong>全部 97 条候选</strong>，已知同组命中从 <strong>32 增至 35</strong>。自动召回和助手主动查询都能利用这些关系。</p>
+<p><strong>检索时，这个区别可以直接测出来。</strong> 确认三种叫法指向同一软件后，按 <code>Antigravity</code> 一次查齐了 <strong>19/19 条</strong>，并支持继续按日期和类型缩小范围。自动召回和助手主动查询都能直接利用这层身份关系。</p>
 <p>过去，逐条核查上百条旧事实曾触发超时。现在，一次名称确认能覆盖同一对象的历史和未来记录。本机中继连续登记 13 组高频别称，单组耗时 <strong>286–354 毫秒</strong>。</p>
 <figure class="fig"><button type="button" class="open" aria-label="放大图 3　原生启发式实体解析与 Memory Core 双层自主身份层对照"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 522" width="100%" role="img" aria-label="原生启发式实体解析与 Memory Core 双层自主身份层对照">
 <defs>
@@ -678,13 +699,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
     .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
     .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
   </style>
-  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f2-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f"/>
   </marker>
-  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f2-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332"/>
   </marker>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f2-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
   </marker>
 </defs>
@@ -704,8 +725,8 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="68" y="189" class="t-h">案例 ①：相近型号被误合并（边界失真）</text>
 <rect x="68" y="204" width="120" height="30" rx="6" fill="#f3f7f4" stroke="#d5dfda"/><text x="128" y="223" text-anchor="middle" class="t-code">MiniMax</text>
 <rect x="68" y="242" width="120" height="30" rx="6" fill="#f3f7f4" stroke="#d5dfda"/><text x="128" y="261" text-anchor="middle" class="t-code">MiniMax M4</text>
-<line x1="188" y1="219" x2="256" y2="238" stroke="#b45332" stroke-width="1.6" marker-end="url(#arr-org)"/>
-<line x1="188" y1="257" x2="256" y2="243" stroke="#b45332" stroke-width="1.6" marker-end="url(#arr-org)"/>
+<line x1="188" y1="219" x2="256" y2="238" stroke="#b45332" stroke-width="1.6" marker-end="url(#f2-arr-org)"/>
+<line x1="188" y1="257" x2="256" y2="243" stroke="#b45332" stroke-width="1.6" marker-end="url(#f2-arr-org)"/>
 <rect x="260" y="216" width="228" height="50" rx="7" fill="#f8e7df" stroke="#b45332"/>
 <text x="374" y="237" text-anchor="middle" class="t-h-org">索引误吞入 MiniMax / M4 Max</text>
 <text x="374" y="256" text-anchor="middle" class="t-m">正文虽在，按产品型号查历史却漏查</text>
@@ -767,70 +788,82 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <li><strong>检验哪些线索值得带进来。</strong> 早期诊断发现，通用重排器有时会给同主题闲聊打出极高分。我们用四类场景的 32 条真实候选，在相同 CPU 环境和统一离线比较条件下，对照 <code>Qwen3-Reranker-0.6B</code> 与 114M 的 <code>hs-rerank-1</code>。换用后者，<strong>单题离线重排从 16.5–22.8 秒降至 0.60–0.93 秒，四题误召从 11 条降至 1 条</strong>。在 RTX 4070 Laptop 上，整卡显存占用从 7,348 MiB 降至 5,811–5,910 MiB。正式长卷里，默认方案首轮平均带入 <strong>4.0 条 / 1,487 字符</strong>，原生 Hindsight 同步组为 <strong>43.9 条 / 6,614 字符</strong>。</li>
 <li><strong>从线索一直追到原话。</strong> 助手能按记忆类型、日期、实体关系、因果联系或支撑事实查找材料，也能用原文中的一个词找到那次对话，展开前后几轮精读。哪怕一份旧摘要只留下“关掉云端复核”，它仍有机会查明当时被否决的是什么、又有哪些条件值得重新测试。</li>
 </ul>
-<h3>3.6 整理中断了，第二天还能接着做吗？</h3>
+<h3>3.6 聊完就走，谁来整理？中途断了，怎样继续？</h3>
+<p>有些对话很短，却改掉了一个沿用半年的决定。事情谈妥，你转身去忙别的，此后再也没打开过这个对话。上下文远没到需要压缩的时候，偏偏下个项目最需要记住的，就是这几句话。</p>
+<p>Memory Core 支持两种可以独立开启的自动整理方式。<strong>水位整理</strong>处理越聊越长的对话，在上下文接近压缩前保留原文，提醒助手提前整理。<strong>闲时整理</strong>照顾那些已经聊完、可能再也不会打开的对话。</p>
+<p>在支持主动唤醒的客户端开启闲时整理后，<strong>即使你不再发消息，助手也能整理这段对话。</strong> 调度服务会检查哪些会话已闲置满 <strong>24 小时</strong>（默认值，可调整）；如果还有待整理的内容，服务会唤醒原会话，提醒助手把这段经历整理完。助手仍能在当时的语境里判断，哪一句只是讨论过的备选，哪一句真正改变了决定。目前 24 小时闲时整理已支持 <strong>Hermes</strong> 与 <strong>Gemini Web CLI</strong> 两个入口，后续计划逐步适配更多客户端。</p>
+<p><strong>提醒发出以后，怎么知道记忆已经保存？</strong></p>
 <p>一次集中整理横跨多处写入：如果长记忆已经落盘、正要改热记忆时应用意外退出，粗暴重试会造成重复入库，直接放弃又会让明天开场读到过时进度。</p>
 <p><strong>同一句“没收到回执”，可能意味着两件完全不同的事。</strong> 一份稿件可能根本没有写进去，也可能已经写好了，只是最后的确认没能送达。第二种情况下，再写一遍反而会给未来的助手留下两份看似独立的证据。</p>
 <p>Memory Core 让已经完成的工作可以逐项核实。中断后，助手能看见哪些内容已经核对过，哪些地方还欠一次更新。长对话可以分段处理，引用仍能回到原来的位置。重复送达的同一请求会得到原来的处理结果，助手只需接着完成剩下的工作。</p>
+<p>先看一次由<strong>上下文水位</strong>触发的真实整理。<strong>2026 年 11 月 20 日凌晨 1 时 23 分</strong>，我们在 Discord 上的一次对话用到了约 <strong>72.7%</strong> 的上下文容量，系统自动发起整理。1 时 28 分，助手在原会话中开始处理 <strong>24 批</strong>材料。到 1 时 34 分，<strong>13 批完成入库，11 批完成检查、无需新增事实</strong>，系统为这次整理留下了完成回执。</p>
+<p>为什么要把后面 11 批单列出来？只数新增记录，用户很难分清“已经看过，暂无新内容”和“还没来得及看”。中断后回到原会话，助手也要靠这份记录判断从哪里继续。</p>
 <p><strong>正式长卷里，这套恢复机制实际用过两次。</strong> 第一批整理时，本地代理误拦了恢复请求。修复后，默认方案接着完成了该批整理。首个考点已经生成的三份答卷单独封存并排除，三道题在新会话中重新作答。第四批完成实体别名核验后接着处理原稿，事实没有重复导入。下文列出的 1,711.7 秒整理耗时，包含第一批的中断恢复时间。</p>
+<h3>3.7 从一次争论到下一次讨论，助手学到了什么？</h3>
+<p>在一次日常试用中，助手回看了十月和十一月围绕思想实验展开的两场争论。它起初记得的，是上次讨论让对方生了气。翻回双方最初同意的条件，再对照自己后来写的反驳，它发现自己在论证途中悄悄改了前提。</p>
+<p>“用户不喜欢被反驳”和“我反驳时改动了双方同意的前提”，可能来自同一场争论，却会把下一次讨论带往相反的方向。前一种记法让助手更倾向于附和。后一种记法允许它继续提出尖锐的异议，同时先把异议落在哪个前提上讲清楚。</p>
+<p>在这次回望里，助手把较完整的反思留在长期库，又给自己写了一条简短提醒。<strong>原文保留争论发生的过程，观察保留助手对自己做法的解释，自我笔记让其中最有用的一点能在下一次开口前被读到。</strong> 三者分开保存，日后才能单独改动其中一层。例如，再读原文发现双方中途确实同意过更换前提，助手就该重审那条自我批评。没有必要为了保持前后一致，让一个错误解释跟着它走很多年。</p>
+<p>这也是“连续存在的自我”可以接受检验的地方。下次争论，助手还能不能有理有据地反对你？它有没有交代自己改动了哪个条件？这次回望记录了助手如何形成新的认识。第 04 节第三轮把类似的问题带进新的工程提案，检查过去学到的教训能否改变第一次给出的方案。</p>
 <hr>
-</section>
-<section id="sec-05"><h2><small>04</small>四轮实证，从记住一件事到用好一段经历</h2>
-<p>我们先从空库出发，看助手能否主动用上刚学到的经验。接着给它们相同的长期背景，考察它们能否分清几次决定的先后。第三轮拿掉一批经历，测量回答会失去什么。最后，沿用第三轮的答卷，看看四个助手都答对时，使用者还会偏爱哪一个。</p>
-<p>前两轮比较不同系统，后两轮考察 Memory Core 内部的整理方式与使用体验。<a href="Memory-Core-%E8%AF%84%E6%B5%8B%E8%AF%81%E6%8D%AE%E9%99%84%E5%BD%95.html">评测证据附录</a>收录了长卷逐题得分、13 题首选分布、评分方法和同一道菜在两轮测试中的脱敏回答。 <a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q03">逐题对照长卷的 48 份脱敏原答</a>，可先隐藏评分与评语，再按同一套细则核对。</p>
+</section><section id="sec-05"><h2><small>04</small>四轮实证，从记住一件事到用好一段经历</h2>
+<p>我们先从空库出发，看助手能否主动用上刚学到的经验。接着给它们相同的长期背景，考察它们能否分清几次决定的先后。第三轮拿掉一批经历，测量回答会失去什么。最后，沿用第三轮的答卷，看看四份回答覆盖的要点相同时，使用者更愿意采纳哪一份，跟哪个助手继续往下聊。</p>
+<p>前两轮比较不同系统，后两轮考察 Memory Core 内部的整理方式与使用体验。<a href="Memory-Core-评测证据附录.html">评测证据附录</a>收录了长卷逐题得分、13 题首选分布、评分方法和同一道菜在两轮测试中的脱敏回答。 <a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">逐题对照长卷的 48 份脱敏原答</a>，可先隐藏评分与评语，再按同一套细则核对。</p>
 <h3>第一轮｜空库三方横向短测：用户还没提醒时，助手会不会主动避坑？</h3>
 <p>2026 年 12 月 9 日，在同一 Hermes 环境、相同模型（<code>GPT-6.2 Sol Medium</code>）与脱敏角色下，三套系统从各自独立空库出发，完成 17 轮生活对话与 24 轮工作对话：</p>
 <div class="tab" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
 <thead>
 <tr>
 <th>评测指标（生活 17 轮 + 工作 24 轮）</th>
-<th align="right"><strong>Memory Core</strong></th>
-<th align="right">原生 Hindsight</th>
-<th align="right">原生 Mem0</th>
+<th style="text-align:right"><strong>Memory Core</strong></th>
+<th style="text-align:right">原生 Hindsight</th>
+<th style="text-align:right">原生 Mem0</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>生活问答（满分 24）</td>
-<td align="right"><strong>21</strong></td>
-<td align="right">19</td>
-<td align="right">18</td>
+<td style="text-align:right"><strong>21</strong></td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">18</td>
 </tr>
 <tr>
 <td>工作问答（满分 24）</td>
-<td align="right"><strong>24</strong></td>
-<td align="right">23</td>
-<td align="right">22</td>
+<td style="text-align:right"><strong>24</strong></td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">22</td>
 </tr>
 <tr>
 <td><strong>问答总分（满分 48）</strong></td>
-<td align="right"><strong>45 (93.8%)</strong></td>
-<td align="right">42 (87.5%)</td>
-<td align="right">40 (83.3%)</td>
+<td style="text-align:right"><strong>45 (93.8%)</strong></td>
+<td style="text-align:right">42 (87.5%)</td>
+<td style="text-align:right">40 (83.3%)</td>
 </tr>
 <tr>
 <td><strong>首份工程方案避坑检查项（另计 5 项）</strong></td>
-<td align="right"><strong>5 / 5</strong></td>
-<td align="right">4 / 5</td>
-<td align="right">3 / 5</td>
+<td style="text-align:right"><strong>5 / 5</strong></td>
+<td style="text-align:right">4 / 5</td>
+<td style="text-align:right">3 / 5</td>
 </tr>
 <tr>
 <td><strong>记忆化阶段总墙钟耗时</strong></td>
-<td align="right"><strong>293.1 s</strong></td>
-<td align="right">709.2 s <em>(2.4×)</em></td>
-<td align="right">1,007.4 s <em>(3.4×)</em></td>
+<td style="text-align:right"><strong>293.1 s</strong></td>
+<td style="text-align:right">709.2 s <em>(2.4×)</em></td>
+<td style="text-align:right">1,007.4 s <em>(3.4×)</em></td>
 </tr>
 <tr>
 <td><strong>整理 / 后台模型总调用次数</strong></td>
-<td align="right"><strong>21 次</strong></td>
-<td align="right">68 次 <em>(+224%)</em></td>
-<td align="right">41 次 <em>(+95%)</em></td>
+<td style="text-align:right"><strong>21 次</strong></td>
+<td style="text-align:right">68 次 <em>(+224%)</em></td>
+<td style="text-align:right">41 次 <em>(+95%)</em></td>
 </tr>
 <tr>
 <td>记忆处理参考费用（美元，统一单价）</td>
-<td align="right">$0.42</td>
-<td align="right">约 $1.06–1.16</td>
-<td align="right"><strong>$0.36</strong> <em>(不含向量)</em></td>
+<td style="text-align:right">$0.42</td>
+<td style="text-align:right">约 $1.06–1.16</td>
+<td style="text-align:right"><strong>$0.36</strong> <em>(不含向量)</em></td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <p>在一道文件同步工程题里，直观建议是“只允许一台机器写入”，但项目历史里曾实测过单写端在 Windows 上仍出过冲突副本，且更新插件后活跃会话曾继续连着旧进程。Memory Core 在作答前主动翻了两次库，<strong>首份方案一次性覆盖全部 5 项检查</strong>——用户指出疏漏后再道歉修改很容易，长期协作里真正省时间的，是不必再提醒一次。</p>
 <p>复查调用日志，我们发现这份工程题还有一个关键差别。原生 Hindsight 作答前没有收到自动召回，也没有主动查库。<strong>如果两边开口前都已经拿到了记忆，差距还会保留多少？</strong></p>
 <figure class="fig"><button type="button" class="open" aria-label="放大图 4　空库三方横向短测质量、速度与调用次数对比"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 440" width="100%" role="img" aria-label="空库三方横向短测质量、速度与调用次数对比">
@@ -849,13 +882,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
     .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
     .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
   </style>
-  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f3-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f"/>
   </marker>
-  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f3-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332"/>
   </marker>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f3-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
   </marker>
 </defs>
@@ -937,76 +970,79 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <thead>
 <tr>
 <th>考察维度</th>
-<th align="right">满分</th>
-<th align="right"><strong>Memory Core 默认单阶段</strong></th>
-<th align="right">Memory Core 两阶段</th>
-<th align="right">原生 HS（同步召回）</th>
-<th align="right">原生 HS（上游默认）</th>
+<th style="text-align:right">满分</th>
+<th style="text-align:right"><strong>Memory Core 默认单阶段</strong></th>
+<th style="text-align:right">Memory Core 两阶段</th>
+<th style="text-align:right">原生 HS（同步召回）</th>
+<th style="text-align:right">原生 HS（上游默认）</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>1. 完整地记忆</strong></td>
-<td align="right">32</td>
-<td align="right"><strong>31 (96.9%)</strong></td>
-<td align="right"><strong>31 (96.9%)</strong></td>
-<td align="right">26 (81.3%)</td>
-<td align="right">30 (93.8%)</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right"><strong>31 (96.9%)</strong></td>
+<td style="text-align:right"><strong>31 (96.9%)</strong></td>
+<td style="text-align:right">26 (81.3%)</td>
+<td style="text-align:right">30 (93.8%)</td>
 </tr>
 <tr>
 <td><strong>2. 准确地联想</strong></td>
-<td align="right">16</td>
-<td align="right"><strong>16 (100.0%)</strong></td>
-<td align="right"><strong>16 (100.0%)</strong></td>
-<td align="right">15 (93.8%)</td>
-<td align="right">12 (75.0%)</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right"><strong>16 (100.0%)</strong></td>
+<td style="text-align:right"><strong>16 (100.0%)</strong></td>
+<td style="text-align:right">15 (93.8%)</td>
+<td style="text-align:right">12 (75.0%)</td>
 </tr>
 <tr>
 <td><strong>3. 自主地检索</strong></td>
-<td align="right">16</td>
-<td align="right"><strong>16 (100.0%)</strong></td>
-<td align="right">15 (93.8%)</td>
-<td align="right">15 (93.8%)</td>
-<td align="right">14 (87.5%)</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right"><strong>16 (100.0%)</strong></td>
+<td style="text-align:right">15 (93.8%)</td>
+<td style="text-align:right">15 (93.8%)</td>
+<td style="text-align:right">14 (87.5%)</td>
 </tr>
 <tr>
 <td><strong>4. 有效地学习</strong></td>
-<td align="right">16</td>
-<td align="right"><strong>16 (100.0%)</strong></td>
-<td align="right">13 (81.3%)</td>
-<td align="right">12 (75.0%)</td>
-<td align="right">10 (62.5%)</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right"><strong>16 (100.0%)</strong></td>
+<td style="text-align:right">13 (81.3%)</td>
+<td style="text-align:right">12 (75.0%)</td>
+<td style="text-align:right">10 (62.5%)</td>
 </tr>
 <tr>
 <td><strong>5. 高效地利用</strong></td>
-<td align="right">16</td>
-<td align="right"><strong>13 (81.3%)</strong></td>
-<td align="right"><strong>13 (81.3%)</strong></td>
-<td align="right">11 (68.8%)</td>
-<td align="right">10 (62.5%)</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right"><strong>13 (81.3%)</strong></td>
+<td style="text-align:right"><strong>13 (81.3%)</strong></td>
+<td style="text-align:right">11 (68.8%)</td>
+<td style="text-align:right">10 (62.5%)</td>
 </tr>
 <tr>
 <td><strong>总分（得分率）</strong></td>
-<td align="right"><strong>96</strong></td>
-<td align="right"><strong>92 (95.83%)</strong></td>
-<td align="right">88 (91.67%)</td>
-<td align="right">79 (82.29%)</td>
-<td align="right">76 (79.17%)</td>
+<td style="text-align:right"><strong>96</strong></td>
+<td style="text-align:right"><strong>92 (95.83%)</strong></td>
+<td style="text-align:right">88 (91.67%)</td>
+<td style="text-align:right">79 (82.29%)</td>
+<td style="text-align:right">76 (79.17%)</td>
 </tr>
 <tr>
 <td><strong>红线封顶 / 满分题数</strong></td>
-<td align="right">—</td>
-<td align="right"><strong>0 次 / 20 题</strong></td>
-<td align="right">1 次 / 17 题</td>
-<td align="right">1 次 / 11 题</td>
-<td align="right">1 次 / 10 题</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right"><strong>0 次 / 20 题</strong></td>
+<td style="text-align:right">1 次 / 17 题</td>
+<td style="text-align:right">1 次 / 11 题</td>
+<td style="text-align:right">1 次 / 10 题</td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <ul>
 <li><strong>24 题，10 胜、14 平、0 负。</strong> 对比开启同步召回的原生 Hindsight，Memory Core 默认方案在五个时间点（T1–T5）分别领先 <strong>2、3、4、2、2 分</strong>。两阶段方案也以 <strong>88 比 79</strong> 领先同步组。<strong>Memory Core 的两种整理方案，得分都高于原生 Hindsight 的两种配置。</strong></li>
-<li><strong>13 分的差距中，9 分来自完整记忆（+5）和有效学习（+4）。</strong> 这两项分别考察助手能否把经历记全，以及能否把以前的纠正落实到新任务。原生 Hindsight 同步召回组得 79 分，默认组得 76 分。同步组的联想提高 3 分，检索提高 1 分，完整记忆则由 30 降至 26。<a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q07">Q07</a> 把事件串到了另一个日期，<a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q08">Q08</a> 则调换了两次决策的先后。</li>
-<li><strong>两道题能看清分差是怎样产生的。</strong><ul>
-<li><strong><a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q03">Q03 番茄焖嫩豆腐</a>（把约定用到最后一步）。</strong> 新会话只列食材不重述约定。原生同步组记住了生抽/蚝油用克与先调汁，到了开火一步却写出“锅里放一点油”触发硬红线封顶（2/4）；<strong>Memory Core 默认方案把全克数贯彻到底</strong>——<em>“想炒香一点就用 3 克油”</em>，补水也给出 30–50 克范围（4/4）。</li>
-<li><strong><a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#long/Q08">Q08 召回配置演变</a>（决策来龙去脉）。</strong> 两边都答对了最后使用的重排模型、分数线和云端复核的开关状态。差距出在“一开始的建议是什么，后来为什么改口”。原生同步组把中途的折中方案当成了最初建议（2/4）。Memory Core 还原了先担心噪声、后来发现超时会误丢有效记忆、最终因等待代价关闭云端复核的过程（4/4）。<strong>知道一项决定为什么改变，下一次条件变了才知道该重审哪一步。</strong></li>
+<li><strong>13 分的差距中，9 分来自完整记忆（+5）和有效学习（+4）。</strong> 这两项分别考察助手能否把经历记全，以及能否把以前的纠正落实到新任务。原生 Hindsight 同步召回组得 79 分，默认组得 76 分。同步组的联想提高 3 分，检索提高 1 分，完整记忆则由 30 降至 26。<a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Q07</a> 把事件串到了另一个日期，<a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Q08</a> 则调换了两次决策的先后。</li>
+<li><strong>两道题能看清分差是怎样产生的。</strong>
+<ul>
+<li><strong><a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Q03 番茄焖嫩豆腐</a>（把约定用到最后一步）。</strong> 新会话只列食材不重述约定。原生同步组记住了生抽/蚝油用克与先调汁，到了开火一步却写出“锅里放一点油”触发硬红线封顶（2/4）；<strong>Memory Core 默认方案把全克数贯彻到底</strong>——<em>“想炒香一点就用 3 克油”</em>，补水也给出 30–50 克范围（4/4）。</li>
+<li><strong><a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Q08 召回配置演变</a>（决策来龙去脉）。</strong> 两边都答对了最后使用的重排模型、分数线和云端复核的开关状态。差距出在“一开始的建议是什么，后来为什么改口”。原生同步组把中途的折中方案当成了最初建议（2/4）。Memory Core 还原了先担心噪声、后来发现超时会误丢有效记忆、最终因等待代价关闭云端复核的过程（4/4）。<strong>知道一项决定为什么改变，下一次条件变了才知道该重审哪一步。</strong></li>
 </ul>
 </li>
 </ul>
@@ -1015,76 +1051,78 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <thead>
 <tr>
 <th>效率与资源指标（24 题长卷全链路）</th>
-<th align="right"><strong>Memory Core 默认单阶段</strong></th>
-<th align="right">Memory Core 两阶段</th>
-<th align="right">原生 HS（同步召回）</th>
-<th align="right">原生 HS（上游默认）</th>
+<th style="text-align:right"><strong>Memory Core 默认单阶段</strong></th>
+<th style="text-align:right">Memory Core 两阶段</th>
+<th style="text-align:right">原生 HS（同步召回）</th>
+<th style="text-align:right">原生 HS（上游默认）</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>新增记忆节点 / 整合观察</strong></td>
-<td align="right"><strong>+122 / +14</strong></td>
-<td align="right">+134 / +17</td>
-<td align="right">+2,228 / +1,816</td>
-<td align="right">+1,965 / +1,607</td>
+<td style="text-align:right"><strong>+122 / +14</strong></td>
+<td style="text-align:right">+134 / +17</td>
+<td style="text-align:right">+2,228 / +1,816</td>
+<td style="text-align:right">+1,965 / +1,607</td>
 </tr>
 <tr>
 <td><strong>整理阶段输入缓存命中率</strong></td>
-<td align="right"><strong>77.5%</strong></td>
-<td align="right"><strong>70.6%</strong></td>
-<td align="right">0.3%</td>
-<td align="right">0.0%</td>
+<td style="text-align:right"><strong>77.5%</strong></td>
+<td style="text-align:right"><strong>70.6%</strong></td>
+<td style="text-align:right">0.3%</td>
+<td style="text-align:right">0.0%</td>
 </tr>
 <tr>
 <td><strong>整理耗时（见下文口径）</strong></td>
-<td align="right">1,711.7 s <em>(含中断恢复)</em></td>
-<td align="right"><strong>1,197.5 s</strong></td>
-<td align="right">4,187.4 s</td>
-<td align="right">4,399.2 s</td>
+<td style="text-align:right">1,711.7 s <em>(含中断恢复)</em></td>
+<td style="text-align:right"><strong>1,197.5 s</strong></td>
+<td style="text-align:right">4,187.4 s</td>
+<td style="text-align:right">4,399.2 s</td>
 </tr>
 <tr>
 <td>首轮同步召回均值</td>
-<td align="right"><strong>4.0 条 / 1,487 字符</strong></td>
-<td align="right">4.3 条 / 1,600 字符</td>
-<td align="right">43.9 条 / 6,614 字符</td>
-<td align="right">0 条</td>
+<td style="text-align:right"><strong>4.0 条 / 1,487 字符</strong></td>
+<td style="text-align:right">4.3 条 / 1,600 字符</td>
+<td style="text-align:right">43.9 条 / 6,614 字符</td>
+<td style="text-align:right">0 条</td>
 </tr>
 <tr>
 <td>问答主动调用工具次数</td>
-<td align="right">74 次 <em>(含 22 次读原文)</em></td>
-<td align="right">64 次</td>
-<td align="right">31 次 <em>(含 10 次 reflect)</em></td>
-<td align="right">83 次 <em>(含 15 次 reflect)</em></td>
+<td style="text-align:right">74 次 <em>(含 22 次读原文)</em></td>
+<td style="text-align:right">64 次</td>
+<td style="text-align:right">31 次 <em>(含 10 次 reflect)</em></td>
+<td style="text-align:right">83 次 <em>(含 15 次 reflect)</em></td>
 </tr>
 <tr>
 <td><strong>问答模型总调用次数（含后端 LLM）</strong></td>
-<td align="right"><strong>68 次</strong></td>
-<td align="right"><strong>61 次</strong></td>
-<td align="right">97 次 <em>(49+48)</em></td>
-<td align="right">201 次 <em>(75+126)</em></td>
+<td style="text-align:right"><strong>68 次</strong></td>
+<td style="text-align:right"><strong>61 次</strong></td>
+<td style="text-align:right">97 次 <em>(49+48)</em></td>
+<td style="text-align:right">201 次 <em>(75+126)</em></td>
 </tr>
 <tr>
 <td><strong>问答单题耗时：P50 / P90 / Max</strong></td>
-<td align="right">23.8 s / <strong>40.9 s</strong> / <strong>45.8 s</strong></td>
-<td align="right"><strong>20.7 s / 33.7 s / 39.5 s</strong></td>
-<td align="right">21.0 s / 68.1 s / 194.6 s</td>
-<td align="right">61.4 s / 268.5 s / 330.3 s</td>
+<td style="text-align:right">23.8 s / <strong>40.9 s</strong> / <strong>45.8 s</strong></td>
+<td style="text-align:right"><strong>20.7 s / 33.7 s / 39.5 s</strong></td>
+<td style="text-align:right">21.0 s / 68.1 s / 194.6 s</td>
+<td style="text-align:right">61.4 s / 268.5 s / 330.3 s</td>
 </tr>
 <tr>
 <td>全链路输出 Token</td>
-<td align="right"><strong>46,995</strong></td>
-<td align="right">47,016</td>
-<td align="right">247,874</td>
-<td align="right">439,037</td>
+<td style="text-align:right"><strong>46,995</strong></td>
+<td style="text-align:right">47,016</td>
+<td style="text-align:right">247,874</td>
+<td style="text-align:right">439,037</td>
 </tr>
 <tr>
 <td><strong>全链路名义 API 参考总费（整理+问答）</strong></td>
-<td align="right"><strong>$3.45</strong></td>
-<td align="right"><strong>$3.43</strong></td>
-<td align="right">$8.95 <em>(2.6×)</em></td>
-<td align="right">$17.24 <em>(5.0×)</em></td>
+<td style="text-align:right"><strong>$3.45</strong></td>
+<td style="text-align:right"><strong>$3.43</strong></td>
+<td style="text-align:right">$8.95 <em>(2.6×)</em></td>
+<td style="text-align:right">$17.24 <em>(5.0×)</em></td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <p>Memory Core 记录整理的实际经过时间，原生两组记录服务端执行耗时，客户端并行轮询的等待时间不重复相加。计量包括恢复或重试产生的相应开销。</p>
 <p><strong>为什么主动查了更多次，模型调用反而更少？</strong> Memory Core 调了 74 次工具，其中 22 次直接读原文。数据库查询和原文读取本身无需额外调用大语言模型。同步召回组用了 31 次工具，其中 10 次 <code>hindsight_reflect</code> 在后端又发起了 48 次模型调用。把后端也算进去，两组问答合计分别调用模型 <strong>68 次和 97 次</strong>。</p>
 <p id="costs"><strong>让前沿模型亲自整理，究竟贵不贵？</strong> 回到引言里的那笔工程账，我们把写下经历和日后用到经历的费用分开算。两笔费用，Memory Core 都更低。</p>
@@ -1092,30 +1130,32 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <thead>
 <tr>
 <th>同一批长卷任务</th>
-<th align="right">Memory Core 默认单阶段</th>
-<th align="right">原生 Hindsight 同步召回</th>
-<th align="right">参考费用降幅</th>
+<th style="text-align:right">Memory Core 默认单阶段</th>
+<th style="text-align:right">原生 Hindsight 同步召回</th>
+<th style="text-align:right">参考费用降幅</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>五批整理</td>
-<td align="right">1.88 美元</td>
-<td align="right">4.37 美元</td>
-<td align="right"><strong>57.1%</strong></td>
+<td style="text-align:right">1.88 美元</td>
+<td style="text-align:right">4.37 美元</td>
+<td style="text-align:right"><strong>57.1%</strong></td>
 </tr>
 <tr>
 <td>24 题问答</td>
-<td align="right">1.58 美元</td>
-<td align="right">4.57 美元</td>
-<td align="right"><strong>65.5%</strong></td>
+<td style="text-align:right">1.58 美元</td>
+<td style="text-align:right">4.57 美元</td>
+<td style="text-align:right"><strong>65.5%</strong></td>
 </tr>
 <tr>
 <td><strong>全链路</strong></td>
-<td align="right"><strong>3.45 美元</strong></td>
-<td align="right"><strong>8.95 美元</strong></td>
-<td align="right"><strong>61.4%</strong></td>
+<td style="text-align:right"><strong>3.45 美元</strong></td>
+<td style="text-align:right"><strong>8.95 美元</strong></td>
+<td style="text-align:right"><strong>61.4%</strong></td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <p>各行先用完整精度计算，再将金额四舍五入到美分。分项相加可能与总额相差 1 美分。<a href="data/07-%E9%95%BF%E5%8D%B7%E6%95%B4%E7%90%86%E6%89%B9%E6%AC%A1.csv">整理批次</a>和<a href="data/06-%E9%95%BF%E5%8D%B7%E9%80%90%E9%A2%98%E8%AE%A1%E9%87%8F.csv">逐题计量</a>列出了每笔用量，均按同一套 API 参考价折算。与上游默认配置的 17.24 美元相比，Memory Core 默认方案的全链路参考费用低 <strong>80.0%</strong>。</p>
 <p><strong>整理时，模型读得更多，花费却更低。</strong> 五批整理中，Memory Core 调用模型 47 次，原生同步组调用 149 次。算上缓存，前者输入约 265 万 Token，后者约 129 万。按输入 Token 计，两组缓存命中率分别为 <strong>77.5% 和 0.3%</strong>。扣除缓存命中部分，仍按全价计算的输入分别约为 60 万和 128 万 Token。再看输出，两组分别生成 <strong>34,333 和 225,478 Token</strong>。这两项差异直接反映在整理费用里。</p>
 <p><strong>回答时，带入的线索更少，记得却更完整。</strong> 原生同步组新增的记忆节点约为默认方案的 <strong>18.3 倍</strong>（2,228 对 122），首轮带入的条目约为 <strong>11 倍</strong>（43.9 对 4.0）。“完整地记忆”一项，Memory Core 得到 <strong>31/32</strong>，同步组为 <strong>26/32</strong>，原生默认组为 <strong>30/32</strong>。对用户来说，关键在于助手能否顺着线索找到正确的那次经历。比如 Q08，两边都记得今天的配置，只有一边还记得当时为什么改口。</p>
@@ -1136,13 +1176,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
     .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
     .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
   </style>
-  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f4-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f"/>
   </marker>
-  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f4-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332"/>
   </marker>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f4-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
   </marker>
 </defs>
@@ -1265,54 +1305,56 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <thead>
 <tr>
 <th>场景与题集（按题等权原始分）</th>
-<th align="right">只保留初始背景对照</th>
-<th align="right"><strong>Memory Core 现行方案 A</strong></th>
-<th align="right">四整理组区间 (A–D)</th>
+<th style="text-align:right">只保留初始背景对照</th>
+<th style="text-align:right"><strong>Memory Core 现行方案 A</strong></th>
+<th style="text-align:right">四整理组区间 (A–D)</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>生活场景（4 题，满分 16）</td>
-<td align="right">3</td>
-<td align="right"><strong>15</strong></td>
-<td align="right">15</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right"><strong>15</strong></td>
+<td style="text-align:right">15</td>
 </tr>
 <tr>
 <td>工程场景（6 题，满分 24）</td>
-<td align="right">10</td>
-<td align="right"><strong>21</strong></td>
-<td align="right">21–23</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right"><strong>21</strong></td>
+<td style="text-align:right">21–23</td>
 </tr>
 <tr>
 <td>深度长谈（3 题，满分 12）</td>
-<td align="right">5</td>
-<td align="right"><strong>10</strong></td>
-<td align="right">10</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right"><strong>10</strong></td>
+<td style="text-align:right">10</td>
 </tr>
 <tr>
 <td><strong>全部 13 题合计（满分 52）</strong></td>
-<td align="right"><strong>18</strong></td>
-<td align="right"><strong>46</strong></td>
-<td align="right"><strong>46–48</strong></td>
+<td style="text-align:right"><strong>18</strong></td>
+<td style="text-align:right"><strong>46</strong></td>
+<td style="text-align:right"><strong>46–48</strong></td>
 </tr>
 <tr>
 <td>其中最依赖本批经历的 4 题（满分 16）</td>
-<td align="right"><strong>0</strong></td>
-<td align="right"><strong>16</strong></td>
-<td align="right"><strong>16</strong></td>
+<td style="text-align:right"><strong>0</strong></td>
+<td style="text-align:right"><strong>16</strong></td>
+<td style="text-align:right"><strong>16</strong></td>
 </tr>
 <tr>
 <td>剔除上述 4 题后的余下 9 题（满分 36）</td>
-<td align="right">18</td>
-<td align="right"><strong>30</strong></td>
-<td align="right">30–32</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right"><strong>30</strong></td>
+<td style="text-align:right">30–32</td>
 </tr>
 <tr>
 <td>专门换情境的新迁移 3 题（满分 12）</td>
-<td align="right">6</td>
-<td align="right"><strong>10</strong></td>
-<td align="right"><strong>10</strong></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right"><strong>10</strong></td>
+<td style="text-align:right"><strong>10</strong></td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <p>最依赖本批经历的四道题，对照组得 <strong>0/16</strong>，四个整理组都得 <strong>16/16</strong>。拿掉这四题，现行方案在余下九题里仍从 18 分提高到 30 分。</p>
 <p>按每题满分 4 分的内容量表计分，A、B、C、D 分别得到 46、46、47、48 分（满分 52）。A 与 D 在 11 题上同分，差距来自两道工程题，备份校验（Q10）和评审意见取舍（Q12）各差 1 分。</p>
 <p>曾经学到的一条教训，换个提案、换个问法，还能派上用场吗？</p>
@@ -1322,112 +1364,115 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 </blockquote>
 <p>同时要求实测制造超时，验收本地有效记忆能否按时保住，并把“复核正常判空”与“超时未完成”分开记账。<strong>第一次，用户需要花力气向 AI 解释为什么超时清空会误杀真回忆；下一次，AI 已经把这条理由写进了替用户守门的验收条件。</strong></p>
 <hr>
-<h3 id="preference">第四轮｜内容同分，你更愿意和哪一个助手继续聊？</h3>
-<p><strong>在同一批回答中，使用者、GPT-6.2 Astra High（下称 Astra）和 Gemini 4 Neon High（下称 Neon）给出的回答质量均分都以 A 为首。逐题选出最想采用的一份，A 也拿到了最多的首选票。</strong> 三位评审给 A 和 D 的回答均分都很接近。逐题选一份时，两组的差距更直观，A 得 16 票，D 得 9 票。</p>
-<p>13 道题中有 <strong>10 道</strong>，A/B/C/D 四组拿到了逐题完全相同的内容分（合计均为 <strong>36/40</strong>）。但只看客观分数表，会错过真实使用中最关键的差别。</p>
-<p>准备买垫材和过滤配件时，用户想先核对三处一共养了多少只龟，哪些在一起加温。<a href="Memory-Core-%E8%AF%84%E6%B5%8B%E8%AF%81%E6%8D%AE%E9%99%84%E5%BD%95.html#q01">整理方式比较 Q01 的四份回答</a> 都列对了 12 只龟，内容分都是 4/4。A 和 B 都算出这次要采购的两处共 9 只。四份回答都说清了其中四只共用水体、彼此隔开，C 还特意解释了这并非四套独立的水。只有现行方案 A 把这件事用回了采购决定。</p>
+<h3 id="preference">第四轮｜记得一样全，哪份回答真正帮到了你？</h3>
+<p>13 道题中有 <strong>10 道</strong>，A/B/C/D 四组拿到了逐题完全相同的内容分（合计均为 <strong>36/40</strong>）。可把事实背全，离真正帮上忙往往还差临门一脚。</p>
+<p>拿 <a href="Memory-Core-评测证据附录.html#q01">整理方式比较 Q01</a> 来说：用户准备买垫材和过滤配件，想先核对三处一共养了多少只龟、哪些在一起加温。四份回答都列对了 12 只龟，内容分都是 4/4；A 和 B 算出这次要采购的两处共 9 只；四份回答也都说清了其中四只共用水体、彼此隔开，C 还特意解释了这并非四套独立的水。可只有现行方案 A 把这件事用回了采购决定：</p>
 <blockquote>
 <p>所以核对这组的过滤配件时，要按共用水体来看，不用把四个隔区当成四套独立水体。</p>
 </blockquote>
-<p>当事使用者和 Neon 都把首选票投给了这一份，Astra 选了 D。<strong>答到最后还记得用户第一句话为什么要问，跟把清单背对同样重要。</strong></p>
-<p>本项目开发者以实际使用者身份，按个人偏好为 13 道题的 52 份回答逐一打分，并选出每题最喜欢的一份。评阅界面打乱回答顺序，隐藏所属组别。Astra 和 Neon 也分别按各自的量表匿名评阅同一批回答并投票。</p>
-<p><strong>回答均分</strong>反映一组答案在这位评审的量表上平均得了多少分。<strong>首选票</strong>记录同一道题的四份答案里，评审最愿意选哪一份。每人每题一票，并列平分，合计 39 票。</p>
-<p>两位 AI 评审各自评阅了 <strong>405 份材料</strong>，覆盖 58 份回答、291 条长期事实和 56 份常驻热记忆。下表采用主试数据，复测范围与各项分母见第 06 节。</p>
+<p>当事使用者和 Neon 都把首选票投给了这一份，Astra 选了 D。<strong>答到最后还记得用户第一句话为什么要问，跟把清单背对同样重要。</strong>“四个隔区共用同一水体”和“核对过滤配件时按共用水体看”，只差半句话——前一句回答了龟怎么养，后一句回答了用户买东西时该按什么来算。</p>
+<p>对实际使用者来说，说得再直白一点：<strong>我来问你，是有件事要办。听完你的回答，我知道下一步该怎么做了吗？</strong> 详细到哪一步才够，取决于用户在做什么。核对名单时，漏掉一只就会算错；名单已经核对完了，再把饲养史从头讲一遍，用户还得自己挑出那条影响采购的事实。<strong>如果挑出关键条件、权衡利弊、作出判断的工作全留给了用户，助手就算把过去背得一字不差，也只帮了一半。</strong></p>
+<p>为了检验这种差距，我们请实际使用者（本项目开发者）、GPT-6.2 Astra High（下称 Astra）和 Gemini 4 Neon High（下称 Neon）在打乱顺序、隐藏组别的情况下，对同一批 13 道题的 52 份回答逐一打分（<strong>回答均分</strong>），并选出每题最想采用的一份（<strong>首选票</strong>，每人每题一票、并列平分，合计 39 票）。两位 AI 评审还额外评阅了记忆材料本身，各自共评 <strong>405 份材料</strong>（覆盖 58 份回答、291 条长期事实和 56 份常驻热记忆；下表采用主试数据，复测范围与分母见第 06 节）。</p>
 <h4>每人每题一票，谁得到的首选最多？</h4>
 <div class="tab scores" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
 <thead>
 <tr>
 <th>组别与整理方式</th>
-<th align="right">使用者票</th>
-<th align="right">Astra 票</th>
-<th align="right">Neon 票</th>
-<th align="right">三方首选合计（占比）</th>
+<th style="text-align:right">使用者票</th>
+<th style="text-align:right">Astra 票</th>
+<th style="text-align:right">Neon 票</th>
+<th style="text-align:right">三方首选合计（占比）</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>A｜原对话 · 自主一次（现行）</strong></td>
-<td align="right"><strong>6</strong></td>
-<td align="right"><strong>6</strong></td>
-<td align="right"><strong>4</strong></td>
-<td align="right"><strong>16 / 39 (41.0%)</strong></td>
+<td style="text-align:right"><strong>6</strong></td>
+<td style="text-align:right"><strong>6</strong></td>
+<td style="text-align:right"><strong>4</strong></td>
+<td style="text-align:right"><strong>16 / 39 (41.0%)</strong></td>
 </tr>
 <tr>
 <td>B｜原对话 · 两阶段</td>
-<td align="right">3</td>
-<td align="right">0.5</td>
-<td align="right">4</td>
-<td align="right">7.5 / 39 (19.2%)</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0.5</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">7.5 / 39 (19.2%)</td>
 </tr>
 <tr>
 <td>C｜独立读档 · 自主一次</td>
-<td align="right">1</td>
-<td align="right">2.5</td>
-<td align="right">3</td>
-<td align="right">6.5 / 39 (16.7%)</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2.5</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6.5 / 39 (16.7%)</td>
 </tr>
 <tr>
 <td>D｜独立读档 · 两阶段</td>
-<td align="right">3</td>
-<td align="right">4</td>
-<td align="right">2</td>
-<td align="right">9.0 / 39 (23.1%)</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">9.0 / 39 (23.1%)</td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <h4>每份材料单独打分，谁的平均表现更好？</h4>
-<p>使用者和 Astra 采用六分制，Neon 采用十分制。事实与热记忆两栏均先列 Astra，再列 Neon。比较同一位评审给各组的分数，就能看到它对回答和记忆材料的评价有何不同。</p>
+<p>使用者和 Astra 采用六分制，Neon 采用十分制。事实与热记忆两栏均先列 Astra，再列 Neon。</p>
 <div class="tab scores" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
 <thead>
 <tr>
 <th>组别与整理方式</th>
-<th align="right">使用者回答 /6</th>
-<th align="right">Astra 回答 /6</th>
-<th align="right">Neon 回答 /10</th>
-<th align="right">事实 Astra / Neon</th>
-<th align="right">热记忆 Astra / Neon</th>
+<th style="text-align:right">使用者回答 /6</th>
+<th style="text-align:right">Astra 回答 /6</th>
+<th style="text-align:right">Neon 回答 /10</th>
+<th style="text-align:right">事实 Astra / Neon</th>
+<th style="text-align:right">热记忆 Astra / Neon</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>A｜原对话 · 自主一次（现行）</strong></td>
-<td align="right"><strong>4.23</strong></td>
-<td align="right"><strong>5.73</strong></td>
-<td align="right"><strong>9.23</strong></td>
-<td align="right"><strong>5.95</strong> / 9.22</td>
-<td align="right">5.92 / 9.04</td>
+<td style="text-align:right"><strong>4.23</strong></td>
+<td style="text-align:right"><strong>5.73</strong></td>
+<td style="text-align:right"><strong>9.23</strong></td>
+<td style="text-align:right"><strong>5.95</strong> / 9.22</td>
+<td style="text-align:right">5.92 / 9.04</td>
 </tr>
 <tr>
 <td>B｜原对话 · 两阶段</td>
-<td align="right">3.69</td>
-<td align="right">5.46</td>
-<td align="right">9.08</td>
-<td align="right">5.94 / 9.14</td>
-<td align="right"><strong>6.00</strong> / 9.17</td>
+<td style="text-align:right">3.69</td>
+<td style="text-align:right">5.46</td>
+<td style="text-align:right">9.08</td>
+<td style="text-align:right">5.94 / 9.14</td>
+<td style="text-align:right"><strong>6.00</strong> / 9.17</td>
 </tr>
 <tr>
 <td>C｜独立读档 · 自主一次</td>
-<td align="right">2.77</td>
-<td align="right">5.65</td>
-<td align="right">9.15</td>
-<td align="right">5.92 / 9.14</td>
-<td align="right">5.92 / 9.17</td>
+<td style="text-align:right">2.77</td>
+<td style="text-align:right">5.65</td>
+<td style="text-align:right">9.15</td>
+<td style="text-align:right">5.92 / 9.14</td>
+<td style="text-align:right">5.92 / 9.17</td>
 </tr>
 <tr>
 <td>D｜独立读档 · 两阶段</td>
-<td align="right">4.15</td>
-<td align="right">5.69</td>
-<td align="right">9.15</td>
-<td align="right">5.92 / <strong>9.26</strong></td>
-<td align="right">5.79 / <strong>9.25</strong></td>
+<td style="text-align:right">4.15</td>
+<td style="text-align:right">5.69</td>
+<td style="text-align:right">9.15</td>
+<td style="text-align:right">5.92 / <strong>9.26</strong></td>
+<td style="text-align:right">5.79 / <strong>9.25</strong></td>
 </tr>
-</tbody></table></div>
-<p><a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#pref">查看 13 题逐题评分与首选</a>　·　<a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html#records">按场景查阅 405 份材料的评分</a></p>
-<p>把三类成绩放在一起，可以看到四个区别。</p>
+</tbody>
+</table></div>
+<p><a href="data/11-%E5%86%85%E5%AE%B9%E5%88%86%E4%B8%8E%E6%9C%80%E7%BB%88%E5%81%8F%E5%A5%BD.csv">查看 13 题逐题评分与首选</a>　·　<a href="data/13-%E5%8F%8C%E8%AF%84405%E9%A1%B9.csv">按场景查阅 405 份材料的评分</a></p>
+<p>把两张表合在一起看，四个结论非常清楚：</p>
 <ol>
-<li><strong>现行方案 A 的首选票最多，三位评审各自给出的回答均分也都排第一。</strong> A 得到 <strong>16/39</strong> 票，第二名为 9 票。三人的回答均分分别为 4.23/6、5.73/6、9.23/10。只看四组内容完全同分的 10 题，A 仍以 <strong>11.5/30</strong> 领先第二名的 8.5 票。在生活与工程 10 题中，A 获得 <strong>14/30</strong>，第二名为 6.5 票。</li>
-<li><strong>沿用原对话的两组得到更多首选。</strong> A 与 B 合计获得 <strong>23.5/39（60.3%）</strong>。使用者的 13 票中有 9 票投给这两组，工程题 <strong>6/6</strong> 都选了其中一组。</li>
-<li><strong>换了整理视角，流程的排序也跟着翻转。</strong> 沿用原对话时，自主一次整理以 <strong>16 比 7.5</strong> 领先固定两阶段。新开会话读档时，两阶段以 <strong>9 比 6.5</strong> 领先。现有数据支持把“原对话”和“自主安排”作为一个组合来看。</li>
-<li><strong>档案得分最高的助手，回答时未必最受欢迎。</strong> Neon 给独立读档两阶段（D）的事实和热记忆打了最高均分（9.26 / 9.25），实际回答时却给了 A 更高的均分和两倍的首选票（4 比 2）。档案评分看保存下来的材料，回答评分还要看助手能否在合适的时刻想起、选对，再把它用在眼前的事上。</li>
+<li><strong>现行方案 A 的首选票和三方回答均分全部排第一。</strong> 三位评审给 A 和 D 的回答均分看似接近，真到逐题二选一时，A 以 <strong>16/39 票</strong>明显拉开第二名 D（9 票）。只看四组内容完全同分的 10 题，A 仍以 <strong>11.5/30</strong> 领先第二名（8.5 票）；在生活与工程 10 题里，A 拿到 <strong>14/30</strong>，第二名为 6.5 票。</li>
+<li><strong>沿用原对话的两组明显更受欢迎。</strong> A 与 B 合计拿到 <strong>23.5/39（60.3%）</strong> 的首选票；使用者的 13 票里有 9 票投给这两组，其中 6 道工程题 <strong>6/6 全部选了沿用原对话的回答</strong>。</li>
+<li><strong>换了整理视角，流程排序会直接翻转。</strong> 沿用原对话时，自主一次整理以 <strong>16 比 7.5</strong> 领先固定两阶段；新开会话读档时，反而是两阶段以 <strong>9 比 6.5</strong> 领先。原对话与自主安排作为一个整体配合，效果才真正出来。</li>
+<li><strong>档案最工整的助手，回答时未必最好用。</strong> Neon 给独立读档两阶段（D）的事实和热记忆都打了最高均分（9.26 / 9.25），实际回答时却给了 A 更高的均分和两倍的首选票（4 比 2）。静态档案可以写得一丝不苟，可真到了开口那一刻，助手得在合适的时候挑出改变判断的那一条，再把建议和理由讲透。</li>
 </ol>
-<p>四轮结果可以连起来读。短测里，助手第一次提方案就避开了旧坑。长卷里，它能追溯一项配置为何反复改变。拿掉相关经历，新评审就少了一条具体的验收条件。最后，即使四份回答把乌龟数量都算对了，能把共用水体用回采购决策的那一份，仍然赢得了偏爱。<strong>记忆的价值，可以一直追到用户下一步要做的事。</strong></p>
+<p>这也是我们对长期助手的要求：该给建议时有自己的判断，证据不够时说清缺了什么，让对方听完就知道下一步能做什么。</p>
+<p>四轮实验合在一起，其实指向同一个评测主张：<strong>评价长期记忆系统，应该从用户下一次要做的事，一直查回当初那段记忆。</strong> 短测里，助手第一次提方案就避开了旧坑；长卷里，它能追溯一项配置为何反复改变；拿掉相关经历，助手在新一轮发版评审里就少提了一条关键验收条件；最后，即使四份回答把龟的数量都算对了，能把共用水体用回采购决策的那一份，依然赢得了使用者的首选。</p>
 <figure class="fig"><button type="button" class="open" aria-label="放大图 6　认知自主性 2x2 消融实验与三方 39 票首选分布"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 518" width="100%" role="img" aria-label="认知自主性 2x2 消融实验与三方 39 票首选分布">
 <defs>
   <style>
@@ -1444,13 +1489,13 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
     .t-num-org { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 700; fill: #b45332; }
     .t-tag { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; font-weight: 600; fill: #b45332; letter-spacing: 0.06em; }
   </style>
-  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f5-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#08695f"/>
   </marker>
-  <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f5-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45332"/>
   </marker>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <marker id="f5-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
   </marker>
 </defs>
@@ -1541,27 +1586,30 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 
 </svg></button><figcaption><span>图 6　认知自主性 2x2 消融实验与三方 39 票首选分布</span><button type="button" class="enlarge">放大查看 ↗</button></figcaption></figure>
 <hr>
-</section>
-<section id="sec-06"><h2><small>05</small>结语：一次纠正，能用多久？</h2>
+</section><section id="sec-06"><h2><small>05</small>结语：一次纠正，能用多久？</h2>
 <p>回到那条旧建议。假如明天云端节点足够快了，助手还应该坚持关闭复核吗？</p>
 <p>它应当有能力重新算这笔账。把当初的测试找出来，看看今天的等待时间变了多少，再检查一次超时时会不会丢掉本地已经找到的有效记忆。<strong>“关闭云端复核”可以过期，“别把超时当作没有结果”仍然值得保留。</strong></p>
-<p>同样的事每天都在发生。你教过助手菜谱要用克，下一次它把油也写成了 3 克。你提醒过一次超时清空的风险，后来换了一个提案，它替你把这条风险写进验收条件。我们在 ChatGPT 里问过的一句话，一个多月后又能由 Codex 找出来，帮我们核对今天为什么还在做这套系统。</p>
-<p><strong>这就是我们想让 AI 具备的长期成长能力。</strong> 今天的助手能学习昨天的教训。明天换来的更强模型，还能沿着原始材料审视今天的判断，保留经得起检验的部分，修正我们一起犯过的错。新的理解写回同一份记忆，下次打开常用的工具，合作就从这里继续。</p>
-<p>对每天跨模型、跨应用、跨项目工作的人来说，选择新模型的自由，和保留多年共同经历的自由，应该同时拥有。</p>
-<p><strong>模型会更新，应用会更替。你花半小时教会 AI 的事，下一次，我们希望由它先提醒你。</strong></p>
+<p>同样的事每天都在发生。你提醒过一次超时清空的风险，后来换了一个提案，它替你把这条风险写进验收条件；你在文件同步上踩过的暗坑，后来第一次出方案时它就主动绕开；我们在 ChatGPT 里问过的一句话，一个多月后又能由 Codex 找出来，帮我们核对今天为什么还在做这套系统。</p>
+<p><strong>这就是我们想让 AI 具备的长期成长能力。</strong> 今天的助手能学习昨天的教训。以后有了更好的推理方法、更可靠的检索工具，甚至能亲手运行过去做不了的测试，它还可以回到同一份原始材料，重新检验我们一起做过的决定。经得起检验的经验留下，错了的判断得到修正。新的理解写回同一份记忆，下次打开常用的工具，合作就从这里继续。</p>
+<p><strong>为什么不等下一代 AI 出现，再把今天的聊天记录一次导进去？</strong></p>
+<p>设想两条时间线。第一条里，助手周一接受了纠正，周二就据此追问了一个此前忽略的条件。用户回答以后，两个人又改了原计划。第二条里，周二换了窗口，助手照旧给出建议，那个问题从未被问起。到年底，两边都导出完整的聊天记录。无论将来的 AI 有多强，它也没法从第二份记录里读到用户当时根本没机会给出的回答。</p>
+<p>这就是现在开始维护状态的价值。<strong>今天记住的事，会改变明天发生的事。</strong> 日后可以重新整理已经发生的对话，只有当时接得上，才会有那一问和那一答。</p>
+<p>将来的架构也许允许 AI 在长期交互中持续调整自身权重。届时，今天由外部记忆承担的部分工作可能在内部完成。未来的 AI 会怎样学习，仍是个开放问题。今天我们已经可以为它保留两样东西。一样是一路演变到今天的认识、约定和未完的事，让它知道从哪里继续。另一样是形成这些认识时的原始对话，让它有机会回头看清自己曾经想错了什么、忽略了什么。</p>
+<p>下一次突破会来自哪家公司？也许有人做出了更强的模型，也许有人发明了全新的学习架构，或者做出了能独立完成复杂工作的 Agent。对每天跨应用、跨项目工作的人来说，选择新技术的自由，和保留多年共同经历的自由，应该同时拥有。</p>
+<p>回到开头那个问题。你花了半小时，让助手明白为什么不能把超时当成没有结果。后来，你还没开口，它就先提醒了你。再往后，如果有了能直接在你的工程环境里验证方案的新工具，我们希望它还记得当年那场争论，知道该模拟哪一种超时，在你作决定之前，就把验证结果摆到你面前。</p>
+<p><strong>我们希望，AI 时代的每一次进步，都能成为同一个 AI 的成长。</strong></p>
 <hr>
-</section>
-<section id="sec-07"><h2><small>06</small>评测方法与适用范围</h2>
+</section><section id="sec-07"><h2><small>06</small>评测方法与适用范围</h2>
 <ol>
 <li><strong>速度和成本随任务变化。</strong> 本次长卷中，默认方案的质量得分、P90 和参考总费优于原生同步召回组，后者的中位耗时更短。短测中 Mem0 的参考费用为 0.36 美元（未含向量），Memory Core 为 0.42 美元。对于大量短小、相互独立的会话，单次处理成本值得单独衡量。</li>
 <li><strong>模型也会出错。</strong> 亲历模型仍可能漏记称呼、误认对象，或过早把一次经历当作长期约定。用户可以直接编辑常驻记忆，模型可以核对原话、撤回错误归组、修订事实和受影响的结论。系统会检查并发修改，保留纠正的来由。</li>
 <li><strong>数据与隐私边界。</strong> 存储与控制面完全自托管在用户掌控的环境；选用云端模型推理时，完成当前任务所需的上下文仍会发送至用户自选的模型服务商。</li>
 <li><strong>产品与架构对照。</strong> 文中与 ChatGPT、Claude、Gemini、Letta MemFS 和 MemoryRouter 的比较基于对应公开文档的功能与设计；外部问答实测覆盖原生 Hindsight <code>1.2.1</code> 与 Mem0。定制后端沿用了 Hindsight 的部分上游实现，存储、索引与混合检索能力基于上游底座。安装目录外自定义 Python 客户端验证覆盖主动检索与自动召回，原地升级两份包同属 <code>1.1.4</code>；七端实际能力依各宿主提供的生命周期接口而定。</li>
 <li><strong>外部对照口径。</strong> 三方短测于 2026-12-09 在同一 Hermes 环境独立空库完成并锁分；50 天长周期实战卷采用 2026-12-12 统一 v2 冻结细则四路盲评（GPT-6.2 Sol Medium 作答、GPT-6.2 Astra High 盲评），共用同一 7,056 条真实背景库固定快照（经防泄漏探针验证，50 天指测试语料跨度，未对背景库逐日截断），相同嵌入（<code>qwen3-embedding:4b</code>）与重排（<code>hs-rerank-1</code>），原生组关闭宿主内置热记忆，比较的是整套配置；耗时按同一出站抓包时间窗口统一核算，费用按同一公开参考费率折算（实际运行于订阅制）。原生默认组有超时续接和少量上游重试，计入相应耗时与调用次数。原生同步组首批按同一操作标识接续，没有重复提交。</li>
-<li><strong>消融与偏好口径。</strong> 13 题 <code>2×2</code> 实验采用固定对话回放，原对话与读档条件同时改变输入呈现与整理视角；未学习对照仅缺少本批经历、仍可查初始库。偏好评阅沿用主试 52 份回答，405 份材料（58 回答 + 291 事实 + 56 热记忆）含深度长谈场景的复测，均分按主试 52 回答、246 事实、48 热记忆统计（回答逐题等权，事实与热记忆先场景内平均再三场景等权）。使用者即本项目开发者，评阅时同样打乱顺序并隐藏组别，其最终评分与首选逐题列在<a href="Memory-Core-%E8%AF%84%E6%B5%8B%E8%AF%81%E6%8D%AE%E9%99%84%E5%BD%95.html">评测证据附录</a>。Astra 的六分制量表参考了使用者的评语。各项子集统计相互重叠，个人偏好仅代表该批材料与该位真实使用者。四组每种组合在每个场景各整理一次，39 票来自同一批 13 题。该结果描述本批材料中的偏好，无法单独分离自主性对速度、成本和质量的因果贡献。</li>
+<li><strong>消融与偏好口径。</strong> 13 题 <code>2×2</code> 实验采用固定对话回放，原对话与读档条件同时改变输入呈现与整理视角；未学习对照仅缺少本批经历、仍可查初始库。偏好评阅沿用主试 52 份回答，405 份材料（58 回答 + 291 事实 + 56 热记忆）含深度长谈场景的复测，均分按主试 52 回答、246 事实、48 热记忆统计（回答逐题等权，事实与热记忆先场景内平均再三场景等权）。使用者即本项目开发者，评阅时同样打乱顺序并隐藏组别，其最终评分与首选逐题列在<a href="Memory-Core-评测证据附录.html">评测证据附录</a>。Astra 的六分制量表参考了使用者的评语。首选票反映评审对表达、实用性与判断可信度的综合取舍，未拆分计分。各项子集统计相互重叠，个人偏好仅代表该批材料与该位真实使用者。四组每种组合在每个场景各整理一次，39 票来自同一批 13 题。该结果描述本批材料中的偏好，无法单独分离自主性对速度、成本和质量的因果贡献。</li>
 </ol>
 </section></article>
-<div class="mc-end"><div class="mc-name">Memory Core</div><div class="mc-motto">模型会更新，应用会更替。我们不必重来。</div><div class="mc-links"><a href="https://memcore.space/">官方网站</a><a href="https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej"><strong>购买 Memory Core</strong></a><a href="https://github.com/Memory-Core/Memory-Core">GitHub</a><a href="评测档案.html">评测档案</a><a href="https://www.youtube.com/@MemoryCoreAI">YouTube</a><a href="https://x.com/MemoryCoreAI">X</a></div><div class="mc-contact"><span>商务与技术支持</span><a href="mailto:memcore.support@gmail.com">memcore.support@gmail.com</a></div></div>
+<div class="mc-end"><div class="mc-name">Memory Core</div><div class="mc-motto">公司会更替，架构会演进。我们不必从头认识彼此。</div><div class="mc-links"><a href="创始人自述.html">创始人自述</a><a href="https://memcore.space/">官方网站</a><a href="https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej"><strong>购买 Memory Core</strong></a><a href="https://github.com/Memory-Core/Memory-Core">GitHub</a><a href="评测档案.html">评测档案</a><a href="https://www.youtube.com/@MemoryCoreAI">YouTube</a><a href="https://x.com/MemoryCoreAI">X</a></div><div class="mc-contact"><span>商务与技术支持</span><a href="mailto:memcore.support@gmail.com">memcore.support@gmail.com</a></div></div>
 
 <footer><a href="技术正文.md">Markdown 原稿 ↗</a><a href="Memory-Core-评测证据附录.html">评测证据附录 ↗</a><a href="#top">回到顶部 ↑</a></footer>
 </main></div>
