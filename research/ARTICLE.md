@@ -441,6 +441,6 @@ People who work across models, applications and projects every day should have b
 
 Self-authored memory. Beyond platforms.
 
-[Website](https://memcore.space/) · [GitHub](https://github.com/Memory-Core/Memory-Core) · [Evaluation archive (ZIP)](https://github.com/Memory-Core/Memory-Core/raw/refs/heads/main/research/Memory-Core-Research-EN-ZH.zip) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
+[Website](https://memcore.space/) · **[Buy Memory Core](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)** · [GitHub](https://github.com/Memory-Core/Memory-Core) · [Evaluation archive (ZIP)](https://github.com/Memory-Core/Memory-Core/raw/refs/heads/main/research/Memory-Core-Research-EN-ZH.zip) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
 
 Support　[memcore.support@gmail.com](mailto:memcore.support@gmail.com)

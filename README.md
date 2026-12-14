@@ -2,6 +2,8 @@
 
 ![MemCore technical banner](assets/memcore-technical-banner.png)
 
+[![Buy Memory Core · 立即购买](assets/buy-memory-core.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
+
 [Website](https://memcore.space/) · [GitHub](https://github.com/Memory-Core/Memory-Core) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
 
 **Self-authored memory. Beyond platforms.**
