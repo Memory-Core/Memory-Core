@@ -1,46 +1,90 @@
-# Memory Core
+**English** · [简体中文](README.zh-CN.md)　　[Website](https://memcore.space/en/) · [Research](research/ARTICLE.md) · [Founder’s story](research/FOUNDER.md) · [Evidence](research/EVIDENCE.md)
 
-**English** · [简体中文](README.zh-CN.md)　|　[Research](research/ARTICLE.md) · [Founder’s story](research/FOUNDER.md) · [Evidence](research/EVIDENCE.md)
+<p align="center"><img src="assets/memcore-technical-banner.png" width="528" alt="Memory Core · Building the most autonomous memory system of the Transformer era"></p>
 
-![Memory Core](assets/memcore-technical-banner.png)
+# Give your AI a memory of its own
 
-**Self-authored memory. Beyond platforms.**
+**Written by your AI. Owned by you.** Memory Core is long-term memory software that runs on your own computer. Your assistant can remember what you’ve been through together, her own decisions and mistakes, and what she learned from them.
 
-Tell your assistant in chat that Friday is for final checks and the release has moved to Saturday. Open your coding tool. Can it keep Friday’s checks on the calendar, explain the change and use the right date in the announcement?
+Switch conversations, apps or accounts. Connect to the same role and pick up where you left off.
 
-Memory Core gives the same assistant a memory it can maintain across apps, models and agent frameworks. You decide where that memory lives, who can use it and how it’s managed.
+### $9.90 USD · Early-bird price · Pay once, no software subscription
 
-[![Buy Memory Core · 立即购买](assets/buy-memory-core.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
+[**Buy Memory Core ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[System requirements](https://memcore.space/en/#docs)　·　[License and delivery](https://memcore.space/en/#pricing)
 
-[Website](https://memcore.space/) · [GitHub](https://github.com/Memory-Core/Memory-Core) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
+Windows x64 · V1 perpetual license for one user · Personal, noncommercial use · Up to two devices active at once<br>
+Unlimited clients, AI accounts, models and roles. Public V1 updates are included. Third-party AI fees are separate.
 
-## What carries over
+> You shouldn’t have to rent your own past every month.
 
-- **The original exchange.** Revisit a decision, see who said what and find the evidence behind a later conclusion.
-- **The assistant’s own lessons.** The model that took part can record a mistake, revise a judgment and leave itself a reminder for the next conversation.
-- **Corrections across apps.** When a fact changes, the backend finds the conclusions that cite it and returns them to the assistant for review. Version checks protect newer edits.
-- **Names and identities.** Link aliases across old and new memories, correct a single mistaken match and undo a link. Each role has its own store and permissions.
-- **Room to extend.** Connect your own client to the same role. The supplied adapters cover Codex, Claude Code, Hermes, Antigravity, DeepSeek Harness, Gemini App and Gemini Web CLI.
+## One memory, six apps
+
+**20-second live demo · English captions**　[Watch on the website](https://memcore.space/en/#demo)
+
+https://github.com/user-attachments/assets/a58a35d7-5b49-4854-b6f4-9cfc92ee3b7f
+
+In Codex, you make dinner plans and agree to avoid late nights. In Claude Code, a passing mention of dinner brings back the steak dinner. In DeepSeek Harness, you change your mind. Tonight it’s chicken soup at home.
+
+**Dinner changed. Does the promise about late nights still stand?** Hermes checks the original conversation. When a last-minute feature comes up in Antigravity, your assistant remembers the promise and factors it into the plan. Finally, in a fresh Gemini App chat, she still remembers a health detail you mentioned earlier.
+
+## What does better memory look like?
+
+| Conversations spanning 50 days | Known pitfalls avoided on the first try | Lower estimated cost on the long test |
+| :---: | :---: | :---: |
+| **92 / 96** | **5 / 5** | **61.4%** |
+| Stock Hindsight with synchronous recall scored 79 / 96 | Short test with empty stores, no extra reminder | USD 8.95 to 3.45 at the same API rates |
+
+Across 24 questions, Memory Core recorded **10 wins, 14 ties and 0 losses** against stock Hindsight with synchronous first-turn recall. The 50 days refer to the span of the conversations.
+
+Two further evaluations asked whether experience changes the next answer and which answer someone would actually use.
+
+- **What disappears when we withhold the experience?** On the four questions that depended most on it, the control scored **0/16**. All four configurations with the experience scored **16/16**.
+- **When everyone gets the facts right, which answer helps?** All four answers counted 12 turtles correctly. Only our current design applied the fact that four compartments shared one water system to the user’s purchase of filter accessories. Across 13 questions, the developer and two AI reviewers gave the current design **16 of 39 first-choice votes**, the most of any group. It also earned the highest mean answer rating from each reviewer.
+
+[Four evaluations and methods](research/ARTICLE.md) · [Evidence guide](research/EVIDENCE.md) · [Answers and scores](research/Memory-Core-评测证据附录.md) · [Data](research/data/) · [Checksums](research/SHA256.txt)
+
+**[Download the bilingual articles and interactive evaluation pack](research/Memory-Core-Research-EN-ZH.zip?raw=1)**. Extract the ZIP and open `en.html` or `founder.html`. Answers, reviewer notes and recorded excerpts retain the Chinese used for evaluation.
+
+## Your memories belong to you
+
+Your memory store runs in an environment you control. You decide who has access, which roles have separate memories and how to organize, back up and move them. Connect another app to the same role and future updates carry across.
+
+We don’t host or collect your conversations. If you use cloud AI, your chosen provider processes the prompts and context you send it. Initial activation and periodic license checks require internet access. Even if your license ends, you can still read, search and export your memories. [Read the privacy policy](https://memcore.space/legal/03-privacy.html)
+
+## Your AI has a past of her own
+
+In an earlier proposal, your assistant treated a timeout as an empty result. You spent half an hour explaining how that could wipe out existing data. Now it’s a different project and a different tool. Will she put that risk in the acceptance criteria before you remind her?
+
+That’s why we want an AI to remember its own experience.
+
+- **Go back to the original words.** The model that took part in the conversation writes facts and observations. It can preserve an experience today and decide later when to bring it up.
+- **Reconsider a judgment.** When a fact changes, the system finds conclusions that cite it and returns them to the assistant for review. Version checks protect newer edits made in another app.
+- **Recognize a familiar name and correct a single mix-up.** Linking aliases covers past and future memories. If two people share a name, the assistant can correct one mention or undo a link.
 
 ![How user control and model judgment work together](research/charts/en-1.svg)
 
-[Read the technical article](research/ARTICLE.md) · [Why I built Memory Core](research/FOUNDER.md) · [中文技术全文](research/技术正文.md) · [创始人自述](research/创始人自述.md)
+[Building the most autonomous memory system of the Transformer era](research/ARTICLE.md) · [中文技术全文](research/技术正文.md)
 
-## Four evaluations
+## Connect the AI you already use
 
-| Question | Result |
-| --- | --- |
-| Does the lesson shape the first proposal? | Memory Core avoided all **5/5** previously encountered pitfalls on the first attempt in the short test. |
-| Can it follow decisions across 50 days of conversations? | **92/96 vs. 79/96** for stock Hindsight with synchronous first-turn recall. Across 24 questions, 10 wins, 14 ties and 0 losses. |
-| What changes when prior experience is withheld? | On the four questions most dependent on those experiences, the control scored **0/16**. All four configurations with the experience scored **16/16**. |
-| Which answer would reviewers use? | The current design earned **16 of 39** first-choice votes and the highest mean answer rating from each of three reviewers on the same 13 questions. |
+**Seven adapters included.** Codex, Claude Code, Hermes, Antigravity, DeepSeek Harness, Gemini App and Gemini Web CLI. [Check support for each client](https://memcore.space/en/#connections)
 
-[Evidence guide](research/EVIDENCE.md) · [Worked examples](research/Memory-Core-评测证据附录.md) · [Data tables](research/data/) · [SHA-256](research/SHA256.txt)
+**Other web chats.** Use the included template, then import on demand or schedule a daily sync. You can also bring in past chat exports from ChatGPT, Claude, DeepSeek and Gemini in batches. For personal, noncommercial use, you can modify the supplied adapters or build your own through the public interfaces.
 
-**[Download the bilingual reading and evaluation pack](research/Memory-Core-Research-EN-ZH.zip?raw=1)**. Extract the ZIP and open `en.html` or `founder.html`. The answers, reviewer notes and recorded excerpts retain the Chinese used for evaluation.
+### Getting started
 
-## Purchase and support
+[![Buy Memory Core · 立即购买](assets/buy-memory-core.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
 
-[Buy Memory Core on Creem](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej) for local, single-user, personal noncommercial use. A one-time purchase includes publicly released updates in the V1 series. Follow the purchase instructions for software delivery. The ZIP above contains the articles and evaluation materials.
+1. [Buy through Creem](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej) to receive the Windows x64 installer download link and your license key. Applicable taxes are calculated at checkout.
+2. Set up Docker for a local memory store or connect to a compatible service you already run. The installer includes its own Python runtime.
+3. Run the installer, create your first role, select your apps and authorize them. When you add another app, select that same role.
 
-[Website](https://memcore.space/) · [memcore.support@gmail.com](mailto:memcore.support@gmail.com)
+This public repository contains the articles, demos and evaluation materials. The software installer is delivered separately after purchase.
+
+[Setup guide](https://memcore.space/en/#docs) · [Software license](https://memcore.space/legal/01-license.html) · [FAQ](https://memcore.space/en/#faqList) · [Contact support](mailto:memcore.support@gmail.com)
+
+---
+
+**Companies change. Architectures evolve. We don’t have to get to know each other all over again.**
+
+[Why I built Memory Core](research/FOUNDER.md) · [创始人自述](research/创始人自述.md) · [Website](https://memcore.space/en/) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)

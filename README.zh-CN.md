@@ -1,46 +1,90 @@
-# Memory Core
+[English](README.md) · **简体中文**　　[官网](https://memcore.space/zh-CN/) · [技术全文](research/技术正文.md) · [创始人自述](research/创始人自述.md) · [评测证据](research/Memory-Core-评测证据附录.md)
 
-[English](README.md) · **简体中文**　|　[技术全文](research/技术正文.md) · [创始人自述](research/创始人自述.md) · [评测证据](research/Memory-Core-评测证据附录.md)
+<p align="center"><img src="assets/memcore-technical-banner.png" width="528" alt="Memory Core · Building the most autonomous memory system of the Transformer era"></p>
 
-![Memory Core](assets/memcore-technical-banner.png)
+# 让 AI 拥有属于自己的记忆
 
-**公司会更替，架构会演进。我们不必从头认识彼此。**
+**AI 自主书写，你永久掌握。** Memory Core 是一套运行在你自己电脑上的 AI 长期记忆软件。她能记住你们共同经历的事，也能记住自己做过的判断、犯过的错和学到的教训。
 
-你在聊天里说，这周改到周六发版，周五照常检查。等你打开编程工具，助手还能保留周五的检查，讲清改期的缘由，再用新日期写出发布预告吗？
+无论更换对话、应用还是账号，只要接入同一个角色，你们就能从上次离开的地方继续。
 
-Memory Core 让同一个 AI 在不同应用、模型和 Agent 框架里延续自己的记忆。你决定把记忆存在哪里、向谁开放、按什么规则整理。
+### $9.90 USD · 国际早鸟价 · 一次买断，无软件订阅费
+
+[**立即购买 Memory Core ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[查看安装要求](https://memcore.space/zh-CN/#docs)　·　[许可与交付](https://memcore.space/zh-CN/#pricing)
+
+Windows x64 · V1 单人永久许可，仅限个人非商业使用 · 最多同时激活两台设备<br>
+不限客户端、AI 账号、模型和角色数量。含 V1 系列后续公开更新，第三方 AI 服务费用另计。
+
+> 你不应该每个月都要花钱，租回自己的过去。
+
+## 一份记忆，六个应用接力
+
+**20 秒实机录屏 · 中文字幕**　[在官网观看](https://memcore.space/zh-CN/#demo)
+
+https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
+
+你在 Codex 里约好了晚餐，也说好这周不熬夜。到了 Claude Code，只说“那顿大餐”，她就想起了寿喜烧。你又在 DeepSeek Harness 里改了主意，今晚吃椰子鸡。
+
+**晚餐改了，不熬夜的约定还算数吗？** Hermes 翻回原话核对，Antigravity 在讨论临时加功能时，主动把这条约定考虑了进去。最后，在 Gemini App 的全新对话里，她还记得你之前提过的身体状况。
+
+## 记得更好，究竟好在哪里？
+
+| 50 天跨度记忆评测 | 首次提案主动避坑 | 长卷参考费用降幅 |
+| :---: | :---: | :---: |
+| **92 / 96** | **5 / 5** | **61.4%** |
+| 原生 Hindsight 同步召回组 79 / 96 | 空库短测，用户无需再次提醒 | 同一费率估算，8.95 美元降至 3.45 美元 |
+
+长卷逐题对照，Memory Core 对原生 Hindsight 首轮同步召回组 **10 胜、14 平、0 负**。50 天指测试对话跨越的时间。
+
+另外两轮评测问的是，过去的经历有没有改变下一次回答，人又愿不愿意用这份回答？
+
+- **拿掉经历，答案会少什么？** 在最依赖这批经历的四道题上，未学习对照得了 **0/16**，四种整理方式都得了 **16/16**。
+- **要点都答对了，哪份最有用？** 四份回答都数对了 12 只龟。只有现行方案提醒使用者，买过滤配件时，四个隔区要按共用的水体来算。项目开发者与两位 AI 评审在 13 题中合计投出 39 票，现行方案以 **16 票**获首选第一，三位评审各自给出的回答均分也都排第一。
+
+[四轮实验与方法](research/技术正文.md) · [逐题看原答与评分](research/Memory-Core-评测证据附录.md) · [数据表](research/data/) · [校验清单](research/SHA256.txt)
+
+**[下载中英文文章与交互评测包](research/Memory-Core-Research-EN-ZH.zip?raw=1)**。解压后打开 `index.html` 或 `创始人自述.html`。答卷、评语和实录节选保留评阅时的中文。
+
+## 你的记忆，应该属于你
+
+记忆库放在你掌控的环境中。你决定谁能访问，哪些角色各自保有独立的记忆，以及怎样整理、备份和迁移。把新应用接到同一个角色，之后的更新就能在不同入口继续使用。
+
+我们不托管或收集你的聊天内容。使用云端 AI 时，你选择的服务商仍会处理发送给它的提示词和相关上下文。首次激活和定期许可校验需要联网。即使许可结束，你仍能读取、搜索和导出自己的记忆。[查看隐私说明](https://memcore.space/legal/03-privacy.html)
+
+## 你的 AI，也应该拥有自己的过去
+
+上次写方案时，她把“请求超时”当成了“没有结果”。你花了半小时解释为什么这可能清空已有数据。下一次评审，换了项目，换了工具，她能不能在你提醒之前，先把这个风险写进验收条件？
+
+这是我们想让 AI 记住自己的原因。
+
+- **回到原话。** 亲历对话的模型自主整理事实和观察。把事情记下来，与决定今天需要想起什么，分开处理。
+- **修正判断。** 一条事实改了，系统会找出引用它的结论，交还助手逐条复核。版本检查保护其他应用刚做的修改。
+- **认得出同一个人，也能改正一次误认。** 别名归组对过去和将来的记忆一起生效。同名异人可以只改其中一条，归组也可以撤销。
+
+![Memory Core 的双重自主架构与三层读取路径](research/charts/fig1_dual_autonomy_architecture.svg)
+
+[技术全文 · 构建 Transformer 架构下最自主的记忆系统](research/技术正文.md) · [English research](research/ARTICLE.md)
+
+## 把你正在用的 AI 接进来
+
+**内置七种适配器**　Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App 和 Gemini Web CLI。[查看各端支持范围](https://memcore.space/zh-CN/#connections)
+
+**其他网页聊天**　用随附模板整理后，按需导入或每天自动同步。以前从 ChatGPT、Claude、DeepSeek 和 Gemini 导出的对话，也能分批迁入。个人非商业使用可以修改随附适配器，或通过开放接口接入新应用。
+
+### 购买后怎样开始？
 
 [![Buy Memory Core · 立即购买](assets/buy-memory-core.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
 
-[官方网站](https://memcore.space/) · [GitHub](https://github.com/Memory-Core/Memory-Core) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
+1. [通过 Creem 购买](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)，获取 Windows x64 安装包下载链接和许可密钥。适用税费以结账页为准。
+2. 在本机运行记忆库请先准备 Docker，也可以连接已有的兼容服务。安装向导自带 Python 运行环境。
+3. 运行安装向导，创建第一个角色，勾选常用应用并按提示授权。以后再接新应用时，选回同一个角色即可。
 
-## 换了工具，什么能跟着你走？
+这个公开仓库提供文章、演示和评测资料。软件安装包由购买流程单独交付。
 
-- **当时的原话。** 从一项决定追到依据，核对当时是谁说了什么，后来的结论又是怎样形成的。
-- **助手自己学到的教训。** 亲历对话的模型可以记录错误、重审判断，给下次开口前的自己留一句提醒。
-- **对旧判断的修正。** 更正事实时，后端找出引用它的结论，逐条交还助手复核。多个应用同时写入时，版本检查会保护较新的修改。
-- **对同一个人的认识。** 确认别名后，一次归组就能查到历史和未来的记录。认错一个人，可以单独纠正，也可以撤销归组。每个角色都有独立的记忆库和权限。
-- **继续扩展的自由。** 你可以自己接入新的客户端。随附的适配器覆盖 Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App 和 Gemini Web CLI。
+[安装指南](https://memcore.space/zh-CN/#docs) · [软件许可](https://memcore.space/legal/01-license.html) · [常见问题](https://memcore.space/zh-CN/#faqList) · [联系支持](mailto:memcore.support@gmail.com)
 
-![用户自主与模型自主如何协作](research/charts/fig1_dual_autonomy_architecture.svg)
+---
 
-[技术全文](research/技术正文.md) · [我为什么要做 Memory Core](research/创始人自述.md) · [Research in English](research/ARTICLE.md) · [Founder’s story](research/FOUNDER.md)
+**公司会更替，架构会演进。我们不必从头认识彼此。**
 
-## 四轮实测
-
-| 问题 | 结果 |
-| --- | --- |
-| 学到的教训，第一次提方案就能用上吗？ | 空库短测中，Memory Core 首次提案主动避开 **5/5** 个旧坑。 |
-| 横跨 50 天的对话，还能理清决定的来龙去脉吗？ | Memory Core **92/96**，原生 Hindsight 首轮同步召回组 **79/96**。逐题比较为 10 胜、14 平、0 负。 |
-| 拿掉那段经历，回答会少什么？ | 最依赖本批经历的四道题中，未学习对照 **0/16**，拥有这段经历的四组均为 **16/16**。 |
-| 真要拿来用，评审更愿意选哪一份？ | 三位评审对同一批 13 题投出 39 票，现行方案获 **16 票**，三位评审各自给出的回答均分也都排第一。 |
-
-[评测证据附录](research/Memory-Core-评测证据附录.md) · [评测方法与数据字典](research/评测方法与数据字典.md) · [逐题数据](research/data/) · [文件校验清单](research/SHA256.txt)
-
-**[下载中英文文章与交互评测包](research/Memory-Core-Research-EN-ZH.zip?raw=1)**。解压后打开 `index.html` 或 `创始人自述.html`。原答、评语和实录节选保留评阅时的中文。
-
-## 购买与支持
-
-[通过 Creem 购买 Memory Core](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)，本地版为个人非商业单人买断许可，包含同系列 V1 后续公开更新。软件按购买流程交付，以上 ZIP 仅含文章和评测资料。
-
-[官方网站](https://memcore.space/) · [memcore.support@gmail.com](mailto:memcore.support@gmail.com)
+[我为什么要做 Memory Core](research/创始人自述.md) · [Founder’s story](research/FOUNDER.md) · [官网](https://memcore.space/zh-CN/) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
