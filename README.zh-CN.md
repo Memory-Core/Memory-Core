@@ -1,4 +1,4 @@
-[English](README.md) · **简体中文**　　[官网](https://memcore.space/zh-CN/) · [技术全文](research/技术正文.md) · [创始人自述](research/创始人自述.md) · [评测证据](research/Memory-Core-评测证据附录.md)
+[English](README.md) · **简体中文**　　[官网](https://memcore.space/zh-CN/) · [适配器源码](adapters/README.zh-CN.md) · [技术全文](research/技术正文.md) · [创始人自述](research/创始人自述.md) · [评测证据](research/Memory-Core-评测证据附录.md)
 
 <p align="center"><img src="assets/memcore-technical-banner.png" width="528" alt="Memory Core · Building the most autonomous memory system of the Transformer era"></p>
 
@@ -69,17 +69,23 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 **内置七种适配器**　Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App 和 Gemini Web CLI。[查看各端支持范围](https://memcore.space/zh-CN/#connections)
 
-**其他网页聊天**　用随附模板整理后，按需导入或每天自动同步。以前从 ChatGPT、Claude、DeepSeek 和 Gemini 导出的对话，也能分批迁入。个人非商业使用可以修改随附适配器，或通过开放接口接入新应用。
+**其他网页聊天**　用随附模板整理后，按需导入或每天自动同步。以前从 ChatGPT、Claude、DeepSeek 和 Gemini 导出的对话，也能分批迁入。
+
+### 想接第八个客户端？
+
+你可以直接看 [Codex 怎样接收新消息](adapters/codex/hook.py)，或 [Claude Code 怎样追溯会话分支](adapters/claude-code/native_session.py)。也可以先跑[离线示例](developer/README.zh-CN.md)，试试把发版日从周五改到周六后，助手还能不能记得周五照常检查。示例使用虚构数据，无需购买或登录。
+
+[七端适配器源码](adapters/README.zh-CN.md) · [接入新客户端](developer/README.zh-CN.md) · [社区适配器](adapters/community/README.md) · [反馈兼容问题](https://github.com/Memory-Core/Memory-Core/issues/new?template=adapter-bug.md) · [贡献指南](CONTRIBUTING.md)
 
 ### 购买后怎样开始？
 
 [![Buy Memory Core · 立即购买](assets/buy-memory-core.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
 
-1. [通过 Creem 购买](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)，获取 Windows x64 安装包下载链接和许可密钥。适用税费以结账页为准。
+1. [通过 Creem 购买 · 国际早鸟价 $9.90 USD](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)，获取 Windows x64 安装包下载链接和许可密钥。适用税费以结账页为准。
 2. 在本机运行记忆库请先准备 Docker，也可以连接已有的兼容服务。安装向导自带 Python 运行环境。
 3. 运行安装向导，创建第一个角色，勾选常用应用并按提示授权。以后再接新应用时，选回同一个角色即可。
 
-这个公开仓库提供文章、演示和评测资料。软件安装包由购买流程单独交付。
+这里公开的自研适配代码和开发工具采用 [Apache-2.0](adapters/LICENSE)，[第三方代码](adapters/THIRD_PARTY.md)保留原许可。完整软件含商业核心，购买后单独交付。个人版允许在个人非商业使用范围内修改随附适配器。[查看公开范围](adapters/SCOPE.md)
 
 [安装指南](https://memcore.space/zh-CN/#docs) · [软件许可](https://memcore.space/legal/01-license.html) · [常见问题](https://memcore.space/zh-CN/#faqList) · [联系支持](mailto:memcore.support@gmail.com)
 

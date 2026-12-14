@@ -1,0 +1,7 @@
+name: memory-control
+version: "0.1.0"
+description: "Load bridge for the memory-control chain: injects SELF_NOTE.md/CURRENT_STATE.md on first turn, after committed compaction, or when they change, and consumes the one-shot post-compression 'awake' notice. No-op unless memory_control.enabled is set. Content (Skill and notes) is authored separately; this plugin only loads it."
+author: "NousResearch (Hermes plugin)"
+provides_hooks:
+  - pre_llm_call
+  - post_compaction

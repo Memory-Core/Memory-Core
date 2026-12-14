@@ -1,0 +1,28 @@
+# Memory Core client adapters
+
+[简体中文](README.zh-CN.md) · [Developer guide](../developer/README.md) · [Interface](../developer/ADAPTER_SPEC.md) · [Contribute](../CONTRIBUTING.md)
+
+Choose a client to trace a callback or fix an integration. For a new client, start with the [minimal adapter](../developer/template/adapter.py). Feed a fictional memory into the context before an answer, then connect your client's actual event.
+
+| Client | Source available here | Start here |
+|---|---|---|
+| [Codex](codex/README.md) | MCP, native events, notifications, rollout branches and usage samples | [entry.py](codex/entry.py) |
+| [Claude Code](claude-code/README.md) | Tool events, transcript branches, compaction callbacks and status line | [entry.py](claude-code/entry.py) |
+| [DeepSeek Harness](dsh/README.md) | Cordis registration, original messages, tool routing and compression callbacks | [plugin.mjs](dsh/plugin.mjs) |
+| [Antigravity](antigravity/README.md) | Journal reads, desktop context, native tool events, ACP messages and delivery UI | [antigravity_host.py](antigravity/antigravity_host.py) |
+| [Hermes](hermes/README.md) | Provider registration, session callbacks, host changes, configuration and launch | [provider/host_events.py](hermes/provider/host_events.py) |
+| [Gemini App](gemini-app/README.md) | Container deployment, frames, role binding and service discovery | [transport.py](gemini-app/transport.py) |
+| [Gemini Web CLI](gemini-web-cli/README.md) | Local service, browser session, source capture, CLI and callbacks | [bridge/features/native_review.py](gemini-web-cli/bridge/features/native_review.py) |
+
+## Try it offline
+
+From the repository root, use Python 3.11 or later. Install Node.js 20 or later for the DeepSeek Harness test.
+
+```sh
+python -IB developer/template/adapter.py --mode auto "When do we release?"
+python -IB developer/tests/check.py
+```
+
+Offline examples use fictional data and require no purchase or account. Full operation needs the host application, the matching commercial Memory Core runtime and product resources. See [scope](SCOPE.md), [file map](FILES.csv) and [third-party notices](THIRD_PARTY.md). Original adapter code is available under [Apache-2.0](LICENSE). Third-party code keeps its respective license.
+
+[Community clients](community/README.md) · [AI handoff](../developer/AI_HANDOFF.md)

@@ -1,4 +1,4 @@
-**English** · [简体中文](README.zh-CN.md)　　[Website](https://memcore.space/en/) · [Research](research/ARTICLE.md) · [Founder’s story](research/FOUNDER.md) · [Evidence](research/EVIDENCE.md)
+**English** · [简体中文](README.zh-CN.md)　　[Website](https://memcore.space/en/) · [Adapter source](adapters/README.md) · [Research](research/ARTICLE.md) · [Founder’s story](research/FOUNDER.md) · [Evidence](research/EVIDENCE.md)
 
 <p align="center"><img src="assets/memcore-technical-banner.png" width="528" alt="Memory Core · Building the most autonomous memory system of the Transformer era"></p>
 
@@ -69,17 +69,23 @@ That’s why we want an AI to remember its own experience.
 
 **Seven adapters included.** Codex, Claude Code, Hermes, Antigravity, DeepSeek Harness, Gemini App and Gemini Web CLI. [Check support for each client](https://memcore.space/en/#connections)
 
-**Other web chats.** Use the included template, then import on demand or schedule a daily sync. You can also bring in past chat exports from ChatGPT, Claude, DeepSeek and Gemini in batches. For personal, noncommercial use, you can modify the supplied adapters or build your own through the public interfaces.
+**Other web chats.** Use the included template, then import on demand or schedule a daily sync. You can also bring in past chat exports from ChatGPT, Claude, DeepSeek and Gemini in batches.
+
+### Want to connect another app?
+
+See how [Codex handles a new message](adapters/codex/hook.py) or how [Claude Code follows a conversation branch](adapters/claude-code/native_session.py). Or try the [offline example](developer/README.md). If the release moves to Saturday, does your assistant remember that Friday’s checks are still on? The example uses fictional data and requires no purchase or sign-in.
+
+[Browse all seven adapters](adapters/README.md) · [Connect a client](developer/README.md) · [Community adapters](adapters/community/README.md) · [Report a compatibility issue](https://github.com/Memory-Core/Memory-Core/issues/new?template=adapter-bug.md) · [Contribute](CONTRIBUTING.md)
 
 ### Getting started
 
 [![Buy Memory Core · 立即购买](assets/buy-memory-core.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
 
-1. [Buy through Creem](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej) to receive the Windows x64 installer download link and your license key. Applicable taxes are calculated at checkout.
+1. [Buy through Creem · $9.90 USD early-bird price](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej) to receive the Windows x64 installer download link and your license key. Applicable taxes are calculated at checkout.
 2. Set up Docker for a local memory store or connect to a compatible service you already run. The installer includes its own Python runtime.
 3. Run the installer, create your first role, select your apps and authorize them. When you add another app, select that same role.
 
-This public repository contains the articles, demos and evaluation materials. The software installer is delivered separately after purchase.
+Our original adapter code and developer tools here are available under [Apache-2.0](adapters/LICENSE). [Third-party code](adapters/THIRD_PARTY.md) retains its original licenses. The full software, including the commercial core, is delivered separately after purchase. The personal license lets you modify the bundled adapters for personal, noncommercial use. [See what’s included](adapters/SCOPE.md)
 
 [Setup guide](https://memcore.space/en/#docs) · [Software license](https://memcore.space/legal/01-license.html) · [FAQ](https://memcore.space/en/#faqList) · [Contact support](mailto:memcore.support@gmail.com)
 

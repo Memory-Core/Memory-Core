@@ -1,0 +1,5 @@
+{
+  "id": "antigravity",
+  "label": "Antigravity Desktop",
+  "default_host": "~/.gemini/config"
+}

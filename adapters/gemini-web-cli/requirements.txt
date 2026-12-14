@@ -1,0 +1,10 @@
+annotated-doc==0.0.7
+fastapi==0.165.0
+markdown-it-py==4.3.0
+mdurl==0.1.2
+opentelemetry-api==1.45.2
+prompt-toolkit==3.0.53
+pygments==2.21.0
+rich==15.0.0
+wcwidth==0.9.5
+websockets==17.4

@@ -1,0 +1,24 @@
+name: Adapter checks
+on:
+  pull_request:
+    paths:
+      - 'adapters/**'
+      - 'developer/**'
+      - '.github/workflows/adapter-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check runtime versions
+        run: |
+          python3 -IB -c "import sys; assert sys.version_info >= (3, 11)"
+          node -e "if (Number(process.versions.node.split('.')[0]) < 20) process.exit(1)"
+      - name: Exercise synthetic cases
+        run: python3 -IB developer/tests/check.py
