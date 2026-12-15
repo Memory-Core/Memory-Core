@@ -34,9 +34,14 @@ export function original(event) {
 
 function nativeSnapshot(session, through = session.seq - 1) {
   const messages = [], gapSeqs = []
+  let idleTurn = false
   for (let i = session.inheritedEventCount; i <= through; i++) {
     const event = session.eventAt(i)
     if (!event) { gapSeqs.push(i); continue }
+    if (event.type === "turn/start") idleTurn = false
+    if (event.type === "user/message" && event.data?.source?.kind === "memory-core-idle") idleTurn = true
+    if (event.type === "user/message" && event.data?.source?.kind === "user") idleTurn = false
+    if (idleTurn) continue
     const message = event.type === "assistant/message" ? event.data?.message : event.data
     if ((event.type === "user/message" && message?.source?.kind === "user" ||
          event.type === "assistant/message" && message?.source?.kind === "model") &&
@@ -200,6 +205,12 @@ export async function apply(ctx, config) {
       const settings = await callCore(config, "pressure_policy", {}, {})
       settings.watermark = config.watermark === true
       if (!config.idle) settings.idleSeconds = 0
+      if (settings.idleSeconds > 0) {
+        const { watchIdle } = await import("./idle.mjs")
+        watchIdle(ctx, settings.idleSeconds, config.role, nativeSnapshot,
+          (op, args, native, signal) => callCore(config, op, args, native, signal), prompts,
+          (scope, fn) => withRotationLease(config, scope, fn))
+      }
       attachRotation(ctx, settings, prompts, nativeSnapshot,
         (op, args, native, signal) => callCore(config, op, args, native, signal),
         (scope, fn) => withRotationLease(config, scope, fn))

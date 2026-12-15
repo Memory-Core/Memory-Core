@@ -98,7 +98,7 @@ You can switch models for the same role or have two roles use the same model. In
 - **Choose the model and tool for the task.** Use a conversational model in chat and a coding model in a terminal, both working from the same project history. Chat, embedding and reranking models are configured independently. A new chat model can use existing facts and relationships immediately. Changing the embedding model can have its own reindexing schedule.
 - **Keep roles separate and grant read-only access deliberately.** Each role has its own credentials and database space. When collaboration calls for it, you can give one role **read-only access** to a designated archive belonging to another. Retrieved material identifies its source so the assistant can tell whose experience it is.
 
-We ship adapters for **Codex, Claude Code, Hermes, Antigravity, DeepSeek Harness, Gemini App and Gemini Web CLI**. Desktop tools can review between sessions. Hermes supports background writes. Web and container clients can submit and verify work within one turn. These seven integrations are a starting point. A new application can draw on prior experience as soon as it connects to the same role.
+We ship adapters for **Codex, Claude Code, Hermes, Antigravity, DeepSeek Harness, Gemini App and Gemini Web CLI**. The graphical Windows x64 installer includes Python and runs the memory backend natively. All seven adapters work without containers or coding. Desktop tools can review between sessions. Hermes supports background writes. Gemini App can submit a review and check its receipt in the same turn. These seven integrations are a starting point. A new application can draw on prior experience as soon as it connects to the same role.
 
 ### You can build the eighth client
 
@@ -265,9 +265,15 @@ The assistant draws on three layers. Hot memory supplies standing agreements. Au
 
 A brief conversation can change a decision that has stood for six months. Once you agree, you turn to something else and never open that thread again. The context is nowhere near full, yet those few lines are exactly what your next project needs.
 
-Unreset supports two automatic review triggers that you can enable independently. **Context-threshold review** handles conversations that keep growing. It preserves the original text and prompts the assistant to review it before context compression. **Idle review** looks after conversations that have ended and may never be opened again.
+Unreset handles two questions separately. How long will the original words stay in view as the conversation grows? And who finishes the work after you leave? You can switch each trigger on or off independently and request a review at any time.
 
-Enable idle review in a client that can wake a session, and **the assistant can review the conversation even if you never send another message.** The scheduler checks for sessions that have been idle for **24 hours** by default, an interval you can adjust. If anything still needs review, it wakes the original session and prompts the assistant to finish. In the original context, the assistant can still tell which options you merely discussed and which actually changed the decision. The 24-hour idle trigger currently supports **Hermes** and **Gemini Web CLI**. We plan to add more clients over time.
+**Context-threshold review is on by default.** Supported clients preserve the original text and prompt the assistant to review before compression. The default reference point is 70% of the context window. The exact timing depends on the host’s usage readings, estimates and compression policy.
+
+**Idle review is off by default.** Once enabled, **DeepSeek Harness desktop, the dedicated Claude Code CLI, the Hermes gateway and Gemini Web CLI** can review pending conversations without another message from you. The defaults are **24 hours** of inactivity and at least **two unreviewed user messages**. You can adjust both.
+
+Each client keeps the original context available in its own way. The DeepSeek Harness desktop service checks idle sessions and catches up on restart. After a normal exit, the dedicated Claude Code CLI can use the original model on a temporary copy of the session, leaving the chat file intact. A running Hermes gateway can wake a bound session. Gemini Web CLI needs a connected bridge and an idle page with no unsent text. The assistant can revisit the discussion and tell which options you merely considered and which actually changed the decision.
+
+Codex and Antigravity desktop check for inactivity when you return and send a message. Gemini App supports reviews on request and has no independent wake timer. Automated reviews use the host model. Sleep or a lost connection can delay a review.
 
 **Once a prompt goes out, how do we know the memory was saved?**
 
@@ -509,4 +515,4 @@ Companies change. Architectures evolve. We needn’t get to know each other all 
 
 [Website](https://unreset.app/) · **[Buy Unreset](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)** · [GitHub](https://github.com/Unreset/Unreset) · [Evaluation archive (ZIP)](https://github.com/Unreset/Unreset/raw/refs/heads/main/research/Unreset-Research-EN-ZH.zip) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
 
-Support　[memcore.support@gmail.com](mailto:memcore.support@gmail.com)
+Support　[support@unreset.app](mailto:support@unreset.app)

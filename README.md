@@ -1,4 +1,4 @@
-**English** · [简体中文](README.zh-CN.md)　　[Website](https://unreset.app/en/) · [Adapter source](adapters/README.md) · [Research](research/ARTICLE.md) · [Founder’s story](research/FOUNDER.md) · [Evidence](research/EVIDENCE.md)
+**English** · [简体中文](README.zh-CN.md)　　[Website](https://unreset.app/en/) · [Feature guide](FEATURES.md) · [Adapter source](adapters/README.md) · [Research](research/ARTICLE.md) · [Founder’s story](research/FOUNDER.md) · [Evidence](research/EVIDENCE.md)
 
 <p align="center"><img src="assets/unreset-technical-banner.png" width="528" alt="Unreset · Building the most autonomous memory system of the Transformer era"></p>
 
@@ -77,6 +77,12 @@ That’s why we want an AI to remember its own experience.
 
 **Other web chats.** Use the included template, then import on demand or schedule a daily sync. You can also bring in past chat exports from ChatGPT, Claude, DeepSeek and Gemini in batches.
 
+### What happens if I leave the chat?
+
+As a long chat fills up, **context-threshold review** prompts your assistant to save what matters while the original words are still in view. A brief exchange can change next month’s plans, too. Enable **idle review** in a client with scheduled review and your assistant can follow up without another message from you. The default wait is 24 hours.
+
+[See how the seven clients work](FEATURES.md), with examples of checking sources, correcting memories, distinguishing people with the same name, verifying saves, importing chats and moving to a new computer.
+
 ### Want to connect another app?
 
 See how [Codex handles a new message](adapters/codex/hook.py) or how [Claude Code follows a conversation branch](adapters/claude-code/native_session.py). Or try the [offline example](developer/README.md). If the release moves to Saturday, does your assistant remember that Friday’s checks are still on? The example uses fictional data and requires no purchase or sign-in.
@@ -97,7 +103,7 @@ Use the included tools to import past conversations, create encrypted backups an
 
 Our original adapter code and developer tools here are available under [Apache-2.0](adapters/LICENSE). [Third-party code](adapters/THIRD_PARTY.md) retains its original licenses. The full software, including the commercial core, is delivered separately after purchase. The personal license lets you modify the bundled adapters for personal, noncommercial use. [See what’s included](adapters/SCOPE.md)
 
-[Setup guide](https://unreset.app/en/#docs) · [Software license](https://unreset.app/legal/01-license.html) · [FAQ](https://unreset.app/en/#faqList) · [Contact support](mailto:memcore.support@gmail.com)
+[Setup guide](https://unreset.app/en/#docs) · [Software license](https://unreset.app/legal/01-license.html) · [FAQ](https://unreset.app/en/#faqList) · [Contact support](mailto:support@unreset.app)
 
 ---
 

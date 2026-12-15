@@ -1,4 +1,4 @@
-[English](README.md) · **简体中文**　　[官网](https://unreset.app/zh-CN/) · [适配器源码](adapters/README.zh-CN.md) · [技术全文](research/技术正文.md) · [创始人自述](research/创始人自述.md) · [评测证据](research/Memory-Core-评测证据附录.md)
+[English](README.md) · **简体中文**　　[官网](https://unreset.app/zh-CN/) · [功能指南](FEATURES.zh-CN.md) · [适配器源码](adapters/README.zh-CN.md) · [技术全文](research/技术正文.md) · [创始人自述](research/创始人自述.md) · [评测证据](research/Memory-Core-评测证据附录.md)
 
 <p align="center"><img src="assets/unreset-technical-banner-zh.png" width="528" alt="Unreset · 构建 Transformer 架构下最自主的记忆系统"></p>
 
@@ -77,6 +77,12 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 **其他网页聊天**　用随附模板整理后，按需导入或每天自动同步。以前从 ChatGPT、Claude、DeepSeek 和 Gemini 导出的对话，也能分批迁入。
 
+### 聊到一半，或者聊完就走，谁来记？
+
+长对话快占满上下文时，**水位整理**会提醒助手趁原话还在，先把重要的事记下来。短短几句也可能改变下个月的安排。打开**闲置整理**，在支持定时整理的入口，即使你不再回来发消息，助手也能在空闲后接着整理。默认等待 24 小时。
+
+[查看七端支持范围和操作示例](FEATURES.zh-CN.md) · 查原话、改记忆、分清同名的人、核对整理结果、导入旧聊天和换机备份。
+
 ### 想接第八个客户端？
 
 你可以直接看 [Codex 怎样接收新消息](adapters/codex/hook.py)，或 [Claude Code 怎样追溯会话分支](adapters/claude-code/native_session.py)。也可以先跑[离线示例](developer/README.zh-CN.md)，试试把发版日从周五改到周六后，助手还能不能记得周五照常检查。示例使用虚构数据，无需购买或登录。
@@ -97,7 +103,7 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 这里公开的自研适配代码和开发工具采用 [Apache-2.0](adapters/LICENSE)，[第三方代码](adapters/THIRD_PARTY.md)保留原许可。完整软件含商业核心，购买后单独交付。个人版允许在个人非商业使用范围内修改随附适配器。[查看公开范围](adapters/SCOPE.md)
 
-[安装指南](https://unreset.app/zh-CN/#docs) · [软件许可](https://unreset.app/legal/01-license.html) · [常见问题](https://unreset.app/zh-CN/#faqList) · [联系支持](mailto:memcore.support@gmail.com)
+[安装指南](https://unreset.app/zh-CN/#docs) · [软件许可](https://unreset.app/legal/01-license.html) · [常见问题](https://unreset.app/zh-CN/#faqList) · [联系支持](mailto:support@unreset.app)
 
 ---
 

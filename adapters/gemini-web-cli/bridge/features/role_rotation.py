@@ -99,12 +99,20 @@ def at_waterline(cfg, *, estimated_tokens, turns):
     return estimated_tokens >= hard_tokens * ratio or turns >= hard_turns * ratio
 
 
-def idle_seconds(cfg):
+def idle_policy(cfg):
     path = Path(cfg["core_root"]) / "config" / "policy.json"
-    seconds = json.loads(path.read_text(encoding="utf-8-sig"))["automatic_review"]["idle_seconds"]
+    values = json.loads(path.read_text(encoding="utf-8-sig"))["automatic_review"]
+    seconds = values["idle_seconds"]
+    minimum = values.get("idle_min_user_messages", 2)
+    if type(minimum) is not int or minimum < 1:
+        raise ValueError("Invalid central idle message count.")
     if type(seconds) is not int or seconds <= 0:
         raise ValueError("Invalid central idle review interval.")
-    return seconds
+    return seconds, minimum
+
+
+def idle_seconds(cfg):
+    return idle_policy(cfg)[0]
 
 
 def source_paths(cfg):

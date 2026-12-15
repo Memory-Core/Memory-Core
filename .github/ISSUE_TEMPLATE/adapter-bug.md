@@ -4,7 +4,7 @@ about: Report a regression with a synthetic example · 用虚构样例复现问�
 title: "[Adapter] "
 ---
 
-Please remove private text, paths, credentials, browser state and user identifiers. Send sensitive details privately to memcore.support@gmail.com.
+Please remove private text, paths, credentials, browser state and user identifiers. Send sensitive details privately to support@unreset.app.
 请先移除私人内容、路径、凭据、浏览器状态和个人标识。敏感问题请走支持邮箱。
 
 ### Client, version and OS / 客户端、版本与系统

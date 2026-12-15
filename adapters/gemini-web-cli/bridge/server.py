@@ -1831,8 +1831,11 @@ async def schedule_native_review(ext, session, config, reason):
     if reason == "idle":
         if config.get("idle") is not True:
             return
-        idle_seconds = await asyncio.to_thread(role_rotation.idle_seconds, config)
+        idle_seconds, minimum = await asyncio.to_thread(role_rotation.idle_policy, config)
         if time.time() - last < idle_seconds:
+            return
+        count, finished = await asyncio.to_thread(host.sources.idle_activity, profile, conversation, covered, last)
+        if count < minimum or not finished or time.time() - finished < idle_seconds:
             return
     if reason == "waterline" and (config.get("waterline") is False
                                   or not await waterline_reached(config, session, conversation)):
@@ -1949,9 +1952,9 @@ async def run_scheduled_reviews(bridge):
                 model_resume = phase == "waiting_model" and job.get("batch")
                 if not (job.get("boundary") or model_resume) or phase not in ("scheduled", "waiting_model", "complete"):
                     continue
-                latest, _, _ = await asyncio.to_thread(host.sources.activity, profile, target.conversation)
+                latest, last, covered = await asyncio.to_thread(host.sources.activity, profile, target.conversation)
                 if (phase == "scheduled" and job["boundary"].startswith("gemini-web:idle:")
-                        and latest > job["cutoff"]):
+                        and (config.get("idle") is not True or latest != job["cutoff"] or last <= covered)):
                     await asyncio.to_thread(host.sources.save_job, profile, target.conversation,
                                             dict(job, phase="superseded"))
                     continue

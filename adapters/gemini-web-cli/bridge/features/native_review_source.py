@@ -430,6 +430,20 @@ class SourceLedger:
         return db.execute("SELECT * FROM gemini_source_messages WHERE turn=? AND ordinal=? AND version=?",
                           (turn, ordinal, number)).fetchone()
 
+    def idle_activity(self, profile, conversation, covered, last):
+        # Keep the original received time as the coverage boundary. The clock
+        # starts only after the last reply. Count original, completed inputs.
+        with self.db() as db:
+            count, finished = db.execute("""
+                SELECT count(*), max(CASE WHEN t.received=? THEN a.timestamp END)
+                FROM gemini_source_turns t
+                JOIN gemini_source_messages u ON u.turn=t.turn AND u.role='user' AND u.version=1
+                JOIN gemini_source_messages a ON a.turn=t.turn AND a.ordinal=-1 AND a.version=1
+                WHERE t.profile=? AND t.conversation=? AND t.origin IN ('cli','discord')
+                AND t.received>? AND t.received<=? AND t.terminal=1
+                """, (last, profile, conversation, covered, last)).fetchone()
+            return count, finished
+
     def activity(self, profile, conversation):
         with self.db() as db:
             activity = db.execute(

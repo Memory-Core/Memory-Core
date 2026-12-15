@@ -60,20 +60,14 @@ export function attachRotation(ctx, settings, prompts, snapshot, call, withLease
     const state = states.get(session) ?? {}
     states.set(session,state)
     const native = {scope,turn:"native-" + turn,call:"watermark:" + session.seq,through:session.seq-1}
+    if (proposed?.some(m => m.source?.kind === "memory-core-idle")) state.idleTurn = turn
+    if (state.idleTurn === turn) return
     const sample = settings.watermark ? await measure(ctx,agent,settings,signal) : null
     const high = sample && sample.before >= sample.early && sample.start !== null
-    let idle = false
-    if (step === 1 && proposed?.some(m=>m.source?.kind==="user") && settings.idleSeconds>0) {
-      for (let i=session.seq-1;i>=session.inheritedEventCount;i--) {
-        const ev=session.eventAt(i)
-        if (ev?.type==="turn/end") {idle=Date.now()-ev.time > settings.idleSeconds*1000;break}
-      }
-    }
-    if (state.loaded && !state.active && !idle && (!high || state.lastChecked === session.seq)) return
+    if (state.loaded && !state.active && (!high || state.lastChecked === session.seq)) return
     state.lastChecked = session.seq
-    if (high || idle) {
+    if (high) {
       native.sample = sample
-      native.idle = idle && !high
       Object.assign(native,snapshot(session))
     }
     let row = await call("rotation_observe",{},native,signal)

@@ -455,7 +455,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <li><strong>按任务自由换模型与工具</strong>：你可以在聊天窗口里选用擅长交流的模型，在编程终端里换成擅长写代码的模型，让它们带着同一段项目历史无缝接续；对话模型、嵌入模型与重排模型全部解耦配置（更换聊天模型可直接使用既有事实与关系；更换向量模型可单独安排索引重建）。</li>
 <li><strong>严格隔离与可控只读共享</strong>：同一用户可维护多个角色，各自绑定独立凭据与数据库空间；需要协作时，用户可显式授权某角色<strong>只读参考</strong>另一角色的指定档案，查回结果自动标明来源，便于区分谁的经历。</li>
 </ul>
-<p>发行包内置 <strong>Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App、Gemini Web CLI</strong> 七类现成适配。桌面工具能在会话间隙整理，Hermes 支持后台写入，网页与容器入口可以在一轮对话内提交并核对结果。这七种适配是随包提供的起点。下一个应用接入同一角色后，就可以直接利用此前积累的经历。</p>
+<p>发行包内置 <strong>Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App、Gemini Web CLI</strong> 七类现成适配。Windows x64 图形安装包自带 Python，记忆后端原生运行。七款内置适配器都无需容器或编程。桌面工具能在会话间隙整理，Hermes 支持后台写入，Gemini App 可以在一轮对话内提交整理稿并查询回执。这七种适配是随包提供的起点。下一个应用接入同一角色后，就可以直接利用此前积累的经历。</p>
 <h3>第八个客户端，由你接入</h3>
 <p>对用户而言，真正的数据主权意味着<strong>可以自己接入明天才出现的新工具</strong>。从公共接口接入一款新客户端，只需要按需走三步：</p>
 <div class="tab" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
@@ -790,8 +790,11 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 </ul>
 <h3>3.6 聊完就走，谁来整理？中途断了，怎样继续？</h3>
 <p>有些对话很短，却改掉了一个沿用半年的决定。事情谈妥，你转身去忙别的，此后再也没打开过这个对话。上下文远没到需要压缩的时候，偏偏下个项目最需要记住的，就是这几句话。</p>
-<p>Unreset 支持两种可以独立开启的自动整理方式。<strong>水位整理</strong>处理越聊越长的对话，在上下文接近压缩前保留原文，提醒助手提前整理。<strong>闲时整理</strong>照顾那些已经聊完、可能再也不会打开的对话。</p>
-<p>在支持主动唤醒的客户端开启闲时整理后，<strong>即使你不再发消息，助手也能整理这段对话。</strong> 调度服务会检查哪些会话已闲置满 <strong>24 小时</strong>（默认值，可调整）；如果还有待整理的内容，服务会唤醒原会话，提醒助手把这段经历整理完。助手仍能在当时的语境里判断，哪一句只是讨论过的备选，哪一句真正改变了决定。目前 24 小时闲时整理已支持 <strong>Hermes</strong> 与 <strong>Gemini Web CLI</strong> 两个入口，后续计划逐步适配更多客户端。</p>
+<p>Unreset 把两个问题分开处理。一个是对话还在继续，眼前的原话还能保留多久？另一个是人已经走了，谁来收尾？两种自动整理可以独立开关，也随时可以请助手手动整理。</p>
+<p><strong>水位整理默认开启。</strong> 在支持的入口，对话接近上下文预警线时，系统会保留原文，提醒助手赶在压缩前整理。默认参考线是上下文容量的 70%。不同客户端有各自的读数和压缩机制，系统会结合宿主信号或估算判断实际时机。</p>
+<p><strong>闲置整理默认关闭。</strong> 开启后，<strong>DeepSeek Harness 桌面服务、Claude Code 专属命令行、Hermes 网关和 Gemini Web CLI</strong> 可以在你不再发消息的情况下处理未整理的对话。默认等待 <strong>24 小时</strong>，并至少积累 <strong>2 条</strong>尚未整理的用户消息。时长和条数都可以调整。</p>
+<p>这四个入口保留当时语境的方式各有不同。DeepSeek Harness 桌面服务会检查空闲会话，重启后补查到期任务。Claude Code 专属命令行正常退出后，可以用原模型在会话临时副本上整理，原聊天文件保持不变。Hermes 依靠运行中的网关唤醒已绑定的原会话。Gemini Web CLI 需要桥接服务和页面保持连接，页面空闲且没有未发送的输入。这样，助手仍能回到当时的讨论，分清哪一句只是备选，哪一句真正改变了决定。</p>
+<p>Codex 和 Antigravity 桌面端会在你回来发消息时检查上一段对话的闲置时间。Gemini App 支持主动整理和交稿，没有独立的定时唤醒。自动整理会调用宿主模型，休眠或离线可能推迟执行。</p>
 <p><strong>提醒发出以后，怎么知道记忆已经保存？</strong></p>
 <p>一次集中整理横跨多处写入：如果长记忆已经落盘、正要改热记忆时应用意外退出，粗暴重试会造成重复入库，直接放弃又会让明天开场读到过时进度。</p>
 <p><strong>同一句“没收到回执”，可能意味着两件完全不同的事。</strong> 一份稿件可能根本没有写进去，也可能已经写好了，只是最后的确认没能送达。第二种情况下，再写一遍反而会给未来的助手留下两份看似独立的证据。</p>
@@ -1609,7 +1612,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <li><strong>消融与偏好口径。</strong> 13 题 <code>2×2</code> 实验采用固定对话回放，原对话与读档条件同时改变输入呈现与整理视角；未学习对照仅缺少本批经历、仍可查初始库。偏好评阅沿用主试 52 份回答，405 份材料（58 回答 + 291 事实 + 56 热记忆）含深度长谈场景的复测，均分按主试 52 回答、246 事实、48 热记忆统计（回答逐题等权，事实与热记忆先场景内平均再三场景等权）。使用者即本项目开发者，评阅时同样打乱顺序并隐藏组别，其最终评分与首选逐题列在<a href="Memory-Core-评测证据附录.html">评测证据附录</a>。Astra 的六分制量表参考了使用者的评语。首选票反映评审对表达、实用性与判断可信度的综合取舍，未拆分计分。各项子集统计相互重叠，个人偏好仅代表该批材料与该位真实使用者。四组每种组合在每个场景各整理一次，39 票来自同一批 13 题。该结果描述本批材料中的偏好，无法单独分离自主性对速度、成本和质量的因果贡献。</li>
 </ol>
 </section></article>
-<div class="mc-end"><div class="mc-name">Unreset</div><div class="mc-motto">公司会更替，架构会演进。我们不必从头认识彼此。</div><div class="mc-links"><a href="创始人自述.html">创始人自述</a><a href="https://unreset.app/">官方网站</a><a href="https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej"><strong>购买 Unreset</strong></a><a href="https://github.com/Unreset/Unreset">GitHub</a><a href="评测档案.html">评测档案</a><a href="https://www.youtube.com/@MemoryCoreAI">YouTube</a><a href="https://x.com/MemoryCoreAI">X</a></div><div class="mc-contact"><span>商务与技术支持</span><a href="mailto:memcore.support@gmail.com">memcore.support@gmail.com</a></div></div>
+<div class="mc-end"><div class="mc-name">Unreset</div><div class="mc-motto">公司会更替，架构会演进。我们不必从头认识彼此。</div><div class="mc-links"><a href="创始人自述.html">创始人自述</a><a href="https://unreset.app/">官方网站</a><a href="https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej"><strong>购买 Unreset</strong></a><a href="https://github.com/Unreset/Unreset">GitHub</a><a href="评测档案.html">评测档案</a><a href="https://www.youtube.com/@MemoryCoreAI">YouTube</a><a href="https://x.com/MemoryCoreAI">X</a></div><div class="mc-contact"><span>商务与技术支持</span><a href="mailto:support@unreset.app">support@unreset.app</a></div></div>
 
 <footer><a href="技术正文.md">Markdown 原稿 ↗</a><a href="Memory-Core-评测证据附录.html">评测证据附录 ↗</a><a href="#top">回到顶部 ↑</a></footer>
 </main></div>

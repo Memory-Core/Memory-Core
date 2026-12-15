@@ -1,0 +1,56 @@
+# What you can do with Unreset
+
+[Back to the homepage](README.md) · [简体中文](FEATURES.zh-CN.md) · [Setup and requirements](https://unreset.app/en/#docs) · [Watch the demo](https://unreset.app/en/#demo)
+
+## Try one conversation across two apps
+
+Create a role in the installer and connect two apps to it. Here’s a small test you can run.
+
+1. In the first app, say “We’ve moved the release from Friday to Saturday because we’re rehearsing a restore on Friday. Friday’s checks are still on. Please review this conversation and check the receipt when you’re done.”
+2. Once the write is verified, start a new chat with the same role in the second app. Ask “What’s still happening on Friday? Why did we move the release?”
+3. Ask “Can you show me exactly what I said?” Check whether your assistant kept both the reason for the change and the part of the plan that stayed the same.
+
+A role can follow you across chats, apps and accounts. Create separate roles when you want two assistants to have distinct histories. You can grant one read-only access to another’s archive. The source stays visible.
+
+## What can I ask my assistant to do?
+
+| Try asking | What your assistant can do |
+| --- | --- |
+| “Where did we leave this project?” | Start with current progress, agreements and personal reminders, then look further back as needed. |
+| “Had I decided, or was I just thinking out loud?” | Search by date, keyword or person and read the surrounding conversation. The date something happened can differ from the date you mentioned it. |
+| “Why did we change it back?” | Follow related events and evidence to recover the reasoning behind a decision. |
+| “I only meant this week. What else needs correcting?” | Correct the fact and revisit the conclusions that relied on it. Keep what still holds, revise or retire the rest. |
+| “When I say 反重力, I mean Antigravity. Can I find it under either name?” | In clients with identity tools, link names across past and future records while preserving the original wording. Correct one mistaken identity or undo the link. |
+| “Did you ever change your mind after that argument?” | Compare conversations, write a longer-term observation with supporting evidence and leave a short reminder for the next chat. |
+
+Your assistant can preserve the words behind a small moment, connect recurring experiences in an observation and keep a few important things at hand for every chat. You can inspect what she wrote, check her sources and ask her to reconsider.
+
+## When does a review happen?
+
+**On request, anytime.** Say “Please review this conversation.” This also works with automatic review enabled.
+
+**As a chat fills up, on by default.** In supported clients, Unreset preserves the original text and prompts the model to review before the chat is compressed. The usual early warning is around 70% of the context window. Actual timing depends on the client’s usage readings, estimates and compression policy.
+
+**After a chat goes quiet, off by default.** Idle review has its own switch. Once enabled, the first four entries below default to 24 hours of inactivity and at least two unreviewed user messages. Both settings are adjustable. Short exchanges carry over until there’s enough to review. You don’t need to send another message in those four clients.
+
+| Client | What happens after inactivity |
+| --- | --- |
+| DeepSeek Harness desktop service | Checks idle sessions while running and catches up on restart. Skips archived sessions and sessions whose model has changed. The standalone CLI supports manual review. |
+| Dedicated Claude Code command line | After a normal exit, it waits until the review is due and uses the original model on a temporary copy of the session. The chat file stays intact. After a reboot, the next normal exit checks pending work. Desktop Code supports manual review. |
+| Hermes | The running gateway can wake the bound session. Only messages from the authorized sender count. Update the binding when switching sessions. |
+| Gemini Web CLI | The bridge and current session page must stay connected. The page must be idle with no unsent text. |
+| Codex and Antigravity desktop | When you return and send a message, the client checks whether the previous conversation has been idle long enough. |
+| Gemini App | On the web or mobile, request a review and submit it through an authorized Local Shell MCP connection. This client has no independent wake timer. |
+
+The interval determines when a review becomes eligible. Sleep, stopped services and lost connections can delay it. Automatic reviews use your model and may consume quota or incur charges.
+
+**How do I know it was saved?** Ask for the receipt for the last review. Switch from the default summary to a detailed receipt to inspect writes, verification and source coverage. A completed check may find no new facts. If interrupted, resume the same batch in the original client. To change settings, rerun the graphical installer, select the existing directory, role and app, save and reload the client.
+
+## Bring your history with you
+
+- **Install locally.** The Windows x64 graphical installer includes Python. The memory backend runs natively on Windows. All seven included adapters work without Docker or coding. Follow each app’s sign-in and authorization steps.
+- **Import conversations.** Use the included tools to migrate ChatGPT, Claude, DeepSeek or Gemini exports in resumable batches. For other web chats, use the supplied template and importer on demand or schedule a daily sync.
+- **Back up and move.** Encrypted backup, restore and migration tools are included. You retain local access to read, search, export, back up, restore and migrate your data even if your license ends. Cloud AI providers still process the content sent to them.
+- **Connect another app.** Explore the [seven adapters](adapters/README.md) and [offline example](developer/README.md). Custom integrations require development. Automatic review depends on what the host exposes.
+
+[Setup](https://unreset.app/en/#docs) · [Architecture](research/ARTICLE.md) · [Evaluation evidence](research/EVIDENCE.md) · [support@unreset.app](mailto:support@unreset.app)

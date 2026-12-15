@@ -1,14 +1,14 @@
 # Unreset client adapters
 
-[简体中文](README.zh-CN.md) · [Developer guide](../developer/README.md) · [Interface](../developer/ADAPTER_SPEC.md) · [Contribute](../CONTRIBUTING.md)
+[Review options by client](../FEATURES.md) · [简体中文](README.zh-CN.md) · [Developer guide](../developer/README.md) · [Interface](../developer/ADAPTER_SPEC.md) · [Contribute](../CONTRIBUTING.md)
 
 Choose a client to trace a callback or fix an integration. For a new client, start with the [minimal adapter](../developer/template/adapter.py). Feed a fictional memory into the context before an answer, then connect your client's actual event.
 
 | Client | Source available here | Start here |
 |---|---|---|
 | [Codex](codex/README.md) | MCP, native events, notifications, rollout branches and usage samples | [entry.py](codex/entry.py) |
-| [Claude Code](claude-code/README.md) | Tool events, transcript branches, compaction callbacks and status line | [entry.py](claude-code/entry.py) |
-| [DeepSeek Harness](dsh/README.md) | Cordis registration, original messages, tool routing and compression callbacks | [plugin.mjs](dsh/plugin.mjs) |
+| [Claude Code](claude-code/README.md) | Tool events, transcript branches, compaction callbacks and status line | [entry.py](claude-code/entry.py) · [idle.py](claude-code/idle.py) |
+| [DeepSeek Harness](dsh/README.md) | Cordis registration, original messages, tool routing and compression callbacks | [plugin.mjs](dsh/plugin.mjs) · [idle.mjs](dsh/idle.mjs) |
 | [Antigravity](antigravity/README.md) | Journal reads, desktop context, native tool events, ACP messages and delivery UI | [antigravity_host.py](antigravity/antigravity_host.py) |
 | [Hermes](hermes/README.md) | Provider registration, session callbacks, host changes, configuration and launch | [provider/host_events.py](hermes/provider/host_events.py) |
 | [Gemini App](gemini-app/README.md) | Windows service, role binding, OAuth discovery and shared Local Shell MCP | [transport.py](gemini-app/transport.py) |

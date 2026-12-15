@@ -118,8 +118,7 @@ def hook(db, e):
         db.commit()
         text = auto_recall(ROLE,e["prompt"],event_host="claude-code",event_binding=HOST) if "recall" in CAPS else ""
         record(db,sid,name,"recall_hit" if text else "no_recall_context")
-        cycle = (rotation(db,sid,path,idle_before=cycles.idle_cutoff(db,sid) if BIND.get("idle") is True else None)
-                 if BIND.get("watermark") is True or BIND.get("idle") is True else reconcile(db,sid,path))
+        cycle = rotation(db,sid,path) if BIND.get("watermark") is True else reconcile(db,sid,path)
         if cycle and cycle["phase"] in ("review","manual_pending"):
             text += "\n" + NOTICE + cycle["batch"]
         return context(name,text)
@@ -129,6 +128,10 @@ def hook(db, e):
         else:
             reconcile_exit(db, session=sid)
         record(db, sid, name)
+        if (name == "SessionEnd" and not DESKTOP and BIND.get("idle") is True
+                and "review" in CAPS and not os.environ.get("MC_CLAUDE_IDLE")):
+            import idle
+            idle.closed(db, HOST, RUN, sid, path, e.get("cwd"))
         return {}
     if tool_event:
         call = e["tool_use_id"]
@@ -244,6 +247,9 @@ def main():
         if "review" in CAPS and (STATE / "host.sqlite3").is_file():
             with ledger() as db:
                 reconcile_exit(db, interrupted=sys.argv[3] != "0")
+                if BIND.get("idle") is True and not os.environ.get("MC_CLAUDE_IDLE"):
+                    import idle
+                    idle.exited(db, HOST, RUN, sys.argv[3] == "0")
         return
     e = json.load(sys.stdin.buffer)
     try:
