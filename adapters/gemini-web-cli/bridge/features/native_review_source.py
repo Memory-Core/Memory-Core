@@ -163,6 +163,9 @@ class SourceLedger:
                 CREATE TABLE IF NOT EXISTS gemini_review_jobs (
                     profile TEXT NOT NULL, conversation TEXT NOT NULL, updated REAL NOT NULL,
                     data TEXT NOT NULL, PRIMARY KEY(profile,conversation));
+                CREATE TABLE IF NOT EXISTS gemini_cli_receipts (
+                    ticket TEXT PRIMARY KEY, profile TEXT NOT NULL, conversation TEXT NOT NULL,
+                    batch TEXT NOT NULL, turn TEXT NOT NULL, result TEXT);
                 CREATE TABLE IF NOT EXISTS gemini_review_coverage (
                     profile TEXT NOT NULL, conversation TEXT NOT NULL, covered REAL NOT NULL,
                     PRIMARY KEY(profile,conversation));
@@ -457,6 +460,8 @@ class SourceLedger:
                              (profile, conversation)).fetchone()
             previous = json.loads(row["data"]) if row else {}
             phase = previous.get("phase")
+            if phase == "submitting" and previous.get("cli_ticket") and previous["cli_ticket"] != data.get("cli_ticket"):
+                return False
             if phase and phase not in ("complete", "rotated", "superseded"):
                 old_batch = previous.get("batch")
                 if old_batch and old_batch != data.get("batch"):
@@ -468,11 +473,37 @@ class SourceLedger:
             db.execute("""INSERT INTO gemini_review_jobs VALUES (?,?,?,?)
                           ON CONFLICT(profile,conversation) DO UPDATE SET updated=excluded.updated,data=excluded.data""",
                        (profile, conversation, time.time(), json.dumps(data, ensure_ascii=False)))
+            ticket = data.get("cli_ticket")
+            if ticket:
+                key = (ticket, profile, conversation, data["batch"], data["turn"])
+                db.execute("INSERT OR IGNORE INTO gemini_cli_receipts VALUES (?,?,?,?,?,NULL)", key)
+                if data["phase"] in ("complete", "blocked", "waiting_model"):
+                    # NULL is pending, an empty string closes a successful watch silently.
+                    text = "" if data["phase"] == "complete" else (
+                        (data.get("receipt") or {}).get("receipt_text") or "整理未完成，请查询原批次。")
+                    db.execute("""UPDATE gemini_cli_receipts SET result=? WHERE ticket=? AND profile=?
+                                  AND conversation=? AND batch=? AND turn=? AND result IS NULL""", (text, *key))
             if covered:
                 db.execute("""INSERT INTO gemini_review_coverage VALUES (?,?,?)
                               ON CONFLICT(profile,conversation) DO UPDATE SET covered=max(covered,excluded.covered)""",
                            (profile, conversation, covered))
         return True
+
+    def pending_cli(self, profile):
+        with self.db() as db:
+            return [(row["conversation"], json.loads(row["data"])) for row in db.execute(
+                """SELECT j.conversation,j.data FROM gemini_cli_receipts r JOIN gemini_review_jobs j
+                   ON j.profile=r.profile AND j.conversation=r.conversation
+                   WHERE r.profile=? AND r.result IS NULL AND json_extract(j.data,'$.phase')='submitting'
+                   AND json_extract(j.data,'$.cli_ticket')=r.ticket AND json_extract(j.data,'$.retry_at')<=?""",
+                (profile, time.time()))]
+
+    def cli_receipt(self, profile, ticket):
+        with self.db() as db:
+            row = db.execute("SELECT conversation,batch,result FROM gemini_cli_receipts WHERE profile=? AND ticket=?",
+                             (profile, ticket)).fetchone()
+            if row:
+                return dict(conversation=row["conversation"], batch=row["batch"], text=row["result"])
 
     def recent_cli(self, profile, conversation):
         with self.db() as db:

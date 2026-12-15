@@ -1,4 +1,4 @@
-"""Register a disposable, role-bound Gemini App workspace on Windows."""
+"""Register a role-bound Gemini App connector on Windows."""
 
 from hashlib import sha256
 import json
@@ -54,9 +54,13 @@ def install(root, host, role, python):
     adapter = root / "adapters/gemini-app"
     marker = host / BINDING
     previous = read(marker)
-    data = {"schema":1, "root":str(root), "role":role, "container":instance(root, host, role)}
-    if previous is not None and any(previous.get(key) != value for key, value in data.items()):
-        raise ValueError("This Gemini App profile belongs to another product or role.")
+    data = {"schema": 1, "root": str(root), "role": role}
+    identity = instance(root, host, role)
+    if previous is not None:
+        if (any(previous.get(key) != value for key, value in data.items())
+                or previous.get("instance", previous.get("container")) != identity):
+            raise ValueError("This Gemini App profile belongs to another product or role.")
+    data["instance"] = identity
     if previous is None and host.is_dir() and any(host.iterdir()):
         raise ValueError("Choose an empty directory for a new Gemini App profile.")
     policy = read(root / "core/config/policy.json", {})

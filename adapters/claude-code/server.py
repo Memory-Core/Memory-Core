@@ -15,7 +15,7 @@ REVIEW = {
                 {"query":TEXT,"batch":TEXT,"submission_intent":INTENT_SCHEMA,"finish_turn":{"type":"boolean"}}, []),
     "source": ("Read frozen originals by index, uid, uids, authorized history IDs, or a sequential page. Choose one mode.",
                {"index":{"const":True},"uid":TEXT,"uids":STRINGS,"history":STRINGS, **PAGE_FIELDS}, []),
-    "submit": ("Save facts, observations, revision-guarded corrections and exact hot edits, or patch the original draft.",
+    "submit": ("Save facts, observations, revision-guarded corrections and exact hot edits, or patch the original draft. Set finish_turn=true on final handoff.",
                {"batch":TEXT,"payload":submission_payload_schema(),"finish_turn":{"type":"boolean"}}, ["batch","payload"]),
     "status": ("Read receipts for this role. Other sessions' receipts are read-only.",{"batch":TEXT}, []),
     "rotation_status": ("Read native context and the latest compaction receipt for this session.",{}, []),

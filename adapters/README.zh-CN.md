@@ -11,8 +11,8 @@
 | [DeepSeek Harness](dsh/README.md) | Cordis 注册、消息来源、工具转发和原生压缩回调 | [plugin.mjs](dsh/plugin.mjs) |
 | [Antigravity](antigravity/README.md) | 桌面日志、上下文、原生工具授权事件、ACP 消息和回执显示 | [antigravity_host.py](antigravity/antigravity_host.py) |
 | [Hermes](hermes/README.md) | 插件注册、会话回调、宿主改动、配置、安装与启动 | [provider/host_events.py](hermes/provider/host_events.py) |
-| [Gemini App](gemini-app/README.md) | 容器部署、协议帧、角色绑定与服务发现 | [transport.py](gemini-app/transport.py) |
-| [Gemini Web CLI](gemini-web-cli/README.md) | 本机服务、浏览器会话、原文读取、命令行与回调 | [bridge/features/native_review.py](gemini-web-cli/bridge/features/native_review.py) |
+| [Gemini App](gemini-app/README.md) | Windows 原生服务、角色绑定、OAuth 发现和共用 Local Shell MCP | [transport.py](gemini-app/transport.py) |
+| [Gemini Web CLI](gemini-web-cli/README.md) | 浏览器会话、共用 MCP 连接、原文读取、命令行与回调 | [bridge/features/native_review.py](gemini-web-cli/bridge/features/native_review.py) |
 
 ## 离线试用
 

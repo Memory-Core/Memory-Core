@@ -15,7 +15,7 @@ python -IB developer/template/adapter.py --role studio "哪天发版？"
 python -IB developer/tests/check.py
 ```
 
-第一条模拟主动查询，第二条模拟回答前自动召回。两次都会看到周五检查、周六发版。第三条换成另一个测试角色，发版日变成了周三。返回的 `mock` 标记表示内容来自[本地虚构样本](mock-core/core.py)。无需购买、Docker、密钥或真实聊天记录。
+第一条模拟主动查询，第二条模拟回答前自动召回。两次都会看到周五检查、周六发版。第三条换成另一个测试角色，发版日变成了周三。返回的 `mock` 标记表示内容来自[本地虚构样本](mock-core/core.py)。无需购买产品、提供密钥或使用真实聊天记录。
 
 ### 2. 将你的客户端接上模板
 

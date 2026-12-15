@@ -868,6 +868,7 @@ async def execute_web_turn(
     memory_review_config=None,
     scheduled_boundary: str | None = None,
     review_continuation=None,
+    cli_follow=False,
     source_turn_id: str | None = None,
 ) -> AsyncGenerator[Dict[str, Any], None]:
     """Send a prompt to Gemini Web via extension WS and yield typed events."""
@@ -924,6 +925,10 @@ async def execute_web_turn(
         previous = review_continuation
         if previous is None and conversation and not legacy_pending:
             previous = await asyncio.to_thread(host.sources.job, role_profile, conversation)
+        saving_batch = None
+        if previous and previous.get("phase") == "submitting" and previous.get("cli_ticket"):
+            saving_batch = previous["batch"]
+            previous = None
         if previous and previous.get("phase") == "submitting" and previous.get("draft"):
             # The saved terminal may already have committed. Verify it before
             # asking the model to author any continuation.
@@ -939,6 +944,7 @@ async def execute_web_turn(
         handle = host.sign(browser_turn, timeout_s + TURN_ACTIVITY_GRACE_S,
                            boundary=scheduled_boundary, resume_batch=resume_batch, due=source_origin == "scheduled")
         host.handles[handle].journal = previous
+        host.handles[handle].saving_batch = saving_batch
         host.handles[handle].legacy_pending = legacy_pending
         prompt_text += native_review.prompt_for(handle, boundary=scheduled_boundary, resume_batch=resume_batch,
                                                 language=memory_review_config.get("language", "zh"),
@@ -1263,7 +1269,10 @@ async def execute_web_turn(
                              and turn_identity(browser_turn.connection) == browser_turn.origin
                              and role_rotation.current_conversation(browser_turn.connection) == conversation
                             and ev.get("nativeResponseId") and ev.get("conversationPath") == f"/app/{conversation}"):
-                        receipt = await host.submit(memory_review_config, item, draft)
+                        if cli_follow and source_origin == "cli":
+                            receipt = await host.queue_cli(memory_review_config, item, draft)
+                        else:
+                            receipt = await host.submit(memory_review_config, item, draft)
                     if receipt:
                         reply = receipt.get("receipt_text")
                         verified = receipt.get("verified_receipt", receipt)
@@ -1272,7 +1281,7 @@ async def execute_web_turn(
                             receipt = dict(receipt, program_finished=True)
                             program_reply = reply
                         else:
-                            final_text = "\n\n".join(filter(None, [final_text, reply]))
+                            program_reply = reply
                     elif item.program_receipt:
                         terminal_outcome = "program_finished"
                         receipt = dict(item.program_receipt, program_finished=True)
@@ -1506,6 +1515,19 @@ async def native_review_status(profile, conversation, config, batch=None):
                 "state": receipt.get("state"), "source_gaps": receipt.get("source_gaps", job.get("source_gaps")),
             }.items() if value is not None}
     return report
+
+
+@app.post("/internal/memory-review/cli-receipt")
+async def cli_review_receipt(request: Request):
+    verify_api_auth(request)
+    ticket = request.headers.get("x-review-ticket", "")
+    if not native_review.HANDLE.fullmatch(ticket):
+        raise HTTPException(status_code=400, detail="Invalid review ticket.")
+    profile = state.active_profile_id()
+    row = await asyncio.to_thread(state.memory_review.sources.cli_receipt, profile, ticket)
+    if not row or profile != state.active_profile_id():
+        raise HTTPException(status_code=404, detail="No receipt in this profile.")
+    return row
 
 
 @app.post("/internal/memory-review/source")
@@ -1877,7 +1899,7 @@ async def recover_review_final(ext, config, job):
 
 
 async def run_scheduled_reviews(bridge):
-    if bridge is not state or bridge.browser.busy():
+    if bridge is not state:
         return
     profiles = (bridge.config.get("profiles") or {}).get("items", {})
     for profile in profiles:
@@ -1886,6 +1908,12 @@ async def run_scheduled_reviews(bridge):
             continue
         host = state.memory_review
         try:
+            # Saved drafts belong to the original CLI, even after a tab change or restart.
+            for conversation, saved in await asyncio.to_thread(host.sources.pending_cli, profile):
+                if (profile, conversation) not in host.saving:
+                    bridge.start_turn_task(host.resume_cli(config, profile, conversation, saved))
+            if bridge.browser.busy():
+                continue
             async with state.browser.lease(background=True) as acquired:
                 if not acquired:
                     return
@@ -1909,7 +1937,8 @@ async def run_scheduled_reviews(bridge):
                     continue
                 phase = job.get("phase")
                 if phase == "submitting" and job.get("draft"):
-                    await host.submit_saved(config, job)
+                    if not job.get("cli_ticket"):
+                        await host.submit_saved(config, job)
                     continue
                 if phase == "awaiting_final":
                     if not await recover_review_final(ext, config, job):
@@ -2502,6 +2531,7 @@ async def stream_turn_chunks(
             source_origin=tracked_origin,
             source_messages=originals,
             source_turn_id=source_turn_id,
+            cli_follow=tracked_origin == "cli" and pilot_meta.get("follow_review") is True,
             memory_review_config=source_config if tracked_origin in role_memory.ORIGINS else None,
         ):
             if ev["kind"] == "thought":

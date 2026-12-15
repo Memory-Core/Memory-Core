@@ -2,6 +2,14 @@
 
 [Source index](adapters/README.md) · [七端源码](adapters/README.zh-CN.md) · [Developer guide](developer/README.md) · [开发指南](developer/README.zh-CN.md)
 
+### Contributor reward
+
+Add an adapter for a new client or fix a major compatibility issue caused by a client update. Once we review and merge your PR, you’ll receive a free Unreset V1 personal license. You can claim it as soon as the PR is merged, even if the integration hasn’t shipped in the installer yet.
+
+A major issue breaks or seriously disrupts a core workflow. Examples include a client that can no longer connect, recall memories or save new ones after an update. We welcome smaller fixes too, but they don’t qualify for a license.
+
+Email [memcore.support@gmail.com](mailto:memcore.support@gmail.com) with the merged PR link and your GitHub username. We’ll confirm authorship and arrange delivery privately. Keep your email address and license key out of public issues and PRs.
+
 ### Report a client update that broke something
 
 1. Search existing issues. Include the client version, OS, adapter revision and the last version that worked if known.
@@ -18,6 +26,16 @@
 Community maintainers look after their integrations. A merged patch does not automatically enter the installer. Inclusion in a customer release has a separate compatibility check.
 
 ### 中文
+
+#### 社区贡献奖励
+
+为新客户端开发适配器，或修复客户端升级造成的重大兼容问题，PR 经审核合并后，我们会送你一份 Unreset V1 个人版授权。合并后即可领取，无需等到适配器随安装包发布。
+
+重大兼容问题会导致核心功能失效或严重受阻，例如客户端升级后无法接入、无法召回记忆或无法保存新记忆。普通小修也欢迎提交，但不在赠送授权的范围内。
+
+请把已合并的 PR 链接和 GitHub 用户名发到 [memcore.support@gmail.com](mailto:memcore.support@gmail.com)。我们会核对贡献者身份，私下发放授权。请在邮件中沟通领取信息，保护好个人邮箱和激活码。
+
+#### 如何参与
 
 **报错**　先搜索已有 Issue，写明操作系统、宿主版本、适配器版本、最后可用版本和最小复现。使用虚构人物和空测试角色。只附脱敏错误摘要。私密问题请发[支持邮箱](mailto:memcore.support@gmail.com)。
 

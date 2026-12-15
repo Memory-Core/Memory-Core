@@ -7,7 +7,7 @@ lazily.
 
 from __future__ import annotations
 
-from contextlib import suppress
+from contextlib import nullcontext, suppress
 from dataclasses import dataclass
 import logging
 from typing import Any, Dict, Optional, Tuple
@@ -173,7 +173,9 @@ def run_tool_round(
     if reply is None:
         maybe_prepare(agent, messages, origin="tool-batch")
 
-    agent._execute_tool_calls(assistant_message, messages, effective_task_id, api_call_count)
+    scope = getattr(reply, "submission_scope", None)
+    with scope(messages) if scope is not None else nullcontext():
+        agent._execute_tool_calls(assistant_message, messages, effective_task_id, api_call_count)
     from hermes_cli.observability.shared_metrics_harness import finish_tool_round
 
     finish_tool_round(agent)

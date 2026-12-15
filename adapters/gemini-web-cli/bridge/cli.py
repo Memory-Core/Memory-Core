@@ -15,6 +15,7 @@ Features:
 from __future__ import annotations
 
 import argparse
+import asyncio
 import atexit
 import codecs
 import ctypes
@@ -947,19 +948,22 @@ def stream_rich(
     last_trace_store: Optional[Dict[str, Any]] = None,
     state_cache: Optional[Dict[str, Any]] = None,
     memory_query: str = "",
+    pending_reviews: Optional[dict[str, str]] = None,
 ) -> int:
     """True zero-flicker streaming with Gemini ✦ rolling single-line thinking (agy style), pinned bottom bar, and One-Dark code highlighting."""
     url = f"{base_url}/v1beta/models/gemini-web:streamGenerateContent?alt=sse"
     headers = {"x-goog-api-key": token, "Content-Type": "application/json"}
     payload = {"contents": [{"role": "user", "parts": [{"text": prompt}]}]}
 
-    payload["bridgeRoleMemory"] = {"origin": "cli", "query": memory_query}
+    payload["bridgeRoleMemory"] = {"origin": "cli", "query": memory_query,
+                                   "follow_review": pending_reviews is not None}
     expand_thoughts = trace_mode == "expanded"
     hide_thoughts = trace_mode == "hidden"
     renderer = _StreamRenderer(expand_thoughts=expand_thoughts)
     answer_chunks: list[str] = []
     has_answer = False
     has_output = False
+    receipt = {}
     spinner_lock = threading.Lock()
     spinner_stop = threading.Event()
     spinner_active = True
@@ -1048,7 +1052,7 @@ def stream_rich(
 
             buf = ""
             decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
-            for chunk_bytes in resp.iter_bytes(chunk_size=128):
+            for chunk_bytes in resp.iter_bytes():
                 if not chunk_bytes:
                     continue
                 buf += decoder.decode(chunk_bytes, final=False)
@@ -1061,6 +1065,9 @@ def stream_rich(
                         frame = json.loads(line[6:])
                     except Exception:
                         continue
+                    receipt = frame.get("bridgeMemoryReceipt") or {}
+                    if pending_reviews is not None and receipt.get("cli_ticket"):
+                        pending_reviews[receipt["cli_ticket"]] = receipt["batch"]
                     for cand in frame.get("candidates") or []:
                         for part in (cand.get("content") or {}).get("parts") or []:
                             txt = part.get("text")
@@ -1127,7 +1134,7 @@ def stream_rich(
                 last_trace_store["steps"] = []
                 last_trace_store["elapsed_s"] = 0
                 last_trace_store["block_rows"] = 0
-        if not has_output:
+        if not has_output and not (pending_reviews and receipt.get("cli_ticket")):
             console.print("[#64748b](empty response)[/]")
         return 0
     except KeyboardInterrupt:
@@ -1308,6 +1315,30 @@ def toggle_browser_window(console: Console, client: httpx.Client, base_url: str,
         console.print(f"[bold #ef4444]切换网页窗口失败:[/] {exc}")
 
 
+async def follow_reviews(client, base_url, token, pending, console):
+    # Run only while the original TUI is at its prompt. No model or tab lookup.
+    while pending:
+        for ticket, batch in tuple(pending.items()):
+            try:
+                response = await asyncio.to_thread(
+                    client.post, f"{base_url}/internal/memory-review/cli-receipt",
+                    headers={"x-goog-api-key": token, "x-review-ticket": ticket}, timeout=3)
+                response.raise_for_status()
+                row = response.json()
+            except (httpx.HTTPError, ValueError):
+                continue
+            if row.get("batch") != batch or row.get("text") is None:
+                continue
+            if not row["text"]:
+                pending.pop(ticket, None)
+                continue
+            message = f"原会话 {row['conversation']} · {batch}\n{row['text']}"
+            await run_in_terminal(lambda: console.print(Text(message)))
+            pending.pop(ticket, None)
+        if pending:
+            await asyncio.sleep(2)
+
+
 def run_tui(client: httpx.Client, base_url: str, token: str) -> int:
     install_windows_close_hook()
     console = Console()
@@ -1387,6 +1418,12 @@ def run_tui(client: httpx.Client, base_url: str, token: str) -> int:
         reserved_commands=reserved_cmds,
     )
 
+    pending_reviews = {}
+
+    def monitor_reviews():
+        if pending_reviews:
+            session.app.create_background_task(follow_reviews(client, base_url, token, pending_reviews, console))
+
     def _send_turn(prompt_text: str, *, memory_query: str = "") -> Tuple[int, str]:
         prepared = feature_router.preprocess_prompt(prompt_text, console)
         console.print()
@@ -1400,6 +1437,7 @@ def run_tui(client: httpx.Client, base_url: str, token: str) -> int:
             last_trace_store=last_trace,
             state_cache=state_cache,
             memory_query=memory_query,
+            pending_reviews=pending_reviews,
         )
         if last_trace.get("steps"):
             turn_history.append(
@@ -1428,7 +1466,7 @@ def run_tui(client: httpx.Client, base_url: str, token: str) -> int:
     while True:
         console.print(Rule(style="#334155"))
         try:
-            user_in = session.prompt([("class:prompt", "❯ ")]).strip()
+            user_in = session.prompt([("class:prompt", "❯ ")], pre_run=monitor_reviews).strip()
         except KeyboardInterrupt:
             continue
         except EOFError:

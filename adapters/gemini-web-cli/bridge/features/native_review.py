@@ -137,6 +137,7 @@ class ReviewTurn:
     lifetime: float
     boundary: str | None = None
     resume_batch: str | None = None
+    saving_batch: str | None = None
     bound_conversation: str = ""
     observed_branch: dict | None = None
     legacy_pending: bool = False
@@ -173,6 +174,7 @@ class NativeReviewHost:
     def __init__(self, ledger_path):
         self.sources = SourceLedger(ledger_path)
         self.handles = {}
+        self.saving = set()
 
     def sign(self, turn, timeout, *, boundary=None, resume_batch=None, due=False):
         token = secrets.token_urlsafe(32)
@@ -256,6 +258,8 @@ class NativeReviewHost:
             await self.event(config, "verify", "invalid_sample")
             return {"state": "source_gaps", "source_gaps": snap["gaps"]}
         if op == "prepare":
+            if item.saving_batch:
+                return {"state": "verification_pending", "batch": item.saving_batch}
             key = args.get("query")
             async with item.lock:
                 if self.live(state, token) is not item:
@@ -363,6 +367,7 @@ class NativeReviewHost:
                                       (conversation, data if not data.get("batch") else {}))
         if data.get("phase") in ("complete", "rotated", "superseded"):
             data = {}
+        data = {key: value for key, value in data.items() if key != "cli_ticket"}
         origin = item.browser.origin
         cutoff = data.get("cutoff")
         if not cutoff:
@@ -373,6 +378,34 @@ class NativeReviewHost:
                             cutoff=cutoff, resume_query=resume_query, retry_at=time.time() + 60)
         saved = await asyncio.to_thread(self.sources.save_job, profile, conversation, item.journal)
         item.deferred = not saved
+
+    async def queue_cli(self, config, item, draft):
+        data = dict(item.journal, draft=draft, phase="submitting", retry_at=0,
+                    cli_ticket=secrets.token_urlsafe(32))
+        _, profile, conversation = data["snapshot"]["thread"].split(":")
+        conversation = data.get("job_conversation", conversation)
+        if not await asyncio.to_thread(self.sources.save_job, profile, conversation, data):
+            return {"batch": draft["batch"], "state": "submission_conflict",
+                    "receipt_text": "原会话有另一批待处理，本次未排入保存。"}
+        return {"batch": draft["batch"], "state": "verification_pending",
+                "cli_ticket": data["cli_ticket"]}
+
+    async def resume_cli(self, config, profile, conversation, job):
+        key = (profile, conversation)
+        if key in self.saving:
+            return
+        self.saving.add(key)
+        try:
+            current = await asyncio.to_thread(self.sources.job, profile, conversation)
+            if (current != job or current.get("phase") != "submitting"
+                    or current["snapshot"]["thread"].split(":")[1] != profile
+                    or current["draft"]["batch"] != current["batch"]):
+                return
+            await self.submit_saved(config, dict(job, retry_at=time.time() + 60), resume_saved=bool(job["retry_at"]))
+        except (OSError, ValueError, RuntimeError, sqlite3.Error, KeyError, TypeError):
+            logger.exception("CLI review could not be verified")
+        finally:
+            self.saving.discard(key)
 
     async def submit(self, config, item, draft):
         data = dict(item.journal, draft=draft, phase="submitting", retry_at=time.time() + 60)

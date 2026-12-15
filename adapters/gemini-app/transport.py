@@ -1,16 +1,11 @@
-"""Role-bound Memory Core transport for the 6.0.6 Linux Local Shell MCP worker."""
+"""Role-bound Memory Core transport for the Windows Local Shell MCP service."""
 
 import argparse
 from hashlib import sha256
 from io import StringIO
 import json
-import os
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import re
-from select import select
-import socket
-import stat
-import subprocess
 import sys
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
@@ -18,8 +13,6 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 PROTOCOL = 1
 LIMIT = 512 * 1024
-DEFAULT_SOCKET = "/tmp/memory-core-gemini/relay.sock"
-HELLO = {"protocol": PROTOCOL, "limit": LIMIT}
 HOT_NAMES = {"USER.md", "MEMORY.md", "SELF_NOTE.md", "CURRENT_STATE.md"}
 WINDOWS_RESERVED = re.compile(r"CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[1-9¹²³]", re.I)
 CORE_ACTIONS = {"save-fact": "save_fact", "fact-get": "get_fact", "fact-correct": "correct_fact",
@@ -57,7 +50,7 @@ def valid_history_request(op, value):
 
 
 class Rejected(ValueError):
-    """A protocol error whose stable code can be sent across the socket."""
+    """A protocol error with a stable code in replies."""
 
     def __init__(self, code, *, path=None, reason=None):
         super().__init__(code)
@@ -457,120 +450,6 @@ def serve(binding, requests, replies, *, ignore_invalid_frames=False):
             write(replies, handle(binding, value))
 
 
-def socket_path(name):
-    path = PurePosixPath(name)
-    if (len(path.parts) != 4 or path.parts[:2] != ("/", "tmp") or name != path.as_posix()
-            or any(not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", part) for part in path.parts[2:])
-            or not path.name.endswith(".sock") or len(name.encode()) > 103):
-        raise Rejected("invalid_socket_path")
-    return path
-
-
-def relay(name):
-    import fcntl
-
-    os.umask(0o077)
-    path = Path(socket_path(name))
-    path.parent.mkdir(mode=0o700, exist_ok=True)
-    parent = path.parent.lstat()
-    if not stat.S_ISDIR(parent.st_mode) or parent.st_uid != os.getuid() or parent.st_mode & 0o077:
-        raise Rejected("unsafe_socket_directory")
-    lock = path.with_suffix(".lock")
-    with os.fdopen(os.open(lock, os.O_CREAT | os.O_NOFOLLOW | os.O_RDWR | os.O_NONBLOCK, 0o600), "r+") as ownership:
-        info = os.fstat(ownership.fileno())
-        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
-            raise Rejected("unsafe_socket_lock")
-        fcntl.flock(ownership, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if os.path.lexists(path):
-            existing = path.lstat()
-            if not stat.S_ISSOCK(existing.st_mode) or existing.st_uid != os.getuid():
-                raise Rejected("unsafe_socket_file")
-            with socket.socket(socket.AF_UNIX) as probe:
-                probe.settimeout(1)
-                try:
-                    probe.connect(str(path))
-                except ConnectionRefusedError:
-                    path.unlink()
-                else:
-                    raise Rejected("socket_in_use")
-        with socket.socket(socket.AF_UNIX) as server:
-            server.bind(str(path))
-            created = path.lstat()
-            try:
-                server.listen(4)
-                write(sys.stdout.buffer, HELLO)
-                while True:
-                    ready, _, _ = select([server, sys.stdin.buffer], [], [])
-                    if sys.stdin.buffer in ready:
-                        return
-                    client, _ = server.accept()
-                    with client:
-                        client.settimeout(5)
-                        try:
-                            with client.makefile("rb") as stream:
-                                request = receive(stream)
-                            validate(request)
-                        except (EOFError, OSError, ValueError) as exc:
-                            result = error(str(exc) if isinstance(exc, Rejected) else "invalid_request")
-                        else:
-                            try:
-                                write(sys.stdout.buffer, request)
-                                result = receive(sys.stdin.buffer)
-                            except (EOFError, OSError, ValueError):
-                                try:
-                                    client.sendall(frame(error("host_disconnected")))
-                                except OSError:
-                                    pass
-                                return
-                        try:
-                            client.sendall(frame(result))
-                        except OSError:
-                            pass
-            finally:
-                try:
-                    current = path.lstat()
-                    if (current.st_dev, current.st_ino) == (created.st_dev, created.st_ino):
-                        path.unlink()
-                except FileNotFoundError:
-                    pass
-
-
-def launch(binding, args):
-    script = PurePosixPath(args.container_script)
-    if not script.is_absolute() or ".." in script.parts or script.name != "transport.py":
-        raise Rejected("invalid_container_script")
-    for value in (args.container, args.container_user):
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", value):
-            raise Rejected("invalid_container_binding")
-    cmd = [args.docker, "exec", "-i", "--user", args.container_user, args.container, "python3", "-IB",
-           str(script), "--socket", str(socket_path(args.socket)), "relay", "--protocol", str(PROTOCOL)]
-    with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as child:
-        try:
-            if receive(child.stdout) != HELLO:
-                raise Rejected("incompatible_relay")
-            print("Memory Core relay ready", file=sys.stderr, flush=True)
-            serve(binding, child.stdout, child.stdin)
-        finally:
-            child.stdin.close()
-            try:
-                child.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                child.terminate()
-    if child.returncode:
-        raise Rejected("relay_stopped")
-
-
-def client(name, value):
-    validate(value)
-    data = frame(value)
-    with socket.socket(socket.AF_UNIX) as conn:
-        conn.settimeout(180)
-        conn.connect(str(socket_path(name)))
-        conn.sendall(data)
-        with conn.makefile("rb") as stream:
-            return receive(stream)
-
-
 def client_request(args):
     op = args.op
     if op == "mc21":
@@ -619,20 +498,13 @@ def client_request(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--socket", default=DEFAULT_SOCKET)
+    parser.add_argument("--profile", type=Path, help="Installed Gemini App profile")
     commands = parser.add_subparsers(dest="op", required=True)
-    host = commands.add_parser("host")
     stdio = commands.add_parser("stdio")
-    for entry in (host, stdio):
-        entry.add_argument("--product-root", type=Path, required=True)
-        entry.add_argument("--role", required=True)
-        entry.add_argument("--web-cli-profile", type=Path)
-        entry.add_argument("--shared-app", action="store_true")
-    host.add_argument("--docker", default="docker")
-    host.add_argument("--container", required=True)
-    host.add_argument("--container-user", default="agent")
-    host.add_argument("--container-script", required=True)
-    commands.add_parser("relay").add_argument("--protocol", type=int, choices=(PROTOCOL,), required=True)
+    stdio.add_argument("--product-root", type=Path, required=True)
+    stdio.add_argument("--role", required=True)
+    stdio.add_argument("--web-cli-profile", type=Path)
+    stdio.add_argument("--shared-app", action="store_true")
     query = commands.add_parser("query")
     query.add_argument("--archive")
     query.add_argument("--include-supporting-facts", action="store_true")
@@ -688,16 +560,19 @@ def main():
     args = parser.parse_args()
 
     try:
-        if args.op == "relay":
-            relay(args.socket)
-        elif args.op in ("host", "stdio"):
+        if args.op == "stdio":
             binding = Binding(args.product_root, args.role, args.web_cli_profile, shared_app=args.shared_app)
-            if args.op == "host":
-                launch(binding, args)
-            else:
-                serve(binding, sys.stdin.buffer, sys.stdout.buffer, ignore_invalid_frames=True)
+            serve(binding, sys.stdin.buffer, sys.stdout.buffer, ignore_invalid_frames=True)
         else:
-            result = client(args.socket, client_request(args))
+            if args.profile is None:
+                parser.error("--profile is required")
+            # Isolated Python does not put the script directory on sys.path.
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from deploy import load, paired_binding, runtime
+
+            profile = args.profile.resolve(strict=True)
+            binding = paired_binding(load(profile), runtime(profile))
+            result = handle(binding, client_request(args))
             if result.get("ok") is not True:
                 write(sys.stderr.buffer, result)
                 return 2
@@ -711,7 +586,7 @@ def main():
                 write(sys.stdout.buffer, payload)
                 if args.op == "submit" and payload["status"] not in {"pending", "confirmed", "duplicate_content"}:
                     return 2
-    except (EOFError, OSError, ValueError) as exc:
+    except (EOFError, OSError, ValueError, KeyError) as exc:
         code = str(exc) if isinstance(exc, Rejected) else "transport_unavailable"
         write(sys.stderr.buffer, error(code))
         return 2

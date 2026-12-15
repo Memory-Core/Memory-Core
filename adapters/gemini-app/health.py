@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 import re
 from urllib.error import HTTPError
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -14,7 +15,10 @@ class NoRedirect(HTTPRedirectHandler):
 def response(url, headers=None, message=None):
     data = json.dumps(message).encode() if message is not None else None
     request = Request(url, headers=headers or {}, data=data)
-    with build_opener(NoRedirect).open(request, timeout=4) as reply:
+    handlers = [NoRedirect]
+    if urlsplit(url).hostname == "127.0.0.1":
+        handlers.append(ProxyHandler({}))
+    with build_opener(*handlers).open(request, timeout=4) as reply:
         if reply.status in (202, 204):
             return None, reply.headers
         if reply.headers.get_content_type() == "text/event-stream":
@@ -28,6 +32,25 @@ def response(url, headers=None, message=None):
                         return value, reply.headers
             raise ValueError("missing RPC reply")
         return json.loads(reply.read(262144)), reply.headers
+
+
+def local_check(port):
+    origin = f"http://127.0.0.1:{port}"
+    try:
+        result, _ = response(origin + "/healthz")
+    except (OSError, ValueError):
+        return False
+    if result != {"ok": True}:
+        return False
+    try:
+        response(origin + "/mcp", {"Content-Type": "application/json",
+                                   "Accept": "application/json, text/event-stream"},
+                 {"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+    except HTTPError as error:
+        return error.code == 401 and "Bearer" in error.headers.get("WWW-Authenticate", "")
+    except (OSError, ValueError):
+        return False
+    return False
 
 
 def public_check(origin):

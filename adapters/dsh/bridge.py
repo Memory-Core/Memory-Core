@@ -39,7 +39,7 @@ MC = {
     "source": ("Read frozen originals by ID, index or sequential page, or inspect old memory by ID. Choose one mode.",
                obj({"batch":STRING, "index":{"type":"boolean"}, "uid":STRING,
                     "uids":{"type":"array","items":STRING},"history":{"type":"array","items":STRING}, **PAGE_FIELDS})),
-    "submit": ("Submit an MC 2.1 draft or its revision patches. Include facts and edits, and either integration or a zero_fact_reason for empty facts. Optional observations and revision-guarded fact_corrections.", obj({"batch":STRING,"payload":submission_payload_schema(), "finish_turn":{"type":"boolean"}}, ("batch","payload"))),
+    "submit": ("Submit an MC 2.1 draft or its revision patches. Include facts and edits, and either integration or a zero_fact_reason for empty facts. Optional observations and revision-guarded fact_corrections. Set finish_turn=true on final handoff.", obj({"batch":STRING,"payload":submission_payload_schema(), "finish_turn":{"type":"boolean"}}, ("batch","payload"))),
     "status": ("Read this role's MC receipts. Use prepare with the original batch ID to resume it.", obj({"batch":STRING})),
     "rotation_status": ("Read the current DSH session's latest native pressure sample, MC batch and resulting checkpoint.",obj()),
 }

@@ -11,8 +11,8 @@ Choose a client to trace a callback or fix an integration. For a new client, sta
 | [DeepSeek Harness](dsh/README.md) | Cordis registration, original messages, tool routing and compression callbacks | [plugin.mjs](dsh/plugin.mjs) |
 | [Antigravity](antigravity/README.md) | Journal reads, desktop context, native tool events, ACP messages and delivery UI | [antigravity_host.py](antigravity/antigravity_host.py) |
 | [Hermes](hermes/README.md) | Provider registration, session callbacks, host changes, configuration and launch | [provider/host_events.py](hermes/provider/host_events.py) |
-| [Gemini App](gemini-app/README.md) | Container deployment, frames, role binding and service discovery | [transport.py](gemini-app/transport.py) |
-| [Gemini Web CLI](gemini-web-cli/README.md) | Local service, browser session, source capture, CLI and callbacks | [bridge/features/native_review.py](gemini-web-cli/bridge/features/native_review.py) |
+| [Gemini App](gemini-app/README.md) | Windows service, role binding, OAuth discovery and shared Local Shell MCP | [transport.py](gemini-app/transport.py) |
+| [Gemini Web CLI](gemini-web-cli/README.md) | Browser session, shared MCP connection, source capture, CLI and callbacks | [bridge/features/native_review.py](gemini-web-cli/bridge/features/native_review.py) |
 
 ## Try it offline
 

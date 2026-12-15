@@ -77,6 +77,8 @@ See how [Codex handles a new message](adapters/codex/hook.py) or how [Claude Cod
 
 [Browse all seven adapters](adapters/README.md) · [Connect a client](developer/README.md) · [Community adapters](adapters/community/README.md) · [Report a compatibility issue](https://github.com/Unreset/Unreset/issues/new?template=adapter-bug.md) · [Contribute](CONTRIBUTING.md)
 
+**Contributor reward.** Add an adapter for a new client or fix a major compatibility issue caused by a client update. Once we review and merge your PR, you’ll receive a free Unreset V1 personal license. [How to claim it](CONTRIBUTING.md#contributor-reward)
+
 ### Getting started
 
 [![Buy Unreset · 立即购买](assets/buy-unreset.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)

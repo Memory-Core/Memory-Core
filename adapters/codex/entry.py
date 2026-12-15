@@ -103,6 +103,8 @@ def native_handoff(control, event, *, notify=False, style="summary"):
         if draft_count == 1 and str(error) == "invalid terminal review frame":
             return {"decision": "block", "reason": PROMPTS["invalid_final"]}
         return report(PROMPTS["unverified"])
+    if result.get("state") == "queued":
+        return {"continue": False}
     if result.get("state") in ("lookup_pending", "lookup_required"):
         return report(PROMPTS["lookup_pending"])
     if result.get("state") == "needs_patch":
@@ -161,7 +163,7 @@ async def serve(folder):
                             "items": {"type": "string"}}, "index": {"const": True},
                     "history": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"type": "string"}},
                     **PAGE_FIELDS}),
-        SUBMIT: ("Submit the original batch's structured draft or revision patch. Follow the contract returned by prepare.",
+        SUBMIT: ("Submit the original batch's structured draft or revision patch. Follow the contract returned by prepare. Set finish_turn=true for a final handoff.",
                  {"batch": {"type": "string"}, "payload": submission_payload_schema(), "finish_turn": {"type": "boolean"}}),
         STATUS: ("Read receipts; use batch to read the same installed role's receipt from another thread.", {"batch":{"type":"string"}}),
     }

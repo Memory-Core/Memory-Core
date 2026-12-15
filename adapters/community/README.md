@@ -2,6 +2,10 @@
 
 [Start with a template](../../developer/README.md) · [从示例开始](../../developer/README.zh-CN.md) · [Contribute](../../CONTRIBUTING.md)
 
+**Contributor reward.** Add an adapter for a new client or fix a major compatibility issue caused by a client update. Once we review and merge your PR, you’ll receive a free Unreset V1 personal license. [Claim your license](../../CONTRIBUTING.md#contributor-reward)
+
+**社区贡献奖励**　为新客户端开发适配器，或修复客户端升级造成的重大兼容问题，PR 经审核合并后，我们会送你一份 Unreset V1 个人版授权。[领取方式](../../CONTRIBUTING.md#社区贡献奖励)
+
 This catalog has no community submissions yet. The [seven V1 integrations](../README.md) are maintained separately.
 
 To add a client, create a folder with a short name. Include your source, README, license details, an offline test and an entry below. Identify the maintainer by public handle. Document any data sent to third parties. State which versions and features you actually tested.

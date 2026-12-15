@@ -4,7 +4,11 @@
 
 Local service, browser session, source capture, CLI and callbacks. The browser session and role-bound process run separately. The adapter tracks message delivery, local review jobs and the conversation range already processed. The commercial runtime verifies memory writes and decides when a review is complete. The browser extension and optional transport resources ship with the product. Keep generated credentials and browser profiles private.
 
+You can pair the CLI with the [Gemini App connector](../gemini-app/README.md) for the same role. Setup leaves the service off. Once you start it and grant OAuth access, Gemini can run local commands and read or write files with your Windows user permissions, including files outside the memory directory. Authorize only a trusted account.
+
 本机服务、浏览器会话、原文读取、命令行与回调。原生网页会话与角色进程分开运行。适配器记录消息有没有送达、整理任务停在哪一步、当前会话已经处理到哪里。商业运行时校验记忆写入结果，并判断这一批整理是否完成。浏览器扩展和专用通道资源随产品提供。请勿把生成的浏览器配置或令牌提交到仓库。
+
+同一角色可与 [Gemini App](../gemini-app/README.md) 共用 Local Shell MCP。安装时不启动连接器。启动并通过 OAuth 授权后，Gemini 能以当前 Windows 用户身份执行本机命令、读写该用户有权访问的文件，范围不限于记忆目录。请只授权可信账号。
 
 [Setup code](setup.py) · [Host descriptor](adapter.json) · [Source and license map](../FILES.csv)
 

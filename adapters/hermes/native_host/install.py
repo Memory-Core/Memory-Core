@@ -17,6 +17,7 @@ FILES = MANIFEST["files"]
 BASE = MANIFEST["hermes_commit"]
 UPGRADE_SNAPSHOTS = (
     ("source_previous_manifest", "source_previous_distribution"),
+    ("deferred_receipt_previous_manifest", "deferred_receipt_previous_distribution"),
     ("b_late_tools_previous_manifest", "b_late_tools_previous_distribution"),
     ("opt_pack_c_previous_manifest", "opt_pack_c_previous_distribution"),
     ("wave2_previous_manifest", "wave2_previous_distribution"),

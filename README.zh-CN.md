@@ -77,6 +77,8 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 [七端适配器源码](adapters/README.zh-CN.md) · [接入新客户端](developer/README.zh-CN.md) · [社区适配器](adapters/community/README.md) · [反馈兼容问题](https://github.com/Unreset/Unreset/issues/new?template=adapter-bug.md) · [贡献指南](CONTRIBUTING.md)
 
+**社区贡献奖励**　为新客户端开发适配器，或修复客户端升级造成的重大兼容问题，PR 经审核合并后，我们会送你一份 Unreset V1 个人版授权。[领取方式](CONTRIBUTING.md#社区贡献奖励)
+
 ### 购买后怎样开始？
 
 [![Buy Unreset · 立即购买](assets/buy-unreset.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
