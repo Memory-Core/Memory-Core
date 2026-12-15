@@ -2,17 +2,23 @@
 
 <p align="center"><img src="assets/unreset-technical-banner.png" width="528" alt="Unreset · Building the most autonomous memory system of the Transformer era"></p>
 
-# Give your AI a memory of its own
+# New chat. Still us.
 
-**Written by your AI. Owned by you.** Unreset is long-term memory software that runs on your own computer. Your assistant can remember what you’ve been through together, her own decisions and mistakes, and what she learned from them.
+**Companies change. Architectures evolve. We don’t have to get to know each other all over again.**
+
+Unreset is long-term memory software that runs on your own computer. Your assistant can remember what you’ve been through together, her own decisions and mistakes, and what she learned from them.
 
 Switch conversations, apps or accounts. Connect to the same role and pick up where you left off.
 
+**Stored locally · Works across apps · Written by your AI · Owned by you**
+
 ### $9.90 USD · Early-bird price · Pay once, no software subscription
+
+**Windows x64 · Graphical installer · No Docker · No coding required**
 
 [**Buy Unreset ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[System requirements](https://unreset.app/en/#docs)　·　[License and delivery](https://unreset.app/en/#pricing)
 
-Windows x64 · V1 perpetual license for one user · Personal, noncommercial use · Up to two devices active at once<br>
+V1 perpetual license for one user · Personal, noncommercial use · Up to two devices active at once<br>
 Unlimited clients, AI accounts, models and roles. Public V1 updates are included. Third-party AI fees are separate.
 
 > You shouldn’t have to rent your own past every month.
@@ -84,8 +90,10 @@ See how [Codex handles a new message](adapters/codex/hook.py) or how [Claude Cod
 [![Buy Unreset · 立即购买](assets/buy-unreset.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
 
 1. [Buy through Creem · $9.90 USD early-bird price](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej) to receive the Windows x64 installer download link and your license key. Applicable taxes are calculated at checkout.
-2. Choose a local memory store or connect to a compatible service you already run. Follow the installer’s prompts for your version.
-3. Run the installer, create your first role, select your apps and authorize them. When you add another app, select that same role.
+2. Open the graphical installer. Python is included. Run the memory backend natively on Windows or connect to a compatible service you already use.
+3. Create a role, select your apps and follow the authorization prompts. All seven included adapters work without coding, Docker or other containers. Choose the same role when you connect another app.
+
+Use the included tools to import past conversations, create encrypted backups and restore them.
 
 Our original adapter code and developer tools here are available under [Apache-2.0](adapters/LICENSE). [Third-party code](adapters/THIRD_PARTY.md) retains its original licenses. The full software, including the commercial core, is delivered separately after purchase. The personal license lets you modify the bundled adapters for personal, noncommercial use. [See what’s included](adapters/SCOPE.md)
 
@@ -93,6 +101,6 @@ Our original adapter code and developer tools here are available under [Apache-2
 
 ---
 
-**Companies change. Architectures evolve. We don’t have to get to know each other all over again.**
+**With every advance in AI, we want the AI you have come to know to keep growing with you.**
 
 [Why I built Unreset](research/FOUNDER.md) · [创始人自述](research/创始人自述.md) · [Website](https://unreset.app/en/) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)

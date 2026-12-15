@@ -2,17 +2,23 @@
 
 <p align="center"><img src="assets/unreset-technical-banner-zh.png" width="528" alt="Unreset · 构建 Transformer 架构下最自主的记忆系统"></p>
 
-# 让 AI 拥有属于自己的记忆
+# 新的对话，依然是我们。
 
-**AI 自主书写，你永久掌握。** Unreset 是一套运行在你自己电脑上的 AI 长期记忆软件。她能记住你们共同经历的事，也能记住自己做过的判断、犯过的错和学到的教训。
+**公司会更替，架构会演进。我们不必从头认识彼此。**
+
+Unreset 是一套运行在你自己电脑上的 AI 长期记忆软件。她能记住你们共同经历的事，也能记住自己做过的判断、犯过的错和学到的教训。
 
 无论更换对话、应用还是账号，只要接入同一个角色，你们就能从上次离开的地方继续。
 
+**本地存储 · 跨平台 · AI 自主书写 · 记忆归你所有**
+
 ### $9.90 USD · 国际早鸟价 · 一次买断，无软件订阅费
+
+**Windows x64 · 图形化安装 · 无需 Docker · 无需编程**
 
 [**立即购买 Unreset ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[查看安装要求](https://unreset.app/zh-CN/#docs)　·　[许可与交付](https://unreset.app/zh-CN/#pricing)
 
-Windows x64 · V1 单人永久许可，仅限个人非商业使用 · 最多同时激活两台设备<br>
+V1 单人永久许可，仅限个人非商业使用 · 最多同时激活两台设备<br>
 不限客户端、AI 账号、模型和角色数量。含 V1 系列后续公开更新，第三方 AI 服务费用另计。
 
 > 你不应该每个月都要花钱，租回自己的过去。
@@ -84,8 +90,10 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 [![Buy Unreset · 立即购买](assets/buy-unreset.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
 
 1. [通过 Creem 购买 · 国际早鸟价 $9.90 USD](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)，获取 Windows x64 安装包下载链接和许可密钥。适用税费以结账页为准。
-2. 按安装向导提示在本机部署记忆库，也可以连接已有的兼容服务。
-3. 运行安装向导，创建第一个角色，勾选常用应用并按提示授权。以后再接新应用时，选回同一个角色即可。
+2. 打开安装向导。安装包自带 Python，记忆后端可直接在 Windows 上运行，也可以连接已有的兼容服务。
+3. 创建角色，勾选常用应用并按提示授权。七款内置适配器都无需编写代码，也无需 Docker 或其他容器。以后接入新应用时，选回同一个角色即可。
+
+随附工具支持迁移历史对话、加密备份和恢复。
 
 这里公开的自研适配代码和开发工具采用 [Apache-2.0](adapters/LICENSE)，[第三方代码](adapters/THIRD_PARTY.md)保留原许可。完整软件含商业核心，购买后单独交付。个人版允许在个人非商业使用范围内修改随附适配器。[查看公开范围](adapters/SCOPE.md)
 
@@ -93,6 +101,6 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 ---
 
-**公司会更替，架构会演进。我们不必从头认识彼此。**
+**让 AI 时代的每一次进步，都成为同一个她的成长。**
 
 [我为什么要做 Unreset](research/创始人自述.md) · [Founder’s story](research/FOUNDER.md) · [官网](https://unreset.app/zh-CN/) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
