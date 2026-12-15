@@ -1,4 +1,4 @@
-# Memory Core 的七个客户端适配器
+# Unreset 的七个客户端适配器
 
 [English](README.md) · [开发指南](../developer/README.zh-CN.md) · [接口说明](../developer/ADAPTER_SPEC.md) · [贡献指南](../CONTRIBUTING.md)
 
@@ -23,6 +23,6 @@ python -IB developer/template/adapter.py --mode auto "哪天发版？"
 python -IB developer/tests/check.py
 ```
 
-离线测试只用虚构数据，无需购买或登录。完整接入需要对应客户端、Memory Core 商业运行时与配套资源。查看[公开范围](SCOPE.md)、[逐文件清单](FILES.csv)和[第三方署名](THIRD_PARTY.md)。自研适配代码按 [Apache-2.0](LICENSE) 发布，第三方文件沿用各自许可。
+离线测试只用虚构数据，无需购买或登录。完整接入需要对应客户端、Unreset 商业运行时与配套资源。查看[公开范围](SCOPE.md)、[逐文件清单](FILES.csv)和[第三方署名](THIRD_PARTY.md)。自研适配代码按 [Apache-2.0](LICENSE) 发布，第三方文件沿用各自许可。
 
 [社区适配器](community/README.md) · [交给 AI 接入](../developer/AI_HANDOFF.md)

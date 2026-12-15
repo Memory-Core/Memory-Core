@@ -1,16 +1,16 @@
-**English** · [简体中文](README.zh-CN.md)　　[Website](https://memcore.space/en/) · [Adapter source](adapters/README.md) · [Research](research/ARTICLE.md) · [Founder’s story](research/FOUNDER.md) · [Evidence](research/EVIDENCE.md)
+**English** · [简体中文](README.zh-CN.md)　　[Website](https://unreset.app/en/) · [Adapter source](adapters/README.md) · [Research](research/ARTICLE.md) · [Founder’s story](research/FOUNDER.md) · [Evidence](research/EVIDENCE.md)
 
-<p align="center"><img src="assets/memcore-technical-banner.png" width="528" alt="Memory Core · Building the most autonomous memory system of the Transformer era"></p>
+<p align="center"><img src="assets/unreset-technical-banner.png" width="528" alt="Unreset · Building the most autonomous memory system of the Transformer era"></p>
 
 # Give your AI a memory of its own
 
-**Written by your AI. Owned by you.** Memory Core is long-term memory software that runs on your own computer. Your assistant can remember what you’ve been through together, her own decisions and mistakes, and what she learned from them.
+**Written by your AI. Owned by you.** Unreset is long-term memory software that runs on your own computer. Your assistant can remember what you’ve been through together, her own decisions and mistakes, and what she learned from them.
 
 Switch conversations, apps or accounts. Connect to the same role and pick up where you left off.
 
 ### $9.90 USD · Early-bird price · Pay once, no software subscription
 
-[**Buy Memory Core ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[System requirements](https://memcore.space/en/#docs)　·　[License and delivery](https://memcore.space/en/#pricing)
+[**Buy Unreset ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[System requirements](https://unreset.app/en/#docs)　·　[License and delivery](https://unreset.app/en/#pricing)
 
 Windows x64 · V1 perpetual license for one user · Personal, noncommercial use · Up to two devices active at once<br>
 Unlimited clients, AI accounts, models and roles. Public V1 updates are included. Third-party AI fees are separate.
@@ -19,7 +19,7 @@ Unlimited clients, AI accounts, models and roles. Public V1 updates are included
 
 ## One memory, six apps
 
-**20-second live demo · English captions**　[Watch on the website](https://memcore.space/en/#demo)
+**20-second live demo · English captions**　[Watch on the website](https://unreset.app/en/#demo)
 
 https://github.com/user-attachments/assets/a58a35d7-5b49-4854-b6f4-9cfc92ee3b7f
 
@@ -34,7 +34,7 @@ In Codex, you make dinner plans and agree to avoid late nights. In Claude Code, 
 | **92 / 96** | **5 / 5** | **61.4%** |
 | Stock Hindsight with synchronous recall scored 79 / 96 | Short test with empty stores, no extra reminder | USD 8.95 to 3.45 at the same API rates |
 
-Across 24 questions, Memory Core recorded **10 wins, 14 ties and 0 losses** against stock Hindsight with synchronous first-turn recall. The 50 days refer to the span of the conversations.
+Across 24 questions, Unreset recorded **10 wins, 14 ties and 0 losses** against stock Hindsight with synchronous first-turn recall. The 50 days refer to the span of the conversations.
 
 Two further evaluations asked whether experience changes the next answer and which answer someone would actually use.
 
@@ -43,13 +43,13 @@ Two further evaluations asked whether experience changes the next answer and whi
 
 [Four evaluations and methods](research/ARTICLE.md) · [Evidence guide](research/EVIDENCE.md) · [Answers and scores](research/Memory-Core-评测证据附录.md) · [Data](research/data/) · [Checksums](research/SHA256.txt)
 
-**[Download the bilingual articles and interactive evaluation pack](research/Memory-Core-Research-EN-ZH.zip?raw=1)**. Extract the ZIP and open `en.html` or `founder.html`. Answers, reviewer notes and recorded excerpts retain the Chinese used for evaluation.
+**[Download the bilingual articles and interactive evaluation pack](research/Unreset-Research-EN-ZH.zip?raw=1)**. Extract the ZIP and open `en.html` or `founder.html`. Answers, reviewer notes and recorded excerpts retain the Chinese used for evaluation.
 
 ## Your memories belong to you
 
 Your memory store runs in an environment you control. You decide who has access, which roles have separate memories and how to organize, back up and move them. Connect another app to the same role and future updates carry across.
 
-We don’t host or collect your conversations. If you use cloud AI, your chosen provider processes the prompts and context you send it. Initial activation and periodic license checks require internet access. Even if your license ends, you can still read, search and export your memories. [Read the privacy policy](https://memcore.space/legal/03-privacy.html)
+We don’t host or collect your conversations. If you use cloud AI, your chosen provider processes the prompts and context you send it. Initial activation and periodic license checks require internet access. Even if your license ends, you can still read, search and export your memories. [Read the privacy policy](https://unreset.app/legal/03-privacy.html)
 
 ## Your AI has a past of her own
 
@@ -67,7 +67,7 @@ That’s why we want an AI to remember its own experience.
 
 ## Connect the AI you already use
 
-**Seven adapters included.** Codex, Claude Code, Hermes, Antigravity, DeepSeek Harness, Gemini App and Gemini Web CLI. [Check support for each client](https://memcore.space/en/#connections)
+**Seven adapters included.** Codex, Claude Code, Hermes, Antigravity, DeepSeek Harness, Gemini App and Gemini Web CLI. [Check support for each client](https://unreset.app/en/#connections)
 
 **Other web chats.** Use the included template, then import on demand or schedule a daily sync. You can also bring in past chat exports from ChatGPT, Claude, DeepSeek and Gemini in batches.
 
@@ -75,22 +75,22 @@ That’s why we want an AI to remember its own experience.
 
 See how [Codex handles a new message](adapters/codex/hook.py) or how [Claude Code follows a conversation branch](adapters/claude-code/native_session.py). Or try the [offline example](developer/README.md). If the release moves to Saturday, does your assistant remember that Friday’s checks are still on? The example uses fictional data and requires no purchase or sign-in.
 
-[Browse all seven adapters](adapters/README.md) · [Connect a client](developer/README.md) · [Community adapters](adapters/community/README.md) · [Report a compatibility issue](https://github.com/Memory-Core/Memory-Core/issues/new?template=adapter-bug.md) · [Contribute](CONTRIBUTING.md)
+[Browse all seven adapters](adapters/README.md) · [Connect a client](developer/README.md) · [Community adapters](adapters/community/README.md) · [Report a compatibility issue](https://github.com/Unreset/Unreset/issues/new?template=adapter-bug.md) · [Contribute](CONTRIBUTING.md)
 
 ### Getting started
 
-[![Buy Memory Core · 立即购买](assets/buy-memory-core.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
+[![Buy Unreset · 立即购买](assets/buy-unreset.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
 
 1. [Buy through Creem · $9.90 USD early-bird price](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej) to receive the Windows x64 installer download link and your license key. Applicable taxes are calculated at checkout.
-2. Set up Docker for a local memory store or connect to a compatible service you already run. The installer includes its own Python runtime.
+2. Choose a local memory store or connect to a compatible service you already run. Follow the installer’s prompts for your version.
 3. Run the installer, create your first role, select your apps and authorize them. When you add another app, select that same role.
 
 Our original adapter code and developer tools here are available under [Apache-2.0](adapters/LICENSE). [Third-party code](adapters/THIRD_PARTY.md) retains its original licenses. The full software, including the commercial core, is delivered separately after purchase. The personal license lets you modify the bundled adapters for personal, noncommercial use. [See what’s included](adapters/SCOPE.md)
 
-[Setup guide](https://memcore.space/en/#docs) · [Software license](https://memcore.space/legal/01-license.html) · [FAQ](https://memcore.space/en/#faqList) · [Contact support](mailto:memcore.support@gmail.com)
+[Setup guide](https://unreset.app/en/#docs) · [Software license](https://unreset.app/legal/01-license.html) · [FAQ](https://unreset.app/en/#faqList) · [Contact support](mailto:memcore.support@gmail.com)
 
 ---
 
 **Companies change. Architectures evolve. We don’t have to get to know each other all over again.**
 
-[Why I built Memory Core](research/FOUNDER.md) · [创始人自述](research/创始人自述.md) · [Website](https://memcore.space/en/) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
+[Why I built Unreset](research/FOUNDER.md) · [创始人自述](research/创始人自述.md) · [Website](https://unreset.app/en/) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)

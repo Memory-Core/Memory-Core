@@ -53,7 +53,7 @@
 
 
 <line x1="52" y1="262" x2="536" y2="262" stroke="#d5dfda" />
-<text x="52" y="286" class="t-h-teal">Memory Core vs. HS sync · 10 wins, 14 ties, 0 losses</text>
+<text x="52" y="286" class="t-h-teal">Unreset vs. HS sync · 10 wins, 14 ties, 0 losses</text>
 
 
 <text x="52" y="317" class="t-b">Recall (/32)</text>
@@ -96,7 +96,7 @@
 
 <rect x="594" y="148" width="434" height="106" rx="8" fill="#f3f7f4" stroke="#9ebdb5" />
 <text x="610" y="170" class="t-h-teal">1. Review and answers at common reference rates</text>
-<text x="610" y="196" class="t-b" font-weight="700">Memory Core</text>
+<text x="610" y="196" class="t-b" font-weight="700">Unreset</text>
 <rect x="724" y="182" width="44" height="17" rx="4" fill="#08695f" /><text x="776" y="196" class="t-num-teal">$3.45 (−61.4%)</text>
 <text x="610" y="220" class="t-b">HS sync</text>
 <rect x="724" y="207" width="114" height="15" rx="4" fill="#b45332" /><text x="846" y="219" class="t-num-org">$8.95 (2.6×)</text>

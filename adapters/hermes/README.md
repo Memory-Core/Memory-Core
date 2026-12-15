@@ -14,7 +14,7 @@ Provider registration, session callbacks, host changes, configuration and launch
 python -IB developer/tests/check.py HostBoundaries.test_hermes_registration_and_interruption
 ```
 
-Run from the repository root. The test uses synthetic input. Full host operation requires the matching Memory Core runtime and resources. Record the client version and any untested changes with a patch.
+Run from the repository root. The test uses synthetic input. Full host operation requires the matching Unreset runtime and resources. Record the client version and any untested changes with a patch.
 
 从仓库根目录运行，使用虚构输入。完整运行依赖对应版本的商业核心、安装资源和宿主。提交补丁时请附上宿主版本和验证范围。
 

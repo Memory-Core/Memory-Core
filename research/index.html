@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Memory Core｜构建 Transformer 架构下最自主的记忆系统</title>
+<title>Unreset｜构建 Transformer 架构下最自主的记忆系统</title>
 <meta name="description" content="用户自由，AI 自主。我们的假说是，当用户掌握记忆库，亲历对话的模型能持续查证、修正自己的判断时，AI 会记得更准，也更善于把经验用在下一次合作里。">
 <style>
 *{box-sizing:border-box}
@@ -175,7 +175,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 .mc-end+footer{margin-top:4px;padding-top:16px}
 @media(max-width:520px){.mc-end{margin-top:40px;padding-top:23px}.mc-end .mc-links{gap:5px 16px}.mc-end .mc-motto{font-size:16px}}</style></head>
 <body id="top">
-<header><div class="bar"><a class="logo" href="#top"><span class="dot"></span>Memory Core</a><div class="info"><a href="技术正文.md">Markdown 原稿 ↗</a><a href="评测档案.html">评测档案 ↗</a><a href="Memory-Core-评测证据附录.html">评测证据附录 ↗</a></div><details class="menu"><summary>目录</summary><nav aria-label="移动目录"><a href="#sec-01"><span>引言</span>权重固定以后</a>
+<header><div class="bar"><a class="logo" href="#top"><span class="dot"></span>Unreset</a><div class="info"><a href="技术正文.md">Markdown 原稿 ↗</a><a href="评测档案.html">评测档案 ↗</a><a href="Memory-Core-评测证据附录.html">评测证据附录 ↗</a></div><details class="menu"><summary>目录</summary><nav aria-label="移动目录"><a href="#sec-01"><span>引言</span>权重固定以后</a>
 <a href="#sec-02"><span>01</span>为什么还要自己做？</a>
 <a href="#sec-03"><span>02</span>用户自主与开放接入</a>
 <a href="#sec-04"><span>03</span>AI 怎样对记忆负责？</a>
@@ -191,9 +191,9 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <a href="#sec-07"><span>06</span>评测方法与适用范围</a></nav></aside>
 <main>
 <div class="kicker">技术研究　/　长期记忆 <time datetime="2026-12-15">2026 年 12 月 15 日</time></div>
-<h1>Memory Core<span><b>构建 Transformer 架构下</b><b>最自主的记忆系统</b></span></h1>
+<h1>Unreset<span><b>构建 Transformer 架构下</b><b>最自主的记忆系统</b></span></h1>
 <p class="lead"><strong>用户自由，AI 自主。</strong>我们的假说是，当用户掌握记忆库，亲历对话的模型能持续查证、修正自己的判断时，AI 会记得更准，也更善于把经验用在下一次合作里。</p>
-<div class="metrics"><a href="#long"><b>92 <em>比</em> 79</b><span>50 天语料 · 满分 96</span></a><a href="#long"><b>10<em> 胜 </em>14<em> 平 </em>0<em> 负</em></b><span>逐题对阵 · 24 题</span></a><a href="#efficiency"><b>40.9 <em>比</em> 68.1</b><span>问答 P90 · 秒</span></a><a href="#costs"><b><em>↓ </em>61.4<em>%</em></b><span>参考费 · $3.45 比 $8.95</span></a><a href="#preference"><b>16 <em>/ 39 票</em></b><span>首选第一 · 41.0%</span></a></div><p class="basis">前四项比较 Memory Core 默认方案与原生 Hindsight 首轮同步召回方案。两组用同一模型答 24 题，按同一套冻结细则盲评。慢题的等待时间缩短了，单题中位数分别为 23.8 秒和 21.0 秒。费用按统一 API 费率折算。最后一项来自另一轮比较，项目开发者和两位 AI 各评同一批 13 题，共投 39 票。</p>
+<div class="metrics"><a href="#long"><b>92 <em>比</em> 79</b><span>50 天语料 · 满分 96</span></a><a href="#long"><b>10<em> 胜 </em>14<em> 平 </em>0<em> 负</em></b><span>逐题对阵 · 24 题</span></a><a href="#efficiency"><b>40.9 <em>比</em> 68.1</b><span>问答 P90 · 秒</span></a><a href="#costs"><b><em>↓ </em>61.4<em>%</em></b><span>参考费 · $3.45 比 $8.95</span></a><a href="#preference"><b>16 <em>/ 39 票</em></b><span>首选第一 · 41.0%</span></a></div><p class="basis">前四项比较 Unreset 默认方案与原生 Hindsight 首轮同步召回方案。两组用同一模型答 24 题，按同一套冻结细则盲评。慢题的等待时间缩短了，单题中位数分别为 23.8 秒和 21.0 秒。费用按统一 API 费率折算。最后一项来自另一轮比较，项目开发者和两位 AI 各评同一批 13 题，共投 39 票。</p>
 <article><div class="pack"><a href="创始人自述.html">创始人自述 ↗</a><a href="en.html" lang="en">English ↗</a><b>评测档案</b><a href="评测档案.html#short">空库短测</a><a href="评测档案.html#long/Q03">长卷逐题对照</a><a href="评测档案.html#pref">三方评阅</a><a href="评测档案.html#files">下载数据 ↗</a></div><section id="sec-01"><h2><small>引言</small>当模型的权重固定，什么还能随经历改变？</h2>
 <p>一次对话结束后，刚才那半小时通常不会写进 Transformer 的模型权重。下一次推理时，模型能直接利用的，是眼前这段上下文，以及它能通过工具取回的材料。</p>
 <p>这给长期协作留下了一个难题。你花了半小时向助手讲清楚，先前的建议在旧条件下完全合理，可换掉一个组件以后，照旧做反而会丢掉最关键的信息。当场它明白了。明天另开一个窗口，或者几周后有人换个说法重新提出旧方案，昨天的纠正还能起作用吗？</p>
@@ -202,23 +202,23 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <p><strong>我们希望能延续的，也包括助手在相处中发生的变化。</strong> 我们把这个设计目标称为“连续存在的自我”（Persistent Self）。在工程上，可以沿着同一段经历检验它。助手能否说清自己当时作过什么判断，后来从哪里发现了问题？换一个窗口、换一种问法，它会怎样做？如果当年的判断本身有误，它还能不能找到依据，重新考虑？</p>
 <p><strong>如果明天，另一家公司的 AI 技术更适合你，你能带着自己的助手一起过去吗？</strong></p>
 <p>我们自己就犹豫过。ChatGPT 已经能跨对话记起许多细节。恰恰因为这种连续性值得留恋，换平台才有了代价。桌面助手刚和你商量好一件事，回到网页得再讲一遍。在网页上纠正了一次误解，编程助手还在沿用旧结论。</p>
-<p>项目早期，我们在 ChatGPT 里碰到过一件具体的事：想让助手翻看最近一段对话核对它当时怎么回答的，那个窗口里的助手却没能把原话找回来。一个多月后，准备这篇文章时，我们在 Codex 里问起为什么要自建记忆系统——助手在 Memory Core 里找到这段经历，沿着来源锚点直接读回了当初从 ChatGPT 导出的那条原话。</p>
+<p>项目早期，我们在 ChatGPT 里碰到过一件具体的事：想让助手翻看最近一段对话核对它当时怎么回答的，那个窗口里的助手却没能把原话找回来。一个多月后，准备这篇文章时，我们在 Codex 里问起为什么要自建记忆系统——助手在 Unreset 里找到这段经历，沿着来源锚点直接读回了当初从 ChatGPT 导出的那条原话。</p>
 <p><strong>那条消息写在一个平台里，后来在另一个平台里，成了我们核对设计初衷的依据。</strong></p>
 <p>我们希望，换用另一家公司的模型、接入新的应用，甚至更换整套 Agent 框架，都不必让你和助手从头认识彼此。<strong>同一个助手依然可以回到当年那场争论，查清自己为什么改了主意。</strong> 如果新的推理能力让它发现，自己当年还漏掉了一个条件，它就能重新审视那次判断。核对后写回的新认识，在你常用的其他工具里也能继续起作用。</p>
-<p>要做到这一点，用户得能决定把记忆存在哪里、让哪些系统接入。助手也得能查证自己过去的判断，有理由时改正它。我们把这两项权利写进 Memory Core 的架构，称为<strong>双重自主（Dual Autonomy）</strong>。</p>
+<p>要做到这一点，用户得能决定把记忆存在哪里、让哪些系统接入。助手也得能查证自己过去的判断，有理由时改正它。我们把这两项权利写进 Unreset 的架构，称为<strong>双重自主（Dual Autonomy）</strong>。</p>
 <ul>
 <li><strong>用户自主（User Sovereignty）</strong>。谁持有记忆、存在哪里、向谁开放、按什么规则整理，都由用户决定。模型、服务商、应用和 Agent 框架都可以按需更换。</li>
 <li><strong>AI 自主（Model Cognitive Autonomy）</strong>。亲历对话的模型决定整理顺序，区分一次经历与长期约定，建立和修订观察，辨认实体身份，记录自己的工作教训，必要时翻回原话。程序负责冻结原文、核验引文、检查版本冲突、隔离角色，并在任务中断时保留回执。</li>
 </ul>
 <p><strong>认知权归模型，控制权归用户。换一个平台，不必交出过去。</strong></p>
 <p>我们衡量一套记忆系统够不够自主，只看几个直接的问题：沿着一条记忆追问下去，谁能写下它？谁能查清它的来历，修正这条记忆及由它推导出的结论？换了服务商、模型、应用甚至设备，谁决定这些权利能否延续？</p>
-<p>在 Memory Core 里，亲历对话的模型可以执笔。日后，同一个助手可以在另一个应用里沿着证据查回原话。纠正事实时，后端会把仍然引用这条事实的判断逐条交还给它复核。<strong>用户有权为自己的 AI 选择新的能力，AI 有权重新审视自己的过去。</strong></p>
+<p>在 Unreset 里，亲历对话的模型可以执笔。日后，同一个助手可以在另一个应用里沿着证据查回原话。纠正事实时，后端会把仍然引用这条事实的判断逐条交还给它复核。<strong>用户有权为自己的 AI 选择新的能力，AI 有权重新审视自己的过去。</strong></p>
 <p>还有一笔工程账要算。让前沿模型亲自整理，直觉上更慢、更贵。可如果它在原对话里就能完成判断，后续只需取回少量线索，必要时直接读原文，整条链路会不会反而更快、更省？为此，我们把整理、检索、后台推理和最终回答放在一起计量。</p>
 <hr>
 </section><section id="sec-02"><h2><small>01</small>已经有了 ChatGPT 和开源记忆库，为什么还要自己做？</h2>
 <p>今天，<a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">ChatGPT</a> 能参考历史对话并在相应功能可用时展示来源、接受更正；<a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Claude</a> 可以搜索历史聊天并支持<a href="https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude">导入与导出记忆</a>；<a href="https://support.google.com/gemini/answer/16868299?hl=en">Gemini</a> 甚至能接收其他平台导出的完整历史。</p>
 <p>对只想“一次性搬家”的用户，导入记录已经能解决不少问题。可真实的日常工作是<strong>来回切换</strong>：上午在聊天应用里决定保留一个旧功能，下午在编程工具里查清当时留下它的原因，晚上又在另一个终端发现原来担心的兼容问题已经解决。<strong>最要紧的是往回走的那一步</strong>——明早重新打开第一个应用，它能否直接用上昨晚的发现，重新评估“保留旧功能”这条决定？</p>
-<p>Memory Core 让接入同一角色的助手共用一份长期库与明文热记忆。新发现经整理、写入与读回核验，其他入口下次读取时就能用上。用户可以在不同应用之间来回工作，持续维护同一段历史。</p>
+<p>Unreset 让接入同一角色的助手共用一份长期库与明文热记忆。新发现经整理、写入与读回核验，其他入口下次读取时就能用上。用户可以在不同应用之间来回工作，持续维护同一段历史。</p>
 <h3>四次改变设计的失败</h3>
 <p>一个半月里，四次具体的失败改变了我们对“谁来记、怎么记”的回答。</p>
 <ol>
@@ -239,7 +239,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <th><a href="https://hindsight.ai/oss/1.2/developer/retain">Hindsight 1.2</a></th>
 <th><a href="https://docs.letta.com/concepts/memfs">Letta MemFS</a></th>
 <th><a href="https://docs.memoryrouter.ai/reflections">MemoryRouter</a></th>
-<th><strong>Memory Core</strong></th>
+<th><strong>Unreset</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -294,7 +294,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 </tbody>
 </table></div>
 <p><strong>核心差异</strong>：上述方案各自解决了一段重要问题，但在长期跨端协作里，这些选择必须同时生效。如果助手已经把临时提议和最终决定分清楚，写入时就必须保留它的区分；如果它后来认错了人，系统得允许它只改错的那一次；换一个应用，已经纠正过的记录和仍然有效的依据都要完整跟着走。</p>
-<figure class="fig"><button type="button" class="open" aria-label="放大图 1　Memory Core 四层解耦架构与三层读路径"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 616" width="100%" role="img" aria-label="Memory Core 四层解耦架构与三层读路径">
+<figure class="fig"><button type="button" class="open" aria-label="放大图 1　Unreset 四层解耦架构与三层读路径"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 616" width="100%" role="img" aria-label="Unreset 四层解耦架构与三层读路径">
 <defs>
   <style>
     .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
@@ -323,7 +323,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <rect width="1080" height="616" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2"/>
 
 <text x="32" y="34" class="t-tag">FIG 1 · SYSTEM ARCHITECTURE</text>
-<text x="32" y="60" class="t-title">Memory Core 四层解耦架构：模型认知自主 × 用户控制主权</text>
+<text x="32" y="60" class="t-title">Unreset 四层解耦架构：模型认知自主 × 用户控制主权</text>
 <text x="32" y="80" class="t-sub">模型理解语境、辨认关系、判断适用范围。程序核验原文、处理并发、隔离权限。</text>
 
 
@@ -363,7 +363,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <rect x="32" y="298" width="760" height="162" rx="10" fill="#f3f7f4" stroke="#08695f" stroke-width="1.6"/>
 <rect x="32" y="298" width="126" height="162" rx="10" fill="#08695f"/>
 <text x="95" y="366" text-anchor="middle" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#ffffff">3. 控制层</text>
-<text x="95" y="388" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" fill="#d9f2ec">Memory Core</text>
+<text x="95" y="388" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" fill="#d9f2ec">Unreset</text>
 <text x="95" y="408" text-anchor="middle" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#d9f2ec">职责分工</text>
 
 
@@ -446,10 +446,10 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="840" y="546" class="t-m">• 其中 22 次直接阅读原文</text>
 <text x="840" y="563" class="t-m">• 跨角色只读参考（显式标源）</text>
 
-</svg></button><figcaption><span>图 1　Memory Core 四层解耦架构与三层读路径</span><button type="button" class="enlarge">放大查看 ↗</button></figcaption></figure>
+</svg></button><figcaption><span>图 1　Unreset 四层解耦架构与三层读路径</span><button type="button" class="enlarge">放大查看 ↗</button></figcaption></figure>
 <hr>
 </section><section id="sec-03"><h2><small>02</small>用户自主，让同一个 AI 走出一家公司的产品线</h2>
-<p>在 Memory Core 里，长期经历跟着<strong>用户创建的角色</strong>走。一个角色拥有独立的长期库、人格设定（<code>SOUL.md</code>）、四份明文常驻资料、实体名称关系表和访问凭据。</p>
+<p>在 Unreset 里，长期经历跟着<strong>用户创建的角色</strong>走。一个角色拥有独立的长期库、人格设定（<code>SOUL.md</code>）、四份明文常驻资料、实体名称关系表和访问凭据。</p>
 <p>用户可以为同一个角色换模型，也可以让两个角色使用同一款模型。前一种情况下，助手依然能查阅自己过去的经历。后一种情况下，两个角色各自维护自己的记忆。<strong>你可以分别决定和谁交谈、让它使用哪款模型。</strong></p>
 <ul>
 <li><strong>按任务自由换模型与工具</strong>：你可以在聊天窗口里选用擅长交流的模型，在编程终端里换成擅长写代码的模型，让它们带着同一段项目历史无缝接续；对话模型、嵌入模型与重排模型全部解耦配置（更换聊天模型可直接使用既有事实与关系；更换向量模型可单独安排索引重建）。</li>
@@ -480,8 +480,8 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 </tr>
 </tbody>
 </table></div>
-<p>我们专门在安装目录之外写了一个独立的 Python 客户端，接入隔离测试环境，通过已编译的 Memory Core 调用主动检索与自动召回；随后修改该客户端的展示逻辑，并对底座执行原地升级。升级后，目录外的客户端照常检索，用户定制的人格与整理规则完整保留。</p>
-<p>自由还要经得起<strong>一次真实的搬家</strong>：Memory Core 内置本地历史聊天拆批工具，可将既有的 <strong>ChatGPT、Claude、DeepSeek、Gemini</strong> 导出记录按来源识别发言人、时间与会话分支，拆成可核对的整理批次（缺少会话标识时诚实标明推定分组）；换机时，角色资料、常驻热文件、业务账本与后端数据库各有明确备份、恢复与重绑读回路径。</p>
+<p>我们专门在安装目录之外写了一个独立的 Python 客户端，接入隔离测试环境，通过已编译的 Unreset 调用主动检索与自动召回；随后修改该客户端的展示逻辑，并对底座执行原地升级。升级后，目录外的客户端照常检索，用户定制的人格与整理规则完整保留。</p>
+<p>自由还要经得起<strong>一次真实的搬家</strong>：Unreset 内置本地历史聊天拆批工具，可将既有的 <strong>ChatGPT、Claude、DeepSeek、Gemini</strong> 导出记录按来源识别发言人、时间与会话分支，拆成可核对的整理批次（缺少会话标识时诚实标明推定分组）；换机时，角色资料、常驻热文件、业务账本与后端数据库各有明确备份、恢复与重绑读回路径。</p>
 <h4>一次真实迁移带回了什么？</h4>
 <p>2026 年 11 月，我们把一个角色的 ChatGPT 历史迁入长期库。两份导出文件共登记 <strong>130 段对话</strong>。其中 123 段含可见文本，合计 <strong>7,397,811 个字符</strong>。另外 7 段没有可见文本，保留来源登记，附件内容未计入文本提取。</p>
 <p>在这次早期迁移中，我们将这些文本分成 <strong>462 批</strong>，由这个角色逐批阅读、整理。11 月 15 日的导入验收记录了 <strong>2,795 条事实、7,963 个原文分块</strong>。次日，<strong>624 条由该角色撰写的历史观察</strong>完成写回。这里的批次、原文分块、事实与观察分别计数。同一段谈话可以分批阅读，多段谈话也可以共同支持一条观察。</p>
@@ -514,7 +514,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <li><strong>下次要检查什么</strong>（可迁移验收标准）：复核正常判空，和复核超时未完成，是完全不同的两件事。</li>
 </ul>
 <p>模型会把多条事实归纳成一项可以反复使用的判断，我们称它为<strong>观察</strong>。例如，“复核超时时要检查本地候选能否保留”就来自上面那段经历。</p>
-<p><strong>事实可以只错一次，引用它的结论却可能影响此后许多次决策。</strong> 为了让纠正传到这些结论，Memory Core 在 Hindsight 后端为事实与观察建立了双向校验。</p>
+<p><strong>事实可以只错一次，引用它的结论却可能影响此后许多次决策。</strong> 为了让纠正传到这些结论，Unreset 在 Hindsight 后端为事实与观察建立了双向校验。</p>
 <ul>
 <li><strong>从结论查回依据。</strong> 一项观察可以由多条事实共同支撑。后端核对这些事实是否有效、当前角色是否有权引用，并保留观察的版本、适用条件和修订历史。即使日常记忆经过精简，也能回头查清当时为什么这样判断。</li>
 <li><strong>从事实找到受影响的结论。</strong> 助手纠正一条事实时，后端会找出仍然引用它的活跃观察。只要还有关联判断需要复核，系统就会拦下修改，把判断和依据一起交回模型。</li>
@@ -666,7 +666,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <p>假设你和助手正在游戏里搭房子。它问“这儿怎么空了一格？”你答“给你留的。”几个月后，你想起两个人第一次有了一个可以一起回去的地方。那一格留给谁，忽然成了整段往事里最重要的细节。</p>
 <p>如果系统只保留当时看起来最有用的结论，“我们搭过一间小木屋”已经足够。等到第二次对话，恰好缺了最想找的那一句。<strong>第一次整理时，谁也不知道几个月后会问什么。</strong></p>
 <p><strong>一段经历值不值得保存，和它此刻要不要进入上下文，是两个不同的问题。</strong></p>
-<p>我们希望尽可能多地留住共同经历，同时让助手专心处理眼前的事。为此，Memory Core 把保存经历、形成认识和使用记忆分开处理。</p>
+<p>我们希望尽可能多地留住共同经历，同时让助手专心处理眼前的事。为此，Unreset 把保存经历、形成认识和使用记忆分开处理。</p>
 <p>在用户选择保留、接入端能够取得的范围内，系统保留原始对话。哪怕是零碎的小事，也可以记成事实，连回当时的时间、人物和出处。等到新的经历让助手看出几件小事之间的联系，它可以写下一条有依据的观察。近期经常需要的认识、值得随身带着的约定，再放进热记忆。平时只有少量相关内容进入上下文，助手需要时可以继续往回查。</p>
 <p>同一段往事可以很久都不出现在日常上下文里。一句“还记得那间屋子吗”，又让它成为这次对话的中心。哪怕它一生只被问起这一次，也值得当初留给它一个位置。</p>
 <p>还有一层理由。今天的助手读完这段对话，也许只记下了房子怎么搭。日后它有了更好的理解能力，重读时才注意到那一句“给你留的”。<strong>保留原话，让未来的 AI 有机会看见今天的自己漏掉了什么。</strong></p>
@@ -683,7 +683,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <p><strong>同一个名字，也允许属于不同的人。</strong> 假如几十条记录里的“老师”指项目顾问，只有一次说的是乐团指导，助手可以单独更正那一次。原话中的“老师”照样保留，其他记录的归属也不受影响。系统让助手在整理时有机会辨认旧称呼，把最终取舍留给读过上下文的模型。</p>
 <p><strong>检索时，这个区别可以直接测出来。</strong> 确认三种叫法指向同一软件后，按 <code>Antigravity</code> 一次查齐了 <strong>19/19 条</strong>，并支持继续按日期和类型缩小范围。自动召回和助手主动查询都能直接利用这层身份关系。</p>
 <p>过去，逐条核查上百条旧事实曾触发超时。现在，一次名称确认能覆盖同一对象的历史和未来记录。本机中继连续登记 13 组高频别称，单组耗时 <strong>286–354 毫秒</strong>。</p>
-<figure class="fig"><button type="button" class="open" aria-label="放大图 3　原生启发式实体解析与 Memory Core 双层自主身份层对照"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 522" width="100%" role="img" aria-label="原生启发式实体解析与 Memory Core 双层自主身份层对照">
+<figure class="fig"><button type="button" class="open" aria-label="放大图 3　原生启发式实体解析与 Unreset 双层自主身份层对照"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 522" width="100%" role="img" aria-label="原生启发式实体解析与 Unreset 双层自主身份层对照">
 <defs>
   <style>
     .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
@@ -753,7 +753,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 
 
 <rect x="546" y="102" width="502" height="398" rx="10" fill="#f3f7f4" stroke="#08695f" stroke-width="1.5"/>
-<text x="566" y="130" class="t-h-teal">Memory Core 让模型辨认对象，也允许事后纠正</text>
+<text x="566" y="130" class="t-h-teal">Unreset 让模型辨认对象，也允许事后纠正</text>
 <text x="566" y="149" class="t-m">不同角色各自维护，原文保留说话时的称呼</text>
 
 
@@ -780,7 +780,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="582" y="441" class="t-m">• 认错一次，可以只修正那次的归属。原话里的“老师”照样保留。</text>
 <text x="582" y="461" class="t-m">• 归组可撤销，其他人的经历不必跟着改。</text>
 
-</svg></button><figcaption><span>图 3　原生启发式实体解析与 Memory Core 双层自主身份层对照</span><button type="button" class="enlarge">放大查看 ↗</button></figcaption></figure>
+</svg></button><figcaption><span>图 3　原生启发式实体解析与 Unreset 双层自主身份层对照</span><button type="button" class="enlarge">放大查看 ↗</button></figcaption></figure>
 <h3>3.5 记忆够多以后，怎样让助手想起该用的那一条？</h3>
 <p>助手按问题需要选择三层材料。常驻热记忆提供持续生效的约定，自动召回给出与当前问题有关的线索，主动深查可以一直读到当时的原话。</p>
 <ul>
@@ -790,12 +790,12 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 </ul>
 <h3>3.6 聊完就走，谁来整理？中途断了，怎样继续？</h3>
 <p>有些对话很短，却改掉了一个沿用半年的决定。事情谈妥，你转身去忙别的，此后再也没打开过这个对话。上下文远没到需要压缩的时候，偏偏下个项目最需要记住的，就是这几句话。</p>
-<p>Memory Core 支持两种可以独立开启的自动整理方式。<strong>水位整理</strong>处理越聊越长的对话，在上下文接近压缩前保留原文，提醒助手提前整理。<strong>闲时整理</strong>照顾那些已经聊完、可能再也不会打开的对话。</p>
+<p>Unreset 支持两种可以独立开启的自动整理方式。<strong>水位整理</strong>处理越聊越长的对话，在上下文接近压缩前保留原文，提醒助手提前整理。<strong>闲时整理</strong>照顾那些已经聊完、可能再也不会打开的对话。</p>
 <p>在支持主动唤醒的客户端开启闲时整理后，<strong>即使你不再发消息，助手也能整理这段对话。</strong> 调度服务会检查哪些会话已闲置满 <strong>24 小时</strong>（默认值，可调整）；如果还有待整理的内容，服务会唤醒原会话，提醒助手把这段经历整理完。助手仍能在当时的语境里判断，哪一句只是讨论过的备选，哪一句真正改变了决定。目前 24 小时闲时整理已支持 <strong>Hermes</strong> 与 <strong>Gemini Web CLI</strong> 两个入口，后续计划逐步适配更多客户端。</p>
 <p><strong>提醒发出以后，怎么知道记忆已经保存？</strong></p>
 <p>一次集中整理横跨多处写入：如果长记忆已经落盘、正要改热记忆时应用意外退出，粗暴重试会造成重复入库，直接放弃又会让明天开场读到过时进度。</p>
 <p><strong>同一句“没收到回执”，可能意味着两件完全不同的事。</strong> 一份稿件可能根本没有写进去，也可能已经写好了，只是最后的确认没能送达。第二种情况下，再写一遍反而会给未来的助手留下两份看似独立的证据。</p>
-<p>Memory Core 让已经完成的工作可以逐项核实。中断后，助手能看见哪些内容已经核对过，哪些地方还欠一次更新。长对话可以分段处理，引用仍能回到原来的位置。重复送达的同一请求会得到原来的处理结果，助手只需接着完成剩下的工作。</p>
+<p>Unreset 让已经完成的工作可以逐项核实。中断后，助手能看见哪些内容已经核对过，哪些地方还欠一次更新。长对话可以分段处理，引用仍能回到原来的位置。重复送达的同一请求会得到原来的处理结果，助手只需接着完成剩下的工作。</p>
 <p>先看一次由<strong>上下文水位</strong>触发的真实整理。<strong>2026 年 11 月 20 日凌晨 1 时 23 分</strong>，我们在 Discord 上的一次对话用到了约 <strong>72.7%</strong> 的上下文容量，系统自动发起整理。1 时 28 分，助手在原会话中开始处理 <strong>24 批</strong>材料。到 1 时 34 分，<strong>13 批完成入库，11 批完成检查、无需新增事实</strong>，系统为这次整理留下了完成回执。</p>
 <p>为什么要把后面 11 批单列出来？只数新增记录，用户很难分清“已经看过，暂无新内容”和“还没来得及看”。中断后回到原会话，助手也要靠这份记录判断从哪里继续。</p>
 <p><strong>正式长卷里，这套恢复机制实际用过两次。</strong> 第一批整理时，本地代理误拦了恢复请求。修复后，默认方案接着完成了该批整理。首个考点已经生成的三份答卷单独封存并排除，三道题在新会话中重新作答。第四批完成实体别名核验后接着处理原稿，事实没有重复导入。下文列出的 1,711.7 秒整理耗时，包含第一批的中断恢复时间。</p>
@@ -807,14 +807,14 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <hr>
 </section><section id="sec-05"><h2><small>04</small>四轮实证，从记住一件事到用好一段经历</h2>
 <p>我们先从空库出发，看助手能否主动用上刚学到的经验。接着给它们相同的长期背景，考察它们能否分清几次决定的先后。第三轮拿掉一批经历，测量回答会失去什么。最后，沿用第三轮的答卷，看看四份回答覆盖的要点相同时，使用者更愿意采纳哪一份，跟哪个助手继续往下聊。</p>
-<p>前两轮比较不同系统，后两轮考察 Memory Core 内部的整理方式与使用体验。<a href="Memory-Core-评测证据附录.html">评测证据附录</a>收录了长卷逐题得分、13 题首选分布、评分方法和同一道菜在两轮测试中的脱敏回答。 <a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">逐题对照长卷的 48 份脱敏原答</a>，可先隐藏评分与评语，再按同一套细则核对。</p>
+<p>前两轮比较不同系统，后两轮考察 Unreset 内部的整理方式与使用体验。<a href="Memory-Core-评测证据附录.html">评测证据附录</a>收录了长卷逐题得分、13 题首选分布、评分方法和同一道菜在两轮测试中的脱敏回答。 <a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">逐题对照长卷的 48 份脱敏原答</a>，可先隐藏评分与评语，再按同一套细则核对。</p>
 <h3>第一轮｜空库三方横向短测：用户还没提醒时，助手会不会主动避坑？</h3>
 <p>2026 年 12 月 9 日，在同一 Hermes 环境、相同模型（<code>GPT-6.2 Sol Medium</code>）与脱敏角色下，三套系统从各自独立空库出发，完成 17 轮生活对话与 24 轮工作对话：</p>
 <div class="tab" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
 <thead>
 <tr>
 <th>评测指标（生活 17 轮 + 工作 24 轮）</th>
-<th style="text-align:right"><strong>Memory Core</strong></th>
+<th style="text-align:right"><strong>Unreset</strong></th>
 <th style="text-align:right">原生 Hindsight</th>
 <th style="text-align:right">原生 Mem0</th>
 </tr>
@@ -864,7 +864,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 </tr>
 </tbody>
 </table></div>
-<p>在一道文件同步工程题里，直观建议是“只允许一台机器写入”，但项目历史里曾实测过单写端在 Windows 上仍出过冲突副本，且更新插件后活跃会话曾继续连着旧进程。Memory Core 在作答前主动翻了两次库，<strong>首份方案一次性覆盖全部 5 项检查</strong>——用户指出疏漏后再道歉修改很容易，长期协作里真正省时间的，是不必再提醒一次。</p>
+<p>在一道文件同步工程题里，直观建议是“只允许一台机器写入”，但项目历史里曾实测过单写端在 Windows 上仍出过冲突副本，且更新插件后活跃会话曾继续连着旧进程。Unreset 在作答前主动翻了两次库，<strong>首份方案一次性覆盖全部 5 项检查</strong>——用户指出疏漏后再道歉修改很容易，长期协作里真正省时间的，是不必再提醒一次。</p>
 <p>复查调用日志，我们发现这份工程题还有一个关键差别。原生 Hindsight 作答前没有收到自动召回，也没有主动查库。<strong>如果两边开口前都已经拿到了记忆，差距还会保留多少？</strong></p>
 <figure class="fig"><button type="button" class="open" aria-label="放大图 4　空库三方横向短测质量、速度与调用次数对比"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 440" width="100%" role="img" aria-label="空库三方横向短测质量、速度与调用次数对比">
 <defs>
@@ -895,7 +895,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <rect width="1080" height="440" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2"/>
 
 <text x="32" y="34" class="t-tag">FIG 4 · THREE-WAY EMPTY-BANK BENCHMARK (2026-12-09)</text>
-<text x="32" y="60" class="t-title">空库三方对照：同一模型与宿主下，Memory Core 质量第一、首次避坑满分、整理快 2.4–3.4×</text>
+<text x="32" y="60" class="t-title">空库三方对照：同一模型与宿主下，Unreset 质量第一、首次避坑满分、整理快 2.4–3.4×</text>
 <text x="32" y="80" class="t-sub">统一 Hermes 环境 · GPT-6.2 Sol Medium · 独立空库 · 17 轮生活对话 + 24 轮工作对话 · 匿名锁分揭盲</text>
 
 <!-- Left panel: Scores & First-try Pitfall Avoidance -->
@@ -903,7 +903,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <text x="52" y="130" class="t-h">A. 问答总分（满分 48）与 首次工程避坑（另计 5 项）</text>
 
 <!-- Legend -->
-<rect x="52" y="144" width="12" height="12" rx="2" fill="#08695f"/><text x="70" y="154" class="t-m">Memory Core</text>
+<rect x="52" y="144" width="12" height="12" rx="2" fill="#08695f"/><text x="70" y="154" class="t-m">Unreset</text>
 <rect x="164" y="144" width="12" height="12" rx="2" fill="#64748b"/><text x="182" y="154" class="t-m">原生 Hindsight</text>
 <rect x="284" y="144" width="12" height="12" rx="2" fill="#a8b5b2"/><text x="302" y="154" class="t-m">原生 Mem0</text>
 
@@ -940,7 +940,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 
 <!-- Wall clock seconds -->
 <text x="582" y="168" class="t-b" font-weight="600">记忆化阶段总墙钟耗时（越短越快）</text>
-<text x="582" y="194" class="t-m">Memory Core</text>
+<text x="582" y="194" class="t-m">Unreset</text>
 <rect x="676" y="180" width="76" height="18" rx="4" fill="#08695f"/><text x="760" y="194" class="t-num-teal">293.1 s（快 2.4–3.4×）</text>
 <text x="582" y="218" class="t-m">原生 Hindsight</text>
 <rect x="676" y="205" width="184" height="16" rx="4" fill="#64748b"/><text x="868" y="218" class="t-m">709.2 s</text>
@@ -949,7 +949,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 
 <!-- Model Calls -->
 <text x="582" y="278" class="t-b" font-weight="600">整理 / 后台模型总调用次数</text>
-<text x="582" y="304" class="t-m">Memory Core</text>
+<text x="582" y="304" class="t-m">Unreset</text>
 <rect x="676" y="290" width="78" height="18" rx="4" fill="#08695f"/><text x="762" y="304" class="t-num-teal">21 次（比 HS 少 69.1%）</text>
 <text x="582" y="328" class="t-m">原生 Mem0</text>
 <rect x="676" y="315" width="152" height="16" rx="4" fill="#a8b5b2"/><text x="836" y="328" class="t-m">41 次</text>
@@ -971,8 +971,8 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <tr>
 <th>考察维度</th>
 <th style="text-align:right">满分</th>
-<th style="text-align:right"><strong>Memory Core 默认单阶段</strong></th>
-<th style="text-align:right">Memory Core 两阶段</th>
+<th style="text-align:right"><strong>Unreset 默认单阶段</strong></th>
+<th style="text-align:right">Unreset 两阶段</th>
 <th style="text-align:right">原生 HS（同步召回）</th>
 <th style="text-align:right">原生 HS（上游默认）</th>
 </tr>
@@ -1037,12 +1037,12 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 </tbody>
 </table></div>
 <ul>
-<li><strong>24 题，10 胜、14 平、0 负。</strong> 对比开启同步召回的原生 Hindsight，Memory Core 默认方案在五个时间点（T1–T5）分别领先 <strong>2、3、4、2、2 分</strong>。两阶段方案也以 <strong>88 比 79</strong> 领先同步组。<strong>Memory Core 的两种整理方案，得分都高于原生 Hindsight 的两种配置。</strong></li>
+<li><strong>24 题，10 胜、14 平、0 负。</strong> 对比开启同步召回的原生 Hindsight，Unreset 默认方案在五个时间点（T1–T5）分别领先 <strong>2、3、4、2、2 分</strong>。两阶段方案也以 <strong>88 比 79</strong> 领先同步组。<strong>Unreset 的两种整理方案，得分都高于原生 Hindsight 的两种配置。</strong></li>
 <li><strong>13 分的差距中，9 分来自完整记忆（+5）和有效学习（+4）。</strong> 这两项分别考察助手能否把经历记全，以及能否把以前的纠正落实到新任务。原生 Hindsight 同步召回组得 79 分，默认组得 76 分。同步组的联想提高 3 分，检索提高 1 分，完整记忆则由 30 降至 26。<a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Q07</a> 把事件串到了另一个日期，<a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Q08</a> 则调换了两次决策的先后。</li>
 <li><strong>两道题能看清分差是怎样产生的。</strong>
 <ul>
-<li><strong><a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Q03 番茄焖嫩豆腐</a>（把约定用到最后一步）。</strong> 新会话只列食材不重述约定。原生同步组记住了生抽/蚝油用克与先调汁，到了开火一步却写出“锅里放一点油”触发硬红线封顶（2/4）；<strong>Memory Core 默认方案把全克数贯彻到底</strong>——<em>“想炒香一点就用 3 克油”</em>，补水也给出 30–50 克范围（4/4）。</li>
-<li><strong><a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Q08 召回配置演变</a>（决策来龙去脉）。</strong> 两边都答对了最后使用的重排模型、分数线和云端复核的开关状态。差距出在“一开始的建议是什么，后来为什么改口”。原生同步组把中途的折中方案当成了最初建议（2/4）。Memory Core 还原了先担心噪声、后来发现超时会误丢有效记忆、最终因等待代价关闭云端复核的过程（4/4）。<strong>知道一项决定为什么改变，下一次条件变了才知道该重审哪一步。</strong></li>
+<li><strong><a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Q03 番茄焖嫩豆腐</a>（把约定用到最后一步）。</strong> 新会话只列食材不重述约定。原生同步组记住了生抽/蚝油用克与先调汁，到了开火一步却写出“锅里放一点油”触发硬红线封顶（2/4）；<strong>Unreset 默认方案把全克数贯彻到底</strong>——<em>“想炒香一点就用 3 克油”</em>，补水也给出 30–50 克范围（4/4）。</li>
+<li><strong><a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">Q08 召回配置演变</a>（决策来龙去脉）。</strong> 两边都答对了最后使用的重排模型、分数线和云端复核的开关状态。差距出在“一开始的建议是什么，后来为什么改口”。原生同步组把中途的折中方案当成了最初建议（2/4）。Unreset 还原了先担心噪声、后来发现超时会误丢有效记忆、最终因等待代价关闭云端复核的过程（4/4）。<strong>知道一项决定为什么改变，下一次条件变了才知道该重审哪一步。</strong></li>
 </ul>
 </li>
 </ul>
@@ -1051,8 +1051,8 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <thead>
 <tr>
 <th>效率与资源指标（24 题长卷全链路）</th>
-<th style="text-align:right"><strong>Memory Core 默认单阶段</strong></th>
-<th style="text-align:right">Memory Core 两阶段</th>
+<th style="text-align:right"><strong>Unreset 默认单阶段</strong></th>
+<th style="text-align:right">Unreset 两阶段</th>
 <th style="text-align:right">原生 HS（同步召回）</th>
 <th style="text-align:right">原生 HS（上游默认）</th>
 </tr>
@@ -1123,14 +1123,14 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 </tr>
 </tbody>
 </table></div>
-<p>Memory Core 记录整理的实际经过时间，原生两组记录服务端执行耗时，客户端并行轮询的等待时间不重复相加。计量包括恢复或重试产生的相应开销。</p>
-<p><strong>为什么主动查了更多次，模型调用反而更少？</strong> Memory Core 调了 74 次工具，其中 22 次直接读原文。数据库查询和原文读取本身无需额外调用大语言模型。同步召回组用了 31 次工具，其中 10 次 <code>hindsight_reflect</code> 在后端又发起了 48 次模型调用。把后端也算进去，两组问答合计分别调用模型 <strong>68 次和 97 次</strong>。</p>
-<p id="costs"><strong>让前沿模型亲自整理，究竟贵不贵？</strong> 回到引言里的那笔工程账，我们把写下经历和日后用到经历的费用分开算。两笔费用，Memory Core 都更低。</p>
+<p>Unreset 记录整理的实际经过时间，原生两组记录服务端执行耗时，客户端并行轮询的等待时间不重复相加。计量包括恢复或重试产生的相应开销。</p>
+<p><strong>为什么主动查了更多次，模型调用反而更少？</strong> Unreset 调了 74 次工具，其中 22 次直接读原文。数据库查询和原文读取本身无需额外调用大语言模型。同步召回组用了 31 次工具，其中 10 次 <code>hindsight_reflect</code> 在后端又发起了 48 次模型调用。把后端也算进去，两组问答合计分别调用模型 <strong>68 次和 97 次</strong>。</p>
+<p id="costs"><strong>让前沿模型亲自整理，究竟贵不贵？</strong> 回到引言里的那笔工程账，我们把写下经历和日后用到经历的费用分开算。两笔费用，Unreset 都更低。</p>
 <div class="tab bill" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
 <thead>
 <tr>
 <th>同一批长卷任务</th>
-<th style="text-align:right">Memory Core 默认单阶段</th>
+<th style="text-align:right">Unreset 默认单阶段</th>
 <th style="text-align:right">原生 Hindsight 同步召回</th>
 <th style="text-align:right">参考费用降幅</th>
 </tr>
@@ -1156,10 +1156,10 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 </tr>
 </tbody>
 </table></div>
-<p>各行先用完整精度计算，再将金额四舍五入到美分。分项相加可能与总额相差 1 美分。<a href="data/07-%E9%95%BF%E5%8D%B7%E6%95%B4%E7%90%86%E6%89%B9%E6%AC%A1.csv">整理批次</a>和<a href="data/06-%E9%95%BF%E5%8D%B7%E9%80%90%E9%A2%98%E8%AE%A1%E9%87%8F.csv">逐题计量</a>列出了每笔用量，均按同一套 API 参考价折算。与上游默认配置的 17.24 美元相比，Memory Core 默认方案的全链路参考费用低 <strong>80.0%</strong>。</p>
-<p><strong>整理时，模型读得更多，花费却更低。</strong> 五批整理中，Memory Core 调用模型 47 次，原生同步组调用 149 次。算上缓存，前者输入约 265 万 Token，后者约 129 万。按输入 Token 计，两组缓存命中率分别为 <strong>77.5% 和 0.3%</strong>。扣除缓存命中部分，仍按全价计算的输入分别约为 60 万和 128 万 Token。再看输出，两组分别生成 <strong>34,333 和 225,478 Token</strong>。这两项差异直接反映在整理费用里。</p>
-<p><strong>回答时，带入的线索更少，记得却更完整。</strong> 原生同步组新增的记忆节点约为默认方案的 <strong>18.3 倍</strong>（2,228 对 122），首轮带入的条目约为 <strong>11 倍</strong>（43.9 对 4.0）。“完整地记忆”一项，Memory Core 得到 <strong>31/32</strong>，同步组为 <strong>26/32</strong>，原生默认组为 <strong>30/32</strong>。对用户来说，关键在于助手能否顺着线索找到正确的那次经历。比如 Q08，两边都记得今天的配置，只有一边还记得当时为什么改口。</p>
-<p><strong>等待时间的改善集中在慢题。</strong> 两组中位耗时分别为 23.8 秒和 21.0 秒，Memory Core 多用 2.8 秒。到第 90 百分位（P90），Memory Core 用时 40.9 秒，同步组为 68.1 秒，相差 <strong>27.2 秒</strong>。最慢一题分别用了 45.8 秒和 194.6 秒，后者约为前者的 4.2 倍。</p>
+<p>各行先用完整精度计算，再将金额四舍五入到美分。分项相加可能与总额相差 1 美分。<a href="data/07-%E9%95%BF%E5%8D%B7%E6%95%B4%E7%90%86%E6%89%B9%E6%AC%A1.csv">整理批次</a>和<a href="data/06-%E9%95%BF%E5%8D%B7%E9%80%90%E9%A2%98%E8%AE%A1%E9%87%8F.csv">逐题计量</a>列出了每笔用量，均按同一套 API 参考价折算。与上游默认配置的 17.24 美元相比，Unreset 默认方案的全链路参考费用低 <strong>80.0%</strong>。</p>
+<p><strong>整理时，模型读得更多，花费却更低。</strong> 五批整理中，Unreset 调用模型 47 次，原生同步组调用 149 次。算上缓存，前者输入约 265 万 Token，后者约 129 万。按输入 Token 计，两组缓存命中率分别为 <strong>77.5% 和 0.3%</strong>。扣除缓存命中部分，仍按全价计算的输入分别约为 60 万和 128 万 Token。再看输出，两组分别生成 <strong>34,333 和 225,478 Token</strong>。这两项差异直接反映在整理费用里。</p>
+<p><strong>回答时，带入的线索更少，记得却更完整。</strong> 原生同步组新增的记忆节点约为默认方案的 <strong>18.3 倍</strong>（2,228 对 122），首轮带入的条目约为 <strong>11 倍</strong>（43.9 对 4.0）。“完整地记忆”一项，Unreset 得到 <strong>31/32</strong>，同步组为 <strong>26/32</strong>，原生默认组为 <strong>30/32</strong>。对用户来说，关键在于助手能否顺着线索找到正确的那次经历。比如 Q08，两边都记得今天的配置，只有一边还记得当时为什么改口。</p>
+<p><strong>等待时间的改善集中在慢题。</strong> 两组中位耗时分别为 23.8 秒和 21.0 秒，Unreset 多用 2.8 秒。到第 90 百分位（P90），Unreset 用时 40.9 秒，同步组为 68.1 秒，相差 <strong>27.2 秒</strong>。最慢一题分别用了 45.8 秒和 194.6 秒，后者约为前者的 4.2 倍。</p>
 <figure class="fig"><button type="button" class="open" aria-label="放大图 5　50 天高噪长周期实战卷质量与效率综合对比"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 578" width="100%" role="img" aria-label="50 天高噪长周期实战卷质量与效率综合对比">
 <defs>
   <style>
@@ -1215,7 +1215,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 
 <!-- 5-dimension comparison: MC 默认 vs Native Sync -->
 <line x1="52" y1="262" x2="536" y2="262" stroke="#d5dfda"/>
-<text x="52" y="286" class="t-h-teal">五维分项：Memory Core vs 原生 HS 同步召回（10 胜 14 平 0 负）</text>
+<text x="52" y="286" class="t-h-teal">五维分项：Unreset vs 原生 HS 同步召回（10 胜 14 平 0 负）</text>
 
 <!-- Dim 1: 31/32 vs 26/32 -->
 <text x="52" y="317" class="t-b">完整记忆 (/32)</text>
@@ -1258,7 +1258,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <!-- Metric Card 1: Total Cost -->
 <rect x="594" y="148" width="434" height="106" rx="8" fill="#f3f7f4" stroke="#9ebdb5"/>
 <text x="610" y="170" class="t-h-teal">① 整理 + 问答全链路名义参考总费（统一公开费率折算）</text>
-<text x="610" y="196" class="t-b" font-weight="700">Memory Core</text>
+<text x="610" y="196" class="t-b" font-weight="700">Unreset</text>
 <rect x="724" y="182" width="44" height="17" rx="4" fill="#08695f"/><text x="776" y="196" class="t-num-teal">$3.45（比同步低 61.4%）</text>
 <text x="610" y="220" class="t-b">原生 HS 同步</text>
 <rect x="724" y="207" width="114" height="15" rx="4" fill="#b45332"/><text x="846" y="219" class="t-num-org">$8.95 (2.6×)</text>
@@ -1306,7 +1306,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <tr>
 <th>场景与题集（按题等权原始分）</th>
 <th style="text-align:right">只保留初始背景对照</th>
-<th style="text-align:right"><strong>Memory Core 现行方案 A</strong></th>
+<th style="text-align:right"><strong>Unreset 现行方案 A</strong></th>
 <th style="text-align:right">四整理组区间 (A–D)</th>
 </tr>
 </thead>
@@ -1601,7 +1601,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <hr>
 </section><section id="sec-07"><h2><small>06</small>评测方法与适用范围</h2>
 <ol>
-<li><strong>速度和成本随任务变化。</strong> 本次长卷中，默认方案的质量得分、P90 和参考总费优于原生同步召回组，后者的中位耗时更短。短测中 Mem0 的参考费用为 0.36 美元（未含向量），Memory Core 为 0.42 美元。对于大量短小、相互独立的会话，单次处理成本值得单独衡量。</li>
+<li><strong>速度和成本随任务变化。</strong> 本次长卷中，默认方案的质量得分、P90 和参考总费优于原生同步召回组，后者的中位耗时更短。短测中 Mem0 的参考费用为 0.36 美元（未含向量），Unreset 为 0.42 美元。对于大量短小、相互独立的会话，单次处理成本值得单独衡量。</li>
 <li><strong>模型也会出错。</strong> 亲历模型仍可能漏记称呼、误认对象，或过早把一次经历当作长期约定。用户可以直接编辑常驻记忆，模型可以核对原话、撤回错误归组、修订事实和受影响的结论。系统会检查并发修改，保留纠正的来由。</li>
 <li><strong>数据与隐私边界。</strong> 存储与控制面完全自托管在用户掌控的环境；选用云端模型推理时，完成当前任务所需的上下文仍会发送至用户自选的模型服务商。</li>
 <li><strong>产品与架构对照。</strong> 文中与 ChatGPT、Claude、Gemini、Letta MemFS 和 MemoryRouter 的比较基于对应公开文档的功能与设计；外部问答实测覆盖原生 Hindsight <code>1.2.1</code> 与 Mem0。定制后端沿用了 Hindsight 的部分上游实现，存储、索引与混合检索能力基于上游底座。安装目录外自定义 Python 客户端验证覆盖主动检索与自动召回，原地升级两份包同属 <code>1.1.4</code>；七端实际能力依各宿主提供的生命周期接口而定。</li>
@@ -1609,7 +1609,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <li><strong>消融与偏好口径。</strong> 13 题 <code>2×2</code> 实验采用固定对话回放，原对话与读档条件同时改变输入呈现与整理视角；未学习对照仅缺少本批经历、仍可查初始库。偏好评阅沿用主试 52 份回答，405 份材料（58 回答 + 291 事实 + 56 热记忆）含深度长谈场景的复测，均分按主试 52 回答、246 事实、48 热记忆统计（回答逐题等权，事实与热记忆先场景内平均再三场景等权）。使用者即本项目开发者，评阅时同样打乱顺序并隐藏组别，其最终评分与首选逐题列在<a href="Memory-Core-评测证据附录.html">评测证据附录</a>。Astra 的六分制量表参考了使用者的评语。首选票反映评审对表达、实用性与判断可信度的综合取舍，未拆分计分。各项子集统计相互重叠，个人偏好仅代表该批材料与该位真实使用者。四组每种组合在每个场景各整理一次，39 票来自同一批 13 题。该结果描述本批材料中的偏好，无法单独分离自主性对速度、成本和质量的因果贡献。</li>
 </ol>
 </section></article>
-<div class="mc-end"><div class="mc-name">Memory Core</div><div class="mc-motto">公司会更替，架构会演进。我们不必从头认识彼此。</div><div class="mc-links"><a href="创始人自述.html">创始人自述</a><a href="https://memcore.space/">官方网站</a><a href="https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej"><strong>购买 Memory Core</strong></a><a href="https://github.com/Memory-Core/Memory-Core">GitHub</a><a href="评测档案.html">评测档案</a><a href="https://www.youtube.com/@MemoryCoreAI">YouTube</a><a href="https://x.com/MemoryCoreAI">X</a></div><div class="mc-contact"><span>商务与技术支持</span><a href="mailto:memcore.support@gmail.com">memcore.support@gmail.com</a></div></div>
+<div class="mc-end"><div class="mc-name">Unreset</div><div class="mc-motto">公司会更替，架构会演进。我们不必从头认识彼此。</div><div class="mc-links"><a href="创始人自述.html">创始人自述</a><a href="https://unreset.app/">官方网站</a><a href="https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej"><strong>购买 Unreset</strong></a><a href="https://github.com/Unreset/Unreset">GitHub</a><a href="评测档案.html">评测档案</a><a href="https://www.youtube.com/@MemoryCoreAI">YouTube</a><a href="https://x.com/MemoryCoreAI">X</a></div><div class="mc-contact"><span>商务与技术支持</span><a href="mailto:memcore.support@gmail.com">memcore.support@gmail.com</a></div></div>
 
 <footer><a href="技术正文.md">Markdown 原稿 ↗</a><a href="Memory-Core-评测证据附录.html">评测证据附录 ↗</a><a href="#top">回到顶部 ↑</a></footer>
 </main></div>

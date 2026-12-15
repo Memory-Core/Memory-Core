@@ -1,6 +1,6 @@
 # V1 adapter contract · 接入约定
 
-**Scope** · The starter targets the read-only recall surface of Memory Core V1 for Windows x64. This document distinguishes the installed CLI, the example host wrapper and the local fixture. It is not a promise that private Python modules remain compatible across releases.
+**Scope** · The starter targets the read-only recall surface of Unreset V1 for Windows x64. This document distinguishes the installed CLI, the example host wrapper and the local fixture. It is not a promise that private Python modules remain compatible across releases.
 
 **范围** · 这里说明 V1 已有的命令行检索入口、示例客户端和模拟数据。新客户端优先使用 CLI。七端引用的内部 Python 模块及安装向导的内部注册方式可能随版本改变。
 

@@ -1,4 +1,4 @@
-# Build a Memory Core client
+# Build an Unreset client
 
 [简体中文](README.zh-CN.md) · [CLI contract](ADAPTER_SPEC.md) · [Existing adapters](../adapters/README.md) · [Contribution guide](../CONTRIBUTING.md)
 

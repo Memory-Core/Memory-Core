@@ -1,16 +1,16 @@
-[English](README.md) · **简体中文**　　[官网](https://memcore.space/zh-CN/) · [适配器源码](adapters/README.zh-CN.md) · [技术全文](research/技术正文.md) · [创始人自述](research/创始人自述.md) · [评测证据](research/Memory-Core-评测证据附录.md)
+[English](README.md) · **简体中文**　　[官网](https://unreset.app/zh-CN/) · [适配器源码](adapters/README.zh-CN.md) · [技术全文](research/技术正文.md) · [创始人自述](research/创始人自述.md) · [评测证据](research/Memory-Core-评测证据附录.md)
 
-<p align="center"><img src="assets/memcore-technical-banner.png" width="528" alt="Memory Core · Building the most autonomous memory system of the Transformer era"></p>
+<p align="center"><img src="assets/unreset-technical-banner-zh.png" width="528" alt="Unreset · 构建 Transformer 架构下最自主的记忆系统"></p>
 
 # 让 AI 拥有属于自己的记忆
 
-**AI 自主书写，你永久掌握。** Memory Core 是一套运行在你自己电脑上的 AI 长期记忆软件。她能记住你们共同经历的事，也能记住自己做过的判断、犯过的错和学到的教训。
+**AI 自主书写，你永久掌握。** Unreset 是一套运行在你自己电脑上的 AI 长期记忆软件。她能记住你们共同经历的事，也能记住自己做过的判断、犯过的错和学到的教训。
 
 无论更换对话、应用还是账号，只要接入同一个角色，你们就能从上次离开的地方继续。
 
 ### $9.90 USD · 国际早鸟价 · 一次买断，无软件订阅费
 
-[**立即购买 Memory Core ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[查看安装要求](https://memcore.space/zh-CN/#docs)　·　[许可与交付](https://memcore.space/zh-CN/#pricing)
+[**立即购买 Unreset ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[查看安装要求](https://unreset.app/zh-CN/#docs)　·　[许可与交付](https://unreset.app/zh-CN/#pricing)
 
 Windows x64 · V1 单人永久许可，仅限个人非商业使用 · 最多同时激活两台设备<br>
 不限客户端、AI 账号、模型和角色数量。含 V1 系列后续公开更新，第三方 AI 服务费用另计。
@@ -19,7 +19,7 @@ Windows x64 · V1 单人永久许可，仅限个人非商业使用 · 最多同�
 
 ## 一份记忆，六个应用接力
 
-**20 秒实机录屏 · 中文字幕**　[在官网观看](https://memcore.space/zh-CN/#demo)
+**20 秒实机录屏 · 中文字幕**　[在官网观看](https://unreset.app/zh-CN/#demo)
 
 https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
@@ -34,7 +34,7 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 | **92 / 96** | **5 / 5** | **61.4%** |
 | 原生 Hindsight 同步召回组 79 / 96 | 空库短测，用户无需再次提醒 | 同一费率估算，8.95 美元降至 3.45 美元 |
 
-长卷逐题对照，Memory Core 对原生 Hindsight 首轮同步召回组 **10 胜、14 平、0 负**。50 天指测试对话跨越的时间。
+长卷逐题对照，Unreset 对原生 Hindsight 首轮同步召回组 **10 胜、14 平、0 负**。50 天指测试对话跨越的时间。
 
 另外两轮评测问的是，过去的经历有没有改变下一次回答，人又愿不愿意用这份回答？
 
@@ -43,13 +43,13 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 [四轮实验与方法](research/技术正文.md) · [逐题看原答与评分](research/Memory-Core-评测证据附录.md) · [数据表](research/data/) · [校验清单](research/SHA256.txt)
 
-**[下载中英文文章与交互评测包](research/Memory-Core-Research-EN-ZH.zip?raw=1)**。解压后打开 `index.html` 或 `创始人自述.html`。答卷、评语和实录节选保留评阅时的中文。
+**[下载中英文文章与交互评测包](research/Unreset-Research-EN-ZH.zip?raw=1)**。解压后打开 `index.html` 或 `创始人自述.html`。答卷、评语和实录节选保留评阅时的中文。
 
 ## 你的记忆，应该属于你
 
 记忆库放在你掌控的环境中。你决定谁能访问，哪些角色各自保有独立的记忆，以及怎样整理、备份和迁移。把新应用接到同一个角色，之后的更新就能在不同入口继续使用。
 
-我们不托管或收集你的聊天内容。使用云端 AI 时，你选择的服务商仍会处理发送给它的提示词和相关上下文。首次激活和定期许可校验需要联网。即使许可结束，你仍能读取、搜索和导出自己的记忆。[查看隐私说明](https://memcore.space/legal/03-privacy.html)
+我们不托管或收集你的聊天内容。使用云端 AI 时，你选择的服务商仍会处理发送给它的提示词和相关上下文。首次激活和定期许可校验需要联网。即使许可结束，你仍能读取、搜索和导出自己的记忆。[查看隐私说明](https://unreset.app/legal/03-privacy.html)
 
 ## 你的 AI，也应该拥有自己的过去
 
@@ -61,13 +61,13 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 - **修正判断。** 一条事实改了，系统会找出引用它的结论，交还助手逐条复核。版本检查保护其他应用刚做的修改。
 - **认得出同一个人，也能改正一次误认。** 别名归组对过去和将来的记忆一起生效。同名异人可以只改其中一条，归组也可以撤销。
 
-![Memory Core 的双重自主架构与三层读取路径](research/charts/fig1_dual_autonomy_architecture.svg)
+![Unreset 的双重自主架构与三层读取路径](research/charts/fig1_dual_autonomy_architecture.svg)
 
 [技术全文 · 构建 Transformer 架构下最自主的记忆系统](research/技术正文.md) · [English research](research/ARTICLE.md)
 
 ## 把你正在用的 AI 接进来
 
-**内置七种适配器**　Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App 和 Gemini Web CLI。[查看各端支持范围](https://memcore.space/zh-CN/#connections)
+**内置七种适配器**　Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App 和 Gemini Web CLI。[查看各端支持范围](https://unreset.app/zh-CN/#connections)
 
 **其他网页聊天**　用随附模板整理后，按需导入或每天自动同步。以前从 ChatGPT、Claude、DeepSeek 和 Gemini 导出的对话，也能分批迁入。
 
@@ -75,22 +75,22 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 你可以直接看 [Codex 怎样接收新消息](adapters/codex/hook.py)，或 [Claude Code 怎样追溯会话分支](adapters/claude-code/native_session.py)。也可以先跑[离线示例](developer/README.zh-CN.md)，试试把发版日从周五改到周六后，助手还能不能记得周五照常检查。示例使用虚构数据，无需购买或登录。
 
-[七端适配器源码](adapters/README.zh-CN.md) · [接入新客户端](developer/README.zh-CN.md) · [社区适配器](adapters/community/README.md) · [反馈兼容问题](https://github.com/Memory-Core/Memory-Core/issues/new?template=adapter-bug.md) · [贡献指南](CONTRIBUTING.md)
+[七端适配器源码](adapters/README.zh-CN.md) · [接入新客户端](developer/README.zh-CN.md) · [社区适配器](adapters/community/README.md) · [反馈兼容问题](https://github.com/Unreset/Unreset/issues/new?template=adapter-bug.md) · [贡献指南](CONTRIBUTING.md)
 
 ### 购买后怎样开始？
 
-[![Buy Memory Core · 立即购买](assets/buy-memory-core.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
+[![Buy Unreset · 立即购买](assets/buy-unreset.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
 
 1. [通过 Creem 购买 · 国际早鸟价 $9.90 USD](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)，获取 Windows x64 安装包下载链接和许可密钥。适用税费以结账页为准。
-2. 在本机运行记忆库请先准备 Docker，也可以连接已有的兼容服务。安装向导自带 Python 运行环境。
+2. 按安装向导提示在本机部署记忆库，也可以连接已有的兼容服务。
 3. 运行安装向导，创建第一个角色，勾选常用应用并按提示授权。以后再接新应用时，选回同一个角色即可。
 
 这里公开的自研适配代码和开发工具采用 [Apache-2.0](adapters/LICENSE)，[第三方代码](adapters/THIRD_PARTY.md)保留原许可。完整软件含商业核心，购买后单独交付。个人版允许在个人非商业使用范围内修改随附适配器。[查看公开范围](adapters/SCOPE.md)
 
-[安装指南](https://memcore.space/zh-CN/#docs) · [软件许可](https://memcore.space/legal/01-license.html) · [常见问题](https://memcore.space/zh-CN/#faqList) · [联系支持](mailto:memcore.support@gmail.com)
+[安装指南](https://unreset.app/zh-CN/#docs) · [软件许可](https://unreset.app/legal/01-license.html) · [常见问题](https://unreset.app/zh-CN/#faqList) · [联系支持](mailto:memcore.support@gmail.com)
 
 ---
 
 **公司会更替，架构会演进。我们不必从头认识彼此。**
 
-[我为什么要做 Memory Core](research/创始人自述.md) · [Founder’s story](research/FOUNDER.md) · [官网](https://memcore.space/zh-CN/) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
+[我为什么要做 Unreset](research/创始人自述.md) · [Founder’s story](research/FOUNDER.md) · [官网](https://unreset.app/zh-CN/) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)

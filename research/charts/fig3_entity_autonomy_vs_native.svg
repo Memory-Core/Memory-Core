@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 522" width="100%" role="img" aria-label="原生启发式实体解析与 Memory Core 双层自主身份层对照">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 522" width="100%" role="img" aria-label="原生启发式实体解析与 Unreset 双层自主身份层对照">
 <defs>
   <style>
     .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
@@ -68,7 +68,7 @@
 
 
 <rect x="546" y="102" width="502" height="398" rx="10" fill="#f3f7f4" stroke="#08695f" stroke-width="1.5"/>
-<text x="566" y="130" class="t-h-teal">Memory Core 让模型辨认对象，也允许事后纠正</text>
+<text x="566" y="130" class="t-h-teal">Unreset 让模型辨认对象，也允许事后纠正</text>
 <text x="566" y="149" class="t-m">不同角色各自维护，原文保留说话时的称呼</text>
 
 

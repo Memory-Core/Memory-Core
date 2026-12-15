@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 616" width="100%" role="img" aria-label="Memory Core · Four layers for model judgment and user control">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 616" width="100%" role="img" aria-label="Unreset · Four layers for model judgment and user control">
 <defs>
   <style>
     .t-title { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #162d2b; }
@@ -27,7 +27,7 @@
 <rect width="1080" height="616" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2" />
 
 <text x="32" y="34" class="t-tag">FIG 1 · SYSTEM ARCHITECTURE</text>
-<text x="32" y="60" class="t-title">Memory Core · Four layers for model judgment and user control</text>
+<text x="32" y="60" class="t-title">Unreset · Four layers for model judgment and user control</text>
 <text x="32" y="80" class="t-sub">Models interpret context, identity and scope. Software verifies sources, manages concurrent edits and isolates roles.</text>
 
 
@@ -67,7 +67,7 @@
 <rect x="32" y="298" width="760" height="162" rx="10" fill="#f3f7f4" stroke="#08695f" stroke-width="1.6" />
 <rect x="32" y="298" width="126" height="162" rx="10" fill="#08695f" />
 <text x="95" y="366" text-anchor="middle" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#ffffff">3. Control</text>
-<text x="95" y="388" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" fill="#d9f2ec">Memory Core</text>
+<text x="95" y="388" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" fill="#d9f2ec">Unreset</text>
 <text x="95" y="408" text-anchor="middle" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#d9f2ec">Responsibilities</text>
 
 

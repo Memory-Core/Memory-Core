@@ -14,7 +14,7 @@ Local service, browser session, source capture, CLI and callbacks. The browser s
 python -IB developer/tests/check.py HostBoundaries.test_web_cli_rejects_other_roles
 ```
 
-Run from the repository root. The test uses synthetic input. Full host operation requires the matching Memory Core runtime and resources. Record the client version and any untested changes with a patch.
+Run from the repository root. The test uses synthetic input. Full host operation requires the matching Unreset runtime and resources. Record the client version and any untested changes with a patch.
 
 从仓库根目录运行，使用虚构输入。完整运行依赖对应版本的商业核心、安装资源和宿主。提交补丁时请附上宿主版本和验证范围。
 

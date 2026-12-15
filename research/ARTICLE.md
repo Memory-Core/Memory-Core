@@ -1,6 +1,6 @@
-# Memory Core | Building the most autonomous memory system of the Transformer era
+# Unreset | Building the most autonomous memory system of the Transformer era
 
-[The founder’s story](FOUNDER.md) · [中文原文](技术正文.md) · [Guide to the evidence](EVIDENCE.md) · [Download the interactive archive and data (ZIP)](https://github.com/Memory-Core/Memory-Core/raw/refs/heads/main/research/Memory-Core-Research-EN-ZH.zip)
+[The founder’s story](FOUNDER.md) · [中文原文](技术正文.md) · [Guide to the evidence](EVIDENCE.md) · [Download the interactive archive and data (ZIP)](https://github.com/Unreset/Unreset/raw/refs/heads/main/research/Unreset-Research-EN-ZH.zip)
 
 **Freedom for users. Autonomy for AI. Our hypothesis is that when users own the memory store and the model that took part in a conversation can keep checking and revising its judgments, AI remembers more accurately and puts experience to better use the next time we work together.**
 
@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | **92 vs. 79** | **10 wins, 14 ties, 0 losses** | **40.9 s vs. 68.1 s** | **61.4% lower** (\$3.45 vs. \$8.95) | **16 of 39** (41.0%), first place |
 
-The first four measures compare the default Memory Core configuration with stock Hindsight using synchronous recall on the first turn. The same model answered 24 questions in both conditions. A blind grader used a rubric fixed in advance. The slower questions took less time with Memory Core. Median times were 23.8 and 21.0 seconds, respectively. We priced both runs at the same API rates. The last measure comes from a separate comparison. The developer who uses the system and two AI reviewers each chose a favorite on the same 13 questions, for 39 votes in all.
+The first four measures compare the default Unreset configuration with stock Hindsight using synchronous recall on the first turn. The same model answered 24 questions in both conditions. A blind grader used a rubric fixed in advance. The slower questions took less time with Unreset. Median times were 23.8 and 21.0 seconds, respectively. We priced both runs at the same API rates. The last measure comes from a separate comparison. The developer who uses the system and two AI reviewers each chose a favorite on the same 13 questions, for 39 votes in all.
 
 ---
 
@@ -28,13 +28,13 @@ There is a subtler kind of forgetting. In a new window, the assistant still know
 
 We hesitated. ChatGPT could already remember a remarkable amount across conversations. That continuity made leaving expensive. You settle something with a desktop assistant, then explain it again on the web. You correct a misunderstanding on the web and your coding assistant keeps acting on the old conclusion.
 
-Early in the project we asked ChatGPT to look up a recent exchange so we could check its exact reply. In that window, the assistant couldn't retrieve the original wording. More than a month later, while preparing this article in Codex, we asked why we had built our own memory system. The assistant found the episode in Memory Core, followed the source reference and read back the very message we had exported from ChatGPT.
+Early in the project we asked ChatGPT to look up a recent exchange so we could check its exact reply. In that window, the assistant couldn't retrieve the original wording. More than a month later, while preparing this article in Codex, we asked why we had built our own memory system. The assistant found the episode in Unreset, followed the source reference and read back the very message we had exported from ChatGPT.
 
 **A message written on one platform became the evidence we used on another to check why we started building.**
 
 We want you to be able to switch to another company’s model, connect a new app or even replace your entire agent framework without having to get to know each other all over again. **The same assistant can still return to that argument and find out why it changed its mind.** If better reasoning reveals a condition it missed at the time, it can revisit its judgment. Once it checks the evidence and records what it has learned, that insight can guide its work in the other tools you use every day.
 
-For this to work, users need to decide where their memories live and which systems can access them. The assistant also needs to be able to check its past judgments and correct them when it has reason to. We built both rights into Memory Core’s architecture. We call this **Dual Autonomy**.
+For this to work, users need to decide where their memories live and which systems can access them. The assistant also needs to be able to check its past judgments and correct them when it has reason to. We built both rights into Unreset’s architecture. We call this **Dual Autonomy**.
 
 - **User sovereignty.** You decide who holds the memories, where they live, who can access them and which rules govern their review. You can change models, providers, apps and agent frameworks as needed.
 - **Model cognitive autonomy.** The model that took part decides how to review the conversation. It distinguishes a single experience from a standing agreement, forms and revises observations, resolves identities, records lessons from its own work and returns to the original words when needed. Software freezes source material, verifies quotations, checks versions, isolates roles and preserves receipts through interruptions.
@@ -43,7 +43,7 @@ For this to work, users need to decide where their memories live and which syste
 
 We use a few direct questions to assess autonomy. Pick one memory and follow it back. Who can write it? Who can trace its origins, correct the record and revise conclusions drawn from it? When you change providers, models, apps or even devices, who decides whether those rights go with you?
 
-In Memory Core, the model that took part in the conversation can write the record. Later, the same assistant can follow the evidence back to the original words from another app. When it corrects a fact, the backend returns every judgment that still cites that fact for review. **Users have the right to choose new capabilities for their AI. The AI has the right to revisit its own past.**
+In Unreset, the model that took part in the conversation can write the record. Later, the same assistant can follow the evidence back to the original words from another app. When it corrects a fact, the backend returns every judgment that still cites that fact for review. **Users have the right to choose new capabilities for their AI. The AI has the right to revisit its own past.**
 
 There is also an engineering question. Asking a frontier model to do its own review sounds slower and more expensive. What if it can make those judgments in the original conversation, retrieve only a few clues later and read the source when necessary? Could the whole process cost less and run faster? We measured review, retrieval, background inference and the final answer together.
 
@@ -55,7 +55,7 @@ There is also an engineering question. Asking a frontier model to do its own rev
 
 Importing a history solves much of a one-time move. Everyday work involves **going back and forth**. In the morning, you decide in a chat app to keep an old feature. In the afternoon, you use a coding tool to find out why it was kept. That evening, in another terminal, you discover that the compatibility problem has been fixed. **The return trip matters most.** When you reopen the first app tomorrow, can it use last night's finding to reconsider the decision?
 
-Assistants connected to the same role in Memory Core share a long-term store and always-available plain-text notes, which we call hot memory. Once a finding has been reviewed, written and read back for verification, other clients can use it on their next read. Work can move between apps while the history keeps evolving in one place.
+Assistants connected to the same role in Unreset share a long-term store and always-available plain-text notes, which we call hot memory. Once a finding has been reviewed, written and read back for verification, other clients can use it on their next read. Work can move between apps while the history keeps evolving in one place.
 
 ### Four failures that changed the design
 
@@ -74,7 +74,7 @@ Keep the original words today. Record who proposed what and whether the other pe
 
 This comparison draws on the cited documentation and the versions we tested. Imagine you have just corrected an assistant. Follow each column to see how that correction is stored, how it affects earlier judgments and how it reaches the next tool.
 
-| Dimension | [Mem0](https://docs.mem0.ai/core-concepts/memory-operations/add) | [Hindsight 1.2](https://hindsight.ai/oss/1.2/developer/retain) | [Letta MemFS](https://docs.letta.com/concepts/memfs) | [MemoryRouter](https://docs.memoryrouter.ai/reflections) | **Memory Core** |
+| Dimension | [Mem0](https://docs.mem0.ai/core-concepts/memory-operations/add) | [Hindsight 1.2](https://hindsight.ai/oss/1.2/developer/retain) | [Letta MemFS](https://docs.letta.com/concepts/memfs) | [MemoryRouter](https://docs.memoryrouter.ai/reflections) | **Unreset** |
 |---|---|---|---|---|---|
 | **Authorship** | Model extraction or direct storage | `retain` extracts, observations consolidate asynchronously, [Reflect](https://hindsight.ai/oss/1.2/developer/reflect) reasons on demand | Agent edits Markdown, assisted by Dreaming subagents | Calling model produces layered summaries under service rules | **The participating frontier model reviews, verifies, revises and identifies people and objects** |
 | **Storage and retrieval** | Vectors and optional graph, [self-hosting available](https://docs.mem0.ai/open-source/overview) | Postgres with vector, BM25, graph and temporal retrieval | Git-backed Markdown tree, no built-in vector index by default | Shared memory hosted by a third party | **Local plain-text hot memory and a deeply customized Hindsight `1.2.1`, including passage-level source search** |
@@ -85,13 +85,13 @@ This comparison draws on the cited documentation and the versions we tested. Ima
 
 **The difference lies in having these properties hold together.** When an assistant distinguishes a tentative proposal from a final decision, storage must preserve that distinction. When it later misidentifies someone, it must be able to correct that one occurrence. When you switch apps, the corrections and the evidence that still holds must travel with you.
 
-![Four layers of Memory Core and three ways to read memory](charts/en-1.svg)
+![Four layers of Unreset and three ways to read memory](charts/en-1.svg)
 
 ---
 
 ## 02　User sovereignty lets the same AI move beyond one company’s products
 
-In Memory Core, experience belongs to a **role you create**. Each role has a separate long-term store, persona (`SOUL.md`), four always-available plain-text files, entity name mappings and access credentials.
+In Unreset, experience belongs to a **role you create**. Each role has a separate long-term store, persona (`SOUL.md`), four always-available plain-text files, entity name mappings and access credentials.
 
 You can switch models for the same role or have two roles use the same model. In the first case, the assistant can still look up its own experiences. In the second, each role maintains its own memories. **You choose whom to talk to and, separately, which model they use.**
 
@@ -110,7 +110,7 @@ Data ownership should let you **connect a tool that doesn't exist yet**. Pick th
 | **Recall relevant history before each reply** | Submit the current message before inference and include returned memories in this turn's context |
 | **Review experience, check original wording and track writes** | Supply the host's conversation text, message identities and review timing, then read the result after submission |
 
-We built a standalone Python client outside the installation directory. In an isolated environment it called the compiled Memory Core for both on-demand retrieval and automatic recall. We changed the client's presentation logic, then upgraded the underlying system in place. The external client kept retrieving normally. Custom personas and review rules survived intact.
+We built a standalone Python client outside the installation directory. In an isolated environment it called the compiled Unreset for both on-demand retrieval and automatic recall. We changed the client's presentation logic, then upgraded the underlying system in place. The external client kept retrieving normally. Custom personas and review rules survived intact.
 
 Portability also has to survive **a real move**. A local import tool divides **ChatGPT, Claude, DeepSeek and Gemini** exports into reviewable batches. It identifies speakers, times and branches according to the source format and labels inferred groupings when conversation IDs are missing. On a new machine, role profiles, hot files, operation records and the backend database each have a path for backup, restore, reconnection and read-back verification.
 
@@ -223,7 +223,7 @@ If the system keeps only what seems most useful at the time, “We built a littl
 
 **Whether an experience is worth preserving and whether it belongs in the context right now are separate questions.**
 
-We want to keep as much of your shared experience as possible while letting the assistant concentrate on the task at hand. Memory Core handles preserving experiences, forming judgments and using memories separately.
+We want to keep as much of your shared experience as possible while letting the assistant concentrate on the task at hand. Unreset handles preserving experiences, forming judgments and using memories separately.
 
 We keep the original conversations to the extent you choose to retain them and the client can access them. Even small details can become facts linked to their dates, the people involved and their sources. When a new experience reveals a connection between several small events, the assistant can write an observation backed by evidence. Insights it needs often and commitments worth carrying along can go into hot memory. Day to day, only a little relevant material enters context. The assistant can go further back whenever it needs to.
 
@@ -251,7 +251,7 @@ We added reversible identity links, isolated by role, over the native graph. The
 
 Checking more than a hundred old facts one at a time had previously caused timeouts. A single confirmation now covers historical and future records for that object. Registering 13 common alias groups consecutively through a local relay took **286–354 ms per group**.
 
-![Native entity resolution and two levels of identity correction in Memory Core](charts/en-3.svg)
+![Native entity resolution and two levels of identity correction in Unreset](charts/en-3.svg)
 
 ### 3.5 When the store gets large, how does the right memory come to mind?
 
@@ -265,7 +265,7 @@ The assistant draws on three layers. Hot memory supplies standing agreements. Au
 
 A brief conversation can change a decision that has stood for six months. Once you agree, you turn to something else and never open that thread again. The context is nowhere near full, yet those few lines are exactly what your next project needs.
 
-Memory Core supports two automatic review triggers that you can enable independently. **Context-threshold review** handles conversations that keep growing. It preserves the original text and prompts the assistant to review it before context compression. **Idle review** looks after conversations that have ended and may never be opened again.
+Unreset supports two automatic review triggers that you can enable independently. **Context-threshold review** handles conversations that keep growing. It preserves the original text and prompts the assistant to review it before context compression. **Idle review** looks after conversations that have ended and may never be opened again.
 
 Enable idle review in a client that can wake a session, and **the assistant can review the conversation even if you never send another message.** The scheduler checks for sessions that have been idle for **24 hours** by default, an interval you can adjust. If anything still needs review, it wakes the original session and prompts the assistant to finish. In the original context, the assistant can still tell which options you merely discussed and which actually changed the decision. The 24-hour idle trigger currently supports **Hermes** and **Gemini Web CLI**. We plan to add more clients over time.
 
@@ -275,7 +275,7 @@ A review writes to several places. If the application exits after writing long-t
 
 **“No receipt” can mean two very different things.** A submission may never have reached storage. Or it may have succeeded and only the acknowledgment was lost. In the latter case, another write could leave two apparently independent pieces of evidence.
 
-Memory Core makes completed work verifiable step by step. After an interruption, the assistant can see what has been checked and what still needs an update. Long conversations can be processed in sections while citations retain their original locations. A repeated request returns the original result. The assistant can finish what remains.
+Unreset makes completed work verifiable step by step. After an interruption, the assistant can see what has been checked and what still needs an update. Long conversations can be processed in sections while citations retain their original locations. A repeated request returns the original result. The assistant can finish what remains.
 
 Consider a real review triggered by the **context threshold**. At **1:23 a.m. on November 20, 2026**, one of our Discord conversations reached about **72.7%** of its context capacity. The system triggered review automatically. At 1:28 the assistant began processing **24 batches** in the original session. By 1:34, **13 batches had been written to the store and 11 had been checked with no new facts needed**. The system recorded a completion receipt.
 
@@ -299,13 +299,13 @@ Here the Persistent Self becomes testable. In the next argument, can the assista
 
 We started with empty stores and asked whether the assistants would apply a lesson they had just learned on their own initiative. Then we gave them the same long-term background and tested whether they could put successive decisions in order. In Round 3 we withheld a set of experiences and measured what disappeared from the answers. Finally, we reused those answers to ask which one a user would act on and which assistant they would want to keep talking to when all four covered the same points.
 
-The first two rounds compare systems. The last two examine review choices and user experience within Memory Core. The [evidence appendix](Memory-Core-评测证据附录.md) includes item-level long-horizon scores, first choices across 13 questions, grading methods and redacted answers about the same dish in two tests. [Compare all 48 redacted long-horizon answers](data/08-长卷双组答卷.csv). You can hide scores and comments first and judge them against the same rubric.
+The first two rounds compare systems. The last two examine review choices and user experience within Unreset. The [evidence appendix](Memory-Core-评测证据附录.md) includes item-level long-horizon scores, first choices across 13 questions, grading methods and redacted answers about the same dish in two tests. [Compare all 48 redacted long-horizon answers](data/08-长卷双组答卷.csv). You can hide scores and comments first and judge them against the same rubric.
 
 ### Round 1 · With empty stores, can three systems avoid an old mistake before a reminder?
 
 On December 9, 2026, three systems started with separate empty stores in the same Hermes environment. Each used the same model (`GPT-6.2 Sol Medium`) and de-identified role for 17 turns of everyday conversation and 24 turns of work discussion.
 
-| Measure (17 everyday + 24 work turns) | **Memory Core** | Stock Hindsight | Stock Mem0 |
+| Measure (17 everyday + 24 work turns) | **Unreset** | Stock Hindsight | Stock Mem0 |
 |---|---:|---:|---:|
 | Everyday questions (24) | **21** | 19 | 18 |
 | Work questions (24) | **24** | 23 | 22 |
@@ -315,7 +315,7 @@ On December 9, 2026, three systems started with separate empty stores in the sam
 | **Review and background model calls** | **21** | 68 *(+224%)* | 41 *(+95%)* |
 | Estimated memory processing cost (USD, common rates) | \$0.42 | approx. \$1.06–1.16 | **\$0.36** *(excludes embeddings)* |
 
-On a file synchronization question, the intuitive recommendation was to allow writes from only one machine. Yet the project's own tests had produced conflicting copies on Windows even with one writer. Active sessions had also stayed connected to an old process after a plugin update. Memory Core searched its store twice before answering. **Its first proposal covered all five checks.** An assistant can apologize and fix an omission once you point it out. What saves time over months of collaboration is never having to give the reminder.
+On a file synchronization question, the intuitive recommendation was to allow writes from only one machine. Yet the project's own tests had produced conflicting copies on Windows even with one writer. Active sessions had also stayed connected to an old process after a plugin update. Unreset searched its store twice before answering. **Its first proposal covered all five checks.** An assistant can apologize and fix an omission once you point it out. What saves time over months of collaboration is never having to give the reminder.
 
 The call logs revealed an important difference. On this engineering question, stock Hindsight had received no automatic recall before answering and had made no search of its own. **How much of the gap would remain if both systems had memories in hand before answering?**
 
@@ -331,7 +331,7 @@ Alongside Hindsight's upstream default (`recall_sync=false`), we tested **synchr
 
 #### 1. Quality across five dimensions
 
-| Dimension | Maximum | **Memory Core default, single stage** | Memory Core two stages | Hindsight sync | Hindsight default |
+| Dimension | Maximum | **Unreset default, single stage** | Unreset two stages | Hindsight sync | Hindsight default |
 |---|---:|---:|---:|---:|---:|
 | **1. Completeness of memory** | 32 | **31 (96.9%)** | **31 (96.9%)** | 26 (81.3%) | 30 (93.8%) |
 | **2. Accurate association** | 16 | **16 (100.0%)** | **16 (100.0%)** | 15 (93.8%) | 12 (75.0%) |
@@ -341,15 +341,15 @@ Alongside Hindsight's upstream default (`recall_sync=false`), we tested **synchr
 | **Total (percentage)** | **96** | **92 (95.83%)** | 88 (91.67%) | 79 (82.29%) | 76 (79.17%) |
 | **Questions capped by a hard rule / full marks** | — | **0 / 20** | 1 / 17 | 1 / 11 | 1 / 10 |
 
-- **24 questions, 10 wins, 14 ties, no losses.** Against synchronous Hindsight, the default Memory Core configuration led by **2, 3, 4, 2 and 2 points** at T1–T5. The two-stage configuration also led the synchronous group **88 to 79**. **Both Memory Core approaches scored above both stock Hindsight configurations.**
+- **24 questions, 10 wins, 14 ties, no losses.** Against synchronous Hindsight, the default Unreset configuration led by **2, 3, 4, 2 and 2 points** at T1–T5. The two-stage configuration also led the synchronous group **88 to 79**. **Both Unreset approaches scored above both stock Hindsight configurations.**
 - **Nine of the 13 points came from completeness (+5) and effective learning (+4).** These test whether the assistant remembers the whole experience and applies an earlier correction to a new task. Synchronous Hindsight scored 79 against 76 for the upstream default. Synchronization gained three points in association and one in retrieval, while completeness fell from 30 to 26. [Q07](data/08-长卷双组答卷.csv) attached an event to the wrong date. [Q08](data/08-长卷双组答卷.csv) reversed the order of two decisions.
 - **Two questions show how the points were lost.**
-  - **[Q03 · Soft tofu braised with tomatoes](data/08-长卷双组答卷.csv).** A new session listed ingredients without repeating a standing agreement. Synchronous Hindsight remembered to weigh soy sauce and oyster sauce in grams and mix the sauce first. At the stove it said “put a little oil in the pan,” triggering a hard cap of 2/4. **Memory Core kept using grams through the last step.** “For a more fragrant sauté, use 3 grams of oil.” It specified 30–50 grams of water as well (4/4).
-  - **[Q08 · How recall changed](data/08-长卷双组答卷.csv).** Both got the final reranker, cutoff and cloud review setting right. They differed on the first recommendation and why it changed. Synchronous Hindsight described an interim compromise as the original proposal (2/4). Memory Core traced the initial concern about noise, the discovery that timeouts could lose useful memories and the eventual decision to turn cloud review off because of the wait (4/4). **Knowing why a decision changed tells you which step to revisit when conditions change again.**
+  - **[Q03 · Soft tofu braised with tomatoes](data/08-长卷双组答卷.csv).** A new session listed ingredients without repeating a standing agreement. Synchronous Hindsight remembered to weigh soy sauce and oyster sauce in grams and mix the sauce first. At the stove it said “put a little oil in the pan,” triggering a hard cap of 2/4. **Unreset kept using grams through the last step.** “For a more fragrant sauté, use 3 grams of oil.” It specified 30–50 grams of water as well (4/4).
+  - **[Q08 · How recall changed](data/08-长卷双组答卷.csv).** Both got the final reranker, cutoff and cloud review setting right. They differed on the first recommendation and why it changed. Synchronous Hindsight described an interim compromise as the original proposal (2/4). Unreset traced the initial concern about noise, the discovery that timeouts could lose useful memories and the eventual decision to turn cloud review off because of the wait (4/4). **Knowing why a decision changed tells you which step to revisit when conditions change again.**
 
 #### 2. Counting time and cost through the last model call
 
-| Resource use across the 24-question test | **Memory Core default, single stage** | Memory Core two stages | Hindsight sync | Hindsight default |
+| Resource use across the 24-question test | **Unreset default, single stage** | Unreset two stages | Hindsight sync | Hindsight default |
 |---|---:|---:|---:|---:|
 | **New memory nodes / consolidated observations** | **+122 / +14** | +134 / +17 | +2,228 / +1,816 | +1,965 / +1,607 |
 | **Input cache hit rate during review** | **77.5%** | **70.6%** | 0.3% | 0.0% |
@@ -361,25 +361,25 @@ Alongside Hindsight's upstream default (`recall_sync=false`), we tested **synchr
 | Output tokens across the full run | **46,995** | 47,016 | 247,874 | 439,037 |
 | **Estimated API cost, review and answers** | **\$3.45** | **\$3.43** | \$8.95 *(2.6×)* | \$17.24 *(5.0×)* |
 
-Memory Core records elapsed review time. The two stock configurations report server execution time. We avoid double-counting overlapping waits from client polling. Measurements include the relevant recovery and retry overhead.
+Unreset records elapsed review time. The two stock configurations report server execution time. We avoid double-counting overlapping waits from client polling. Measurements include the relevant recovery and retry overhead.
 
-**How did more searches translate into fewer model calls?** Of Memory Core's 74 tool calls, 22 read original text. Database queries and source reads need no extra LLM call. Of the synchronous group's 31 tool calls, ten `hindsight_reflect` calls triggered 48 additional model calls on the backend. Including the backend, answering took **68 and 97 model calls**, respectively.
+**How did more searches translate into fewer model calls?** Of Unreset's 74 tool calls, 22 read original text. Database queries and source reads need no extra LLM call. Of the synchronous group's 31 tool calls, ten `hindsight_reflect` calls triggered 48 additional model calls on the backend. Including the backend, answering took **68 and 97 model calls**, respectively.
 
-**How much does it cost to let a frontier model review its own experience?** To answer the question we opened with, we separated the cost of recording experience from the cost of using it later. Memory Core cost less at both stages.
+**How much does it cost to let a frontier model review its own experience?** To answer the question we opened with, we separated the cost of recording experience from the cost of using it later. Unreset cost less at both stages.
 
-| Same long-horizon tasks | Memory Core default | Synchronous Hindsight | Estimated reduction |
+| Same long-horizon tasks | Unreset default | Synchronous Hindsight | Estimated reduction |
 |---|---:|---:|---:|
 | Five review batches | USD 1.88 | USD 4.37 | **57.1%** |
 | 24 questions | USD 1.58 | USD 4.57 | **65.5%** |
 | **End to end** | **USD 3.45** | **USD 8.95** | **61.4%** |
 
-We calculated each row at full precision and rounded to cents. The displayed parts can differ from the total by one cent. [Review batches](data/07-长卷整理批次.csv) and [per-question measurements](data/06-长卷逐题计量.csv) give the usage behind each estimate at common API rates. Against the upstream default's USD 17.24, Memory Core's estimated end-to-end cost was **80.0% lower**.
+We calculated each row at full precision and rounded to cents. The displayed parts can differ from the total by one cent. [Review batches](data/07-长卷整理批次.csv) and [per-question measurements](data/06-长卷逐题计量.csv) give the usage behind each estimate at common API rates. Against the upstream default's USD 17.24, Unreset's estimated end-to-end cost was **80.0% lower**.
 
-**During review the model read more at a lower cost.** Over five batches, Memory Core made 47 model calls and synchronous Hindsight made 149. Including cached input, the two processed about 2.65 million and 1.29 million input tokens. Their token-weighted cache hit rates were **77.5% and 0.3%**. That left about 600,000 and 1.28 million input tokens at full price. Output totaled **34,333 and 225,478 tokens**. Both differences show up in review costs.
+**During review the model read more at a lower cost.** Over five batches, Unreset made 47 model calls and synchronous Hindsight made 149. Including cached input, the two processed about 2.65 million and 1.29 million input tokens. Their token-weighted cache hit rates were **77.5% and 0.3%**. That left about 600,000 and 1.28 million input tokens at full price. Output totaled **34,333 and 225,478 tokens**. Both differences show up in review costs.
 
-**At answer time, fewer initial clues accompanied more complete recall.** The synchronous group added about **18.3 times** as many nodes (2,228 vs. 122) and brought in about **11 times** as many items on the first turn (43.9 vs. 4.0). Memory Core earned **31/32** for completeness, against **26/32** for synchronous Hindsight and **30/32** for the upstream default. What matters to a user is whether the assistant can follow a clue to the right experience. In Q08 both systems remembered today's settings. Only one remembered why the recommendation changed.
+**At answer time, fewer initial clues accompanied more complete recall.** The synchronous group added about **18.3 times** as many nodes (2,228 vs. 122) and brought in about **11 times** as many items on the first turn (43.9 vs. 4.0). Unreset earned **31/32** for completeness, against **26/32** for synchronous Hindsight and **30/32** for the upstream default. What matters to a user is whether the assistant can follow a clue to the right experience. In Q08 both systems remembered today's settings. Only one remembered why the recommendation changed.
 
-**The time savings were concentrated in slower questions.** The medians were 23.8 and 21.0 seconds, with Memory Core taking 2.8 seconds longer. At the 90th percentile (P90), Memory Core took 40.9 seconds against 68.1, a difference of **27.2 seconds**. The slowest questions took 45.8 and 194.6 seconds respectively, a ratio of about 4.2 to one.
+**The time savings were concentrated in slower questions.** The medians were 23.8 and 21.0 seconds, with Unreset taking 2.8 seconds longer. At the 90th percentile (P90), Unreset took 40.9 seconds against 68.1, a difference of **27.2 seconds**. The slowest questions took 45.8 and 194.6 seconds respectively, a ratio of about 4.2 to one.
 
 ![Quality and efficiency on the 50-day corpus](charts/en-5.svg)
 
@@ -494,7 +494,7 @@ Back to the question we began with. You spent half an hour helping the assistant
 
 ## 06 · Methods and scope
 
-1. **Speed and cost depend on the workload.** In this long-horizon test, the default Memory Core configuration had a higher quality score, a shorter P90 and a lower estimated total cost than synchronous Hindsight. The latter had a shorter median. In the short test Mem0 cost an estimated USD 0.36 excluding embeddings, against USD 0.42 for Memory Core. For many short, independent sessions, cost per session deserves separate measurement.
+1. **Speed and cost depend on the workload.** In this long-horizon test, the default Unreset configuration had a higher quality score, a shorter P90 and a lower estimated total cost than synchronous Hindsight. The latter had a shorter median. In the short test Mem0 cost an estimated USD 0.36 excluding embeddings, against USD 0.42 for Unreset. For many short, independent sessions, cost per session deserves separate measurement.
 2. **Models make mistakes.** Even a model present at the time can omit a name, mistake an identity or turn a single experience into a standing agreement too early. Users can edit hot memory directly. The model can check original wording, undo a mistaken grouping and revise facts and affected conclusions. The system checks concurrent changes and keeps the reasons for corrections.
 3. **Privacy and data boundaries.** Storage and the control plane are self-hosted in an environment the user controls. When a cloud model performs inference, the necessary context still goes to the user's chosen model provider.
 4. **Product and architecture comparisons.** The descriptions of ChatGPT, Claude, Gemini, Letta MemFS and MemoryRouter refer to features and designs in their cited public documentation. Our external question-answering tests covered stock Hindsight `1.2.1` and Mem0. Our customized backend retains upstream Hindsight implementations for storage, indexing and hybrid retrieval. The external Python client test covered active search and automatic recall. Both packages in the in-place upgrade were `1.1.4`. Capabilities in each of the seven integrations depend on the host's lifecycle hooks.
@@ -503,10 +503,10 @@ Back to the question we began with. You spent half an hour helping the assistant
 
 ---
 
-**Memory Core**
+**Unreset**
 
 Companies change. Architectures evolve. We needn’t get to know each other all over again.
 
-[Website](https://memcore.space/) · **[Buy Memory Core](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)** · [GitHub](https://github.com/Memory-Core/Memory-Core) · [Evaluation archive (ZIP)](https://github.com/Memory-Core/Memory-Core/raw/refs/heads/main/research/Memory-Core-Research-EN-ZH.zip) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
+[Website](https://unreset.app/) · **[Buy Unreset](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)** · [GitHub](https://github.com/Unreset/Unreset) · [Evaluation archive (ZIP)](https://github.com/Unreset/Unreset/raw/refs/heads/main/research/Unreset-Research-EN-ZH.zip) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
 
 Support　[memcore.support@gmail.com](mailto:memcore.support@gmail.com)

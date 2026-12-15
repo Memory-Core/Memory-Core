@@ -1,4 +1,4 @@
-# Contributing to Memory Core adapters · 参与适配器社区
+# Contributing to Unreset adapters · 参与适配器社区
 
 [Source index](adapters/README.md) · [七端源码](adapters/README.zh-CN.md) · [Developer guide](developer/README.md) · [开发指南](developer/README.zh-CN.md)
 

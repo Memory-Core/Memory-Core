@@ -1,4 +1,4 @@
-# Memory Core client adapters
+# Unreset client adapters
 
 [简体中文](README.zh-CN.md) · [Developer guide](../developer/README.md) · [Interface](../developer/ADAPTER_SPEC.md) · [Contribute](../CONTRIBUTING.md)
 
@@ -23,6 +23,6 @@ python -IB developer/template/adapter.py --mode auto "When do we release?"
 python -IB developer/tests/check.py
 ```
 
-Offline examples use fictional data and require no purchase or account. Full operation needs the host application, the matching commercial Memory Core runtime and product resources. See [scope](SCOPE.md), [file map](FILES.csv) and [third-party notices](THIRD_PARTY.md). Original adapter code is available under [Apache-2.0](LICENSE). Third-party code keeps its respective license.
+Offline examples use fictional data and require no purchase or account. Full operation needs the host application, the matching commercial Unreset runtime and product resources. See [scope](SCOPE.md), [file map](FILES.csv) and [third-party notices](THIRD_PARTY.md). Original adapter code is available under [Apache-2.0](LICENSE). Third-party code keeps its respective license.
 
 [Community clients](community/README.md) · [AI handoff](../developer/AI_HANDOFF.md)

@@ -2,7 +2,7 @@
 
 [File map](FILES.csv) · [Scope](SCOPE.md) · [Apache License 2.0](LICENSE)
 
-The Apache-2.0 grant covers original Memory Core adapter source identified in the file map. Files derived from upstream projects retain their notices. Where both licenses are listed, Apache-2.0 covers the original Memory Core contributions. The MIT notice accompanies any upstream portions and their adaptations. The two labels do not offer a choice of license for the entire file. Product binaries, other product directories and trademarks are outside this grant.
+The Apache-2.0 grant covers original Unreset adapter source identified in the file map. Files derived from upstream projects retain their notices. Where both licenses are listed, Apache-2.0 covers the original Unreset contributions. The MIT notice accompanies any upstream portions and their adaptations. The two labels do not offer a choice of license for the entire file. Product binaries, other product directories and trademarks are outside this grant.
 
 自研适配源码按清单所列适用 Apache-2.0。上游源码保留原许可和署名。并列标注时，自研部分按 Apache-2.0 授权，沿用或改写的上游部分保留 MIT 声明。两种标记分别说明来源，不能对整份文件任选一种许可。商业二进制、其他产品目录和商标不在此授权范围内。
 

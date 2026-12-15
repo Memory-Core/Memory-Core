@@ -1,4 +1,4 @@
-# Memory Core | A reader’s guide to the evidence
+# Unreset | A reader’s guide to the evidence
 
 [Read the article](ARTICLE.md) · [中文正文](技术正文.md) · [Worked examples](Memory-Core-评测证据附录.md) · [Full methods and field definitions in Chinese](评测方法与数据字典.md)
 
@@ -11,7 +11,7 @@ On GitHub, use the Markdown and CSV links below. For the interactive version, ex
 ## How to check the results
 
 1. **Short test.** Sum the everyday and work points in table 02. The five checks on the first proposal are separate. Table 03 reports processing time and usage. Mem0's estimate excludes embeddings.
-2. **Long-horizon test.** In table 06, pair rows by question ID for 默认单阶段 (Memory Core default) and 原生同步 (synchronous Hindsight). Sum their scores independently out of 96, then compare each pair to reproduce 10 wins and 14 ties. Tables 05 and 08 contain the criteria, both redacted answers, comments and omissions. The 96 measurement rows cover four configurations. The 48 full-length answers cover the two groups used in the headline comparison. Table 15 provides 15 short source excerpts across 12 questions.
+2. **Long-horizon test.** In table 06, pair rows by question ID for 默认单阶段 (Unreset default) and 原生同步 (synchronous Hindsight). Sum their scores independently out of 96, then compare each pair to reproduce 10 wins and 14 ties. Tables 05 and 08 contain the criteria, both redacted answers, comments and omissions. The 96 measurement rows cover four configurations. The 48 full-length answers cover the two groups used in the headline comparison. Table 15 provides 15 short source excerpts across 12 questions.
 3. **Cost.** Sum each configuration’s unrounded review estimates in table 07 and answering estimates in table 06. Divide the difference by the synchronous Hindsight total. Round at the end. The published totals are reference-rate estimates. They are separate from subscription charges.
 4. **Review design.** The symbols A–D apply to the 13-question comparison. A and B keep the original conversation. C and D read the archive in a fresh session. A and C use one self-directed stage. B and D use two fixed stages. In table 11, sum the content columns out of 52. The background-only control retained its search tools.
 5. **Preferences.** Each question has four ratings per reviewer and one first-choice vote per reviewer. Split ties evenly. The 39 votes come from the same 13 questions reviewed by the developer and two AI reviewers. Their rating scales differ. Table 11 lists the user's final scores and all first choices. For AI answer means, filter table 13 to 主试 (main trial) and 回答 (answer), then average by group and reviewer. For facts and hot memory, average within each scenario first, then give the three scenarios equal weight. Exclude the retest of the extended-conversation scenario from these means. Table 12 summarizes the results. Table 13 contains ratings for all 405 items per AI reviewer. Selected memory excerpts appear in table 14.

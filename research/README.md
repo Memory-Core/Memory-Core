@@ -1,14 +1,18 @@
-# Memory Core · Research / 技术研究
+# Unreset · Research / 技术研究
 
-[Website](https://memcore.space/) · [GitHub](https://github.com/Memory-Core/Memory-Core) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
+[Website](https://unreset.app/) · [GitHub](https://github.com/Unreset/Unreset) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
+
+Unreset was previously called Memory Core. The name in the tables has been updated. The scores, answers and original recordings are unchanged.
+
+Unreset 原名 Memory Core。表格中的产品名称已更新，分数、答卷与原始实录保持不变。
 
 | | English | 简体中文 |
 | --- | --- | --- |
 | Research · 技术研究 | [Article](ARTICLE.md) | [技术全文](技术正文.md) |
-| Founder · 创始人 | [Why I built Memory Core](FOUNDER.md) | [我为什么要做 Memory Core](创始人自述.md) |
+| Founder · 创始人 | [Why I built Unreset](FOUNDER.md) | [我为什么要做 Unreset](创始人自述.md) |
 | Evidence · 评测 | [Evidence guide](EVIDENCE.md) | [评测证据附录](Memory-Core-评测证据附录.md) · [方法与数据字典](评测方法与数据字典.md) |
 
-[Download the bilingual pack · 下载双语离线包](https://github.com/Memory-Core/Memory-Core/raw/refs/heads/main/research/Memory-Core-Research-EN-ZH.zip) · [SHA-256](SHA256.txt)
+[Download the bilingual pack · 下载双语离线包](https://github.com/Unreset/Unreset/raw/refs/heads/main/research/Unreset-Research-EN-ZH.zip) · [SHA-256](SHA256.txt)
 
 After extraction, open **en.html** or **founder.html**. Keep all folders together. The interactive archive opens locally. Answers, reviewer notes, screenshots and source excerpts retain their original Chinese wording.
 

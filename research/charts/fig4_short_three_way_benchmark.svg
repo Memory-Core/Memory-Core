@@ -27,7 +27,7 @@
 <rect width="1080" height="440" rx="12" fill="#fcfcf9" stroke="#d5dfda" stroke-width="1.2"/>
 
 <text x="32" y="34" class="t-tag">FIG 4 · THREE-WAY EMPTY-BANK BENCHMARK (2026-12-09)</text>
-<text x="32" y="60" class="t-title">空库三方对照：同一模型与宿主下，Memory Core 质量第一、首次避坑满分、整理快 2.4–3.4×</text>
+<text x="32" y="60" class="t-title">空库三方对照：同一模型与宿主下，Unreset 质量第一、首次避坑满分、整理快 2.4–3.4×</text>
 <text x="32" y="80" class="t-sub">统一 Hermes 环境 · GPT-6.2 Sol Medium · 独立空库 · 17 轮生活对话 + 24 轮工作对话 · 匿名锁分揭盲</text>
 
 <!-- Left panel: Scores & First-try Pitfall Avoidance -->
@@ -35,7 +35,7 @@
 <text x="52" y="130" class="t-h">A. 问答总分（满分 48）与 首次工程避坑（另计 5 项）</text>
 
 <!-- Legend -->
-<rect x="52" y="144" width="12" height="12" rx="2" fill="#08695f"/><text x="70" y="154" class="t-m">Memory Core</text>
+<rect x="52" y="144" width="12" height="12" rx="2" fill="#08695f"/><text x="70" y="154" class="t-m">Unreset</text>
 <rect x="164" y="144" width="12" height="12" rx="2" fill="#64748b"/><text x="182" y="154" class="t-m">原生 Hindsight</text>
 <rect x="284" y="144" width="12" height="12" rx="2" fill="#a8b5b2"/><text x="302" y="154" class="t-m">原生 Mem0</text>
 
@@ -72,7 +72,7 @@
 
 <!-- Wall clock seconds -->
 <text x="582" y="168" class="t-b" font-weight="600">记忆化阶段总墙钟耗时（越短越快）</text>
-<text x="582" y="194" class="t-m">Memory Core</text>
+<text x="582" y="194" class="t-m">Unreset</text>
 <rect x="676" y="180" width="76" height="18" rx="4" fill="#08695f"/><text x="760" y="194" class="t-num-teal">293.1 s（快 2.4–3.4×）</text>
 <text x="582" y="218" class="t-m">原生 Hindsight</text>
 <rect x="676" y="205" width="184" height="16" rx="4" fill="#64748b"/><text x="868" y="218" class="t-m">709.2 s</text>
@@ -81,7 +81,7 @@
 
 <!-- Model Calls -->
 <text x="582" y="278" class="t-b" font-weight="600">整理 / 后台模型总调用次数</text>
-<text x="582" y="304" class="t-m">Memory Core</text>
+<text x="582" y="304" class="t-m">Unreset</text>
 <rect x="676" y="290" width="78" height="18" rx="4" fill="#08695f"/><text x="762" y="304" class="t-num-teal">21 次（比 HS 少 69.1%）</text>
 <text x="582" y="328" class="t-m">原生 Mem0</text>
 <rect x="676" y="315" width="152" height="16" rx="4" fill="#a8b5b2"/><text x="836" y="328" class="t-m">41 次</text>

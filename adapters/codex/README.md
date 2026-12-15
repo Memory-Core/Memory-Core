@@ -14,7 +14,7 @@ MCP、原生钩子、桌面提示、上下文采样、原文分支与用量记�
 python -IB developer/tests/check.py HostBoundaries.test_codex_context_is_separate
 ```
 
-Run from the repository root. The test uses synthetic input. Full host operation requires the matching Memory Core runtime and resources. Record the client version and any untested changes with a patch.
+Run from the repository root. The test uses synthetic input. Full host operation requires the matching Unreset runtime and resources. Record the client version and any untested changes with a patch.
 
 从仓库根目录运行，使用虚构输入。完整运行依赖对应版本的商业核心、安装资源和宿主。提交补丁时请附上宿主版本和验证范围。
 
