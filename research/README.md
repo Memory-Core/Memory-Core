@@ -1,16 +1,16 @@
 # Unreset · Research / 技术研究
 
-[Website](https://unreset.app/) · [GitHub](https://github.com/Unreset/Unreset) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
+[Website](https://unreset.app/) · [GitHub](https://github.com/Unreset/Unreset) · [YouTube](https://unreset.app/go/youtube) · [X](https://unreset.app/go/x)
 
-Unreset was previously called Memory Core. The name in the tables has been updated. The scores, answers and original recordings are unchanged.
+In the public copy of long-test answer Q16 (two stages), the original product name is rendered as Unreset. This is the only editorial change to that answer. The [archived source](https://github.com/Unreset/Unreset/blob/72f2d42aafb32835c8cc5c165d84acb503162148/research/replay/long/answers.jsonl#L62) remains available for comparison. Scores and recordings are unchanged.
 
-Unreset 原名 Memory Core。表格中的产品名称已更新，分数、答卷与原始实录保持不变。
+公开版长卷双阶段 Q16 答卷只将当时的产品名统一为 Unreset。可对照上方归档原文，评分和原始实录保持不变。
 
 | | English | 简体中文 |
 | --- | --- | --- |
 | Research · 技术研究 | [Article](ARTICLE.md) | [技术全文](技术正文.md) |
 | Founder · 创始人 | [Why I built Unreset](FOUNDER.md) | [我为什么要做 Unreset](创始人自述.md) |
-| Evidence · 评测 | [Evidence guide](EVIDENCE.md) | [评测证据附录](Memory-Core-评测证据附录.md) · [方法与数据字典](评测方法与数据字典.md) |
+| Evidence · 评测 | [Evidence guide](EVIDENCE.md) | [评测证据附录](Unreset-评测证据附录.md) · [方法与数据字典](评测方法与数据字典.md) |
 
 [Replication guide · 复算与回放](replay/README.md) · [Browse transcripts and answers · 原话与评分](https://unreset.app/research/replay/) · [Settings · 实验配置](replay/config.json)
 

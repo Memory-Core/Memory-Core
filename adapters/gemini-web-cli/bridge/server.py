@@ -692,7 +692,7 @@ def _trusted_companion_origin(origin: str) -> bool:
 async def restrict_browser_control_origins(request: Request, call_next):
     origin = request.headers.get("origin")
     if request.url.path.startswith("/api/update"):
-        return JSONResponse({"detail": "Update this adapter with the Memory Core installer."}, status_code=404)
+        return JSONResponse({"detail": "Update this adapter with the Unreset installer."}, status_code=404)
     if request.url.path.startswith("/api/") and origin and not _trusted_companion_origin(origin):
         return JSONResponse({"detail": "Untrusted browser origin."}, status_code=403)
     return await call_next(request)

@@ -1,4 +1,4 @@
-[English](README.md) · **简体中文**　　[官网](https://unreset.app/zh-CN/) · [功能指南](FEATURES.zh-CN.md) · [适配器源码](adapters/README.zh-CN.md) · [技术全文](research/技术正文.md) · [创始人自述](research/创始人自述.md) · [评测证据](research/Memory-Core-评测证据附录.md)
+[English](README.md) · **简体中文**　　[官网](https://unreset.app/zh-CN/) · [AI 验货索引](llms.txt) · [功能指南](FEATURES.zh-CN.md) · [适配器源码](adapters/README.zh-CN.md) · [技术全文](research/技术正文.md) · [创始人自述](research/创始人自述.md) · [评测证据](research/Unreset-评测证据附录.md)
 
 <p align="center"><img src="assets/unreset-technical-banner-zh.png" width="528" alt="Unreset · 构建 Transformer 架构下最自主的记忆系统"></p>
 
@@ -14,7 +14,7 @@ Unreset 把记忆的所有权交给你，把理解、整理和修正记忆的主
 
 ### $9.90 USD · 国际早鸟价 · 一次买断，无软件订阅费
 
-**Windows x64 · Apple 芯片 Mac · 无需 Docker · 无需编程**
+**Windows x64 · Apple 芯片 Mac（macOS 15 及以上）· 无需 Docker · 无需编程**
 
 [**立即购买 Unreset ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[查看安装要求](https://unreset.app/zh-CN/#docs)　·　[许可与交付](https://unreset.app/zh-CN/#pricing)
 
@@ -51,7 +51,7 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 - **拿掉经历，答案会少什么？** 在最依赖这批经历的四道题上，未学习对照得了 **0/16**，四种整理方式都得了 **16/16**。
 - **要点都答对了，哪份最有用？** 四份回答都数对了 12 只龟。只有现行方案提醒使用者，买过滤配件时，四个隔区要按共用的水体来算。项目开发者与两位 AI 评审在 13 题中合计投出 39 票，现行方案以 **16 票**获首选第一，三位评审各自给出的回答均分也都排第一。
 
-[四轮实验与方法](research/技术正文.md) · [逐题看原答与评分](research/Memory-Core-评测证据附录.md) · [数据表](research/data/) · [校验清单](research/SHA256.txt)
+[四轮实验与方法](research/技术正文.md) · [逐题看原答与评分](research/Unreset-评测证据附录.md) · [数据表](research/data/) · [校验清单](research/SHA256.txt)
 
 **[下载中英文文章与交互评测包](research/Unreset-Research-EN-ZH.zip?raw=1)**。解压后打开 `index.html` 或 `创始人自述.html`。答卷、评语和实录节选保留评阅时的中文。
 
@@ -79,7 +79,7 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 **内置七种适配器**　Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App 和 Gemini Web CLI。[查看各端支持范围](https://unreset.app/zh-CN/#connections)
 
-**其他网页聊天**　用随附模板整理后，按需导入或每天自动同步。以前从 ChatGPT、Claude、DeepSeek 和 Gemini 导出的对话，也能分批迁入。
+**网页聊天与迁移**　Windows x64 和 Apple 芯片 Mac（macOS 15 及以上）都能用随包的 Markdown 模板按需导入网页聊天。历史聊天导出文件的分批迁移、定时导入和运行巡检仅限 Windows。
 
 ### 聊到一半，或者聊完就走，谁来记？
 
@@ -103,7 +103,7 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 2. Windows 打开安装向导，Apple 芯片 Mac（macOS 15 或更新版本）解压后打开 `Unreset.app`，同一个 ZIP 有两种安装方式：点「开始设置」走图形向导，或在欢迎页点「复制给 AI」，粘贴给能操作本机的助手。`Install.command` 是备用启动脚本。建议预留约 25 GB，首次安装需联网，无需 Docker、手动安装 Python 或安装 Apple 命令行开发工具。Mac 应用采用临时签名（ad hoc），未公证，首次打开可能出现系统安全提示。按[安装指南](https://unreset.app/zh-CN/#docs)完成安装和激活。
 3. 创建角色，接入常用应用并按提示授权。七款内置适配器都无需编写代码，也无需 Docker 或其他容器。以后接入新应用时，选回同一个角色即可。
 
-随附工具支持迁移历史对话、加密备份和恢复。
+两端均提供 Markdown 导入、备份与恢复工具。历史导出文件的分批迁移仅限 Windows。
 
 这里公开的自研适配代码和开发工具采用 [Apache-2.0](adapters/LICENSE)，[第三方代码](adapters/THIRD_PARTY.md)保留原许可。完整软件含商业核心，购买后单独交付。个人版允许在个人非商业使用范围内修改随附适配器。[查看公开范围](adapters/SCOPE.md)
 
@@ -113,4 +113,4 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 **公司会更替，架构会演进。我们不必从头认识彼此。**
 
-[我为什么要做 Unreset](research/创始人自述.md) · [Founder’s story](research/FOUNDER.md) · [官网](https://unreset.app/zh-CN/) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
+[我为什么要做 Unreset](research/创始人自述.md) · [Founder’s story](research/FOUNDER.md) · [官网](https://unreset.app/zh-CN/) · [YouTube](https://unreset.app/go/youtube) · [X](https://unreset.app/go/x)

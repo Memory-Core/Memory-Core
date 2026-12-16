@@ -76,7 +76,7 @@ def main(host, args):
                             str(host), "process-exit", str(result)], env=env, timeout=8,
                            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, check=True)
         except (OSError, subprocess.SubprocessError):
-            print("Memory Core: Claude process exit signal unavailable.", file=sys.stderr)
+            print("Unreset: Claude process exit signal unavailable.", file=sys.stderr)
 
 
 if __name__ == "__main__":

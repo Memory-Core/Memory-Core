@@ -2,6 +2,8 @@
 
 [返回首页](README.zh-CN.md) · [English](FEATURES.md) · [安装与系统要求](https://unreset.app/zh-CN/#docs) · [查看实录](https://unreset.app/zh-CN/#demo)
 
+**适用平台**　Windows x64 和 Apple 芯片 Mac（macOS 15 及以上）都能用随包的 Markdown 模板按需导入网页聊天。历史聊天导出文件的分批迁移、定时导入和运行巡检仅限 Windows。
+
 ## 先花一分钟，试试换个应用接着聊
 
 创建一个角色，把两个常用应用接到这个角色。你可以用下面这个例子试一遍。
@@ -49,8 +51,8 @@
 ## 搬进来，带得走
 
 - **本地安装。** Windows x64 和 Apple 芯片 Mac 均可原生运行记忆后端。Windows 图形安装包自带 Python，Apple 芯片 Mac（macOS 15 或更新版本）解压后打开 `Unreset.app` 在欢迎页选择中英文图形向导或「复制给 AI」。两种方式共用同一个 ZIP；`Install.command` 是备用启动脚本。七款内置适配器无需 Docker 或编程，按各应用的要求完成登录和授权即可。
-- **旧聊天。** 从 ChatGPT、Claude、DeepSeek 或 Gemini 导出历史对话，用随附工具分批迁入。整理中断后可以续办。其他网页聊天可用随附模板和导入工具按需导入，也可设置每日同步。
+- **旧聊天。** Windows 可把 ChatGPT、Claude、DeepSeek 或 Gemini 的导出文件拆成多批，逐批核对后写入，中断可续办。Mac 和普通网页聊天可让 AI 按随包模板生成 Markdown 文件，再按需导入指定角色。Windows 还可定时检查角色收件箱，导入已放入的稿件。
 - **备份与换机。** 随附加密备份、恢复和迁移工具。即使许可终止，仍能在本地读取、检索、导出、备份、恢复和迁移自己的数据。使用云端 AI 时，服务商仍会处理发送给它的内容。
 - **接入更多应用。** [七款适配器源码](adapters/README.zh-CN.md)和[离线开发示例](developer/README.zh-CN.md)公开可用。自定义接入需要开发，能否提前整理或唤醒，取决于新应用提供的能力。
 
-[安装指南](https://unreset.app/zh-CN/#docs) · [技术全文](research/技术正文.md) · [评测证据](research/Memory-Core-评测证据附录.md) · [support@unreset.app](mailto:support@unreset.app)
+[安装指南](https://unreset.app/zh-CN/#docs) · [技术全文](research/技术正文.md) · [评测证据](research/Unreset-评测证据附录.md) · [support@unreset.app](mailto:support@unreset.app)

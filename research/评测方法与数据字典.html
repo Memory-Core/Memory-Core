@@ -12,7 +12,7 @@ blockquote{margin:1.7em 0;background:#eef4ee;border-left:3px solid #086357;paddi
 footer{margin-top:3em;border-top:1px solid #d5dfda;padding-top:1em;display:flex;justify-content:space-between;font:14px/2 sans-serif}
 @media(max-width:920px){.layout{display:block;margin:24px auto;padding:0 6%}aside{display:none}nav{gap:13px}nav b{font-size:14px}body,.essay main{font-size:16px}h2{font-size:1.38em}h3{font-size:1.18em}blockquote{padding:.2em 1em}}
 @media print{aside,header,footer{display:none}.layout{display:block;margin:0;padding:0}.scroll{overflow:visible}td,th,td:first-child{min-width:0;padding:4px;font-size:10px}h2,h3{break-after:avoid}body,.essay main{font-size:12pt}}header nav,footer{flex-wrap:wrap;row-gap:4px}aside{max-height:calc(100vh - 110px);overflow:auto}main{min-width:0}.scroll{overflow:auto}img{max-width:100%}body:lang(en) main{font-family:Georgia,serif;line-height:1.78;font-size:19px}body:lang(en) h1,body:lang(en) h2,.label,footer{font-family:"Segoe UI",sans-serif} @media(max-width:660px){header nav{padding:10px 14px;gap:12px;font-size:13px}header nav b{display:none}body:lang(en) main{font-size:17px}footer{gap:12px}h1{font-size:32px}}</style></head><body id="top" class="essay"><header><nav><b>Unreset</b><a href="evidence.html">English guide</a><a href="index.html">技术全文</a><a href="评测档案.html">评测档案</a><a href="评测方法与数据字典.md">Markdown</a></nav></header><div class="layout"><aside><div>目录</div><a href="#part-1">01　早期专项与空库短测</a><a href="#part-2">02　50 天长卷</a><a href="#part-3">03　原对话与读档，单阶段与两阶段</a><a href="#part-4">04　个人偏好与两位 AI 的评阅</a><a href="#part-5">怎样核查两份回答</a><a href="#part-6">怎样读含有技术代号的答卷</a><a href="#part-7">如何核查资料</a></aside><main><div class="label">UNRESET　/　评测方法</div><h1>Unreset 评测方法与数据字典</h1>
-<p><a href="index.html">技术正文</a> · <a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html">离线评测档案</a> · <a href="Memory-Core-评测证据附录.html">样题与逐题表</a></p>
+<p><a href="index.html">技术正文</a> · <a href="%E8%AF%84%E6%B5%8B%E6%A1%A3%E6%A1%88.html">离线评测档案</a> · <a href="Unreset-评测证据附录.html">样题与逐题表</a></p>
 <p>本版用于核对技术文章中所列实验结果。数据来自 2026 年 11 月至 12 月的不同试验，题号只在各自试验内定位。不同实验所用量表、题组和样本量不同。</p>
 <h2 id="part-1">01　早期专项与空库短测</h2>
 <p>早期验证表逐行注明条件。样本包含虚构对话、历史候选或独立接入测试，未合并为一个分数。</p>
@@ -53,7 +53,7 @@ footer{margin-top:3em;border-top:1px solid #d5dfda;padding-top:1em;display:flex;
 <p>长卷 Q08、Q09、Q11、Q13、Q14、Q16、Q17 和 Q22 及相关表格中，〔〕表示局部代号或转述，包括服务名、内部字段、操作细节与规则措辞。Q02、Q04、Q05 和 Q07 另隐去部分私人细节。每道题的题面、引语、两份回答、判据和评语使用一致的代号。甲乙丙仅用于区别各项，不代表大小、好坏或先后。离线重排对照的比较条件、单次检索实测分值与生产放行条件是不同的量。</p>
 <p>例如，读 Q08 时可以先核查两份回答给出的最终配置是否一致，再检查哪一份把后来的折中方案当成了最初的建议。原裁判看的是完整答卷。公开材料能复核判断过程和得分计算，不能据此还原未公开的运行参数。</p>
 <p>判断两份回答的差别时，可对照 Q09 的 0.9669 与约 1.09，或在 Q17 检查回答是否明确写出了重要约定和共同经历。代号只能用于核对同一项是否对应，无法反推出真实配置或逐字评价被替换的措辞。</p>
-<p>整理方式比较 Q01 与 Q03 的四组回答分别见<a href="Memory-Core-评测证据附录.html#q01">附录第 2.3 节</a>和第 2.2 节。与长卷题号相同时，请按所在轮次核查。</p>
+<p>整理方式比较 Q01 与 Q03 的四组回答分别见<a href="Unreset-评测证据附录.html#q01">附录第 2.3 节</a>和第 2.2 节。与长卷题号相同时，请按所在轮次核查。</p>
 <h2 id="part-7">如何核查资料</h2>
 <p>题面与判据保留得分所需的要点，去除真实地点、人名和内部标识。样题取自两轮不同答卷。双组对照共 48 份脱敏回答，保留了每一段和各项列举。称呼可省略，方括号标示省略的品种或配置等细节。身份、私事、原话、文件路径和内部标识以代号或括注表示。代号在同一道题的题面、两份回答和评分依据中对应，跨题重新分配。括注用于替换敏感信息、运行细节或转述私密引语。原分来自完整答卷。<a href="replay/index.html">新版查阅页</a>另列长卷 263 条脱敏输入和四组 96 份答卷、逐题调用序列、整理实验 405 项材料及 13 份初始对照。原表继续使用题内代号，复现目录在同一实验内沿用对应化名。可以用脚本复算，或以空库、示例库、自备库回放。历史原库和原运行环境没有随包分发。</p>
 <p>CSV 为 UTF-8 带签名格式，首行为列名。字段中可能含换行，请使用标准 CSV 阅读器。JSON 中 keys 和 tables 顺序一一对应，long 为可逐题阅读的对照数据，types 为展示形式计数。校验清单用 SHA-256 对包内成品逐文件计算。后台请求、会话映射、私有库与产品实现均未随包提供。</p>

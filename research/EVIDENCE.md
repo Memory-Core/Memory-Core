@@ -1,12 +1,12 @@
 # Unreset | A reader’s guide to the evidence
 
-[Read the article](ARTICLE.md) · [中文正文](技术正文.md) · [Worked examples](Memory-Core-评测证据附录.md) · [Full methods and field definitions in Chinese](评测方法与数据字典.md)
+[Read the article](ARTICLE.md) · [中文正文](技术正文.md) · [Worked examples](Unreset-评测证据附录.md) · [Full methods and field definitions in Chinese](评测方法与数据字典.md)
 
 The article and figures are available in English and Chinese. We retain the Chinese in the answers, rubrics, reviewer notes, screenshots and excerpts so readers can check the wording that was scored. English quotations in the article are translations. The recorded release handoff is a demonstration, separate from the scored tests.
 
 ## Reading the archive
 
-On GitHub, use the Markdown and CSV links below. For the interactive version, extract the offline ZIP with its directory structure intact and open **en.html** or **index.html** in a browser. Follow **Evaluation archive** to the original Chinese data. Under 长卷, pick a question and hide scores and comments to read both answers first. Under 三方评阅, compare the four answers’ scores and first choices. Q01 in the review comparison has [its own four answers](Memory-Core-评测证据附录.md#q01). Its two long-horizon counterparts were generated separately.
+On GitHub, use the Markdown and CSV links below. For the interactive version, extract the offline ZIP with its directory structure intact and open **en.html** or **index.html** in a browser. Follow **Evaluation archive** to the original Chinese data. Under 长卷, pick a question and hide scores and comments to read both answers first. Under 三方评阅, compare the four answers’ scores and first choices. Q01 in the review comparison has [its own four answers](Unreset-评测证据附录.md#q01). Its two long-horizon counterparts were generated separately.
 
 ## How to check the results
 

@@ -1,4 +1,4 @@
-"""Install or revert the bundled native Memory Core host in Hermes v0.23.1."""
+"""Install or revert the bundled native Unreset host in Hermes v0.23.1."""
 import argparse
 from contextlib import contextmanager
 from hashlib import sha256

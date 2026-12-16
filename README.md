@@ -1,4 +1,4 @@
-**English** · [简体中文](README.zh-CN.md)　　[Website](https://unreset.app/en/) · [Feature guide](FEATURES.md) · [Adapter source](adapters/README.md) · [Research](research/ARTICLE.md) · [Founder’s story](research/FOUNDER.md) · [Evidence](research/EVIDENCE.md)
+**English** · [简体中文](README.zh-CN.md)　　[Website](https://unreset.app/en/) · [AI reading guide](llms.txt) · [Feature guide](FEATURES.md) · [Adapter source](adapters/README.md) · [Research](research/ARTICLE.md) · [Founder’s story](research/FOUNDER.md) · [Evidence](research/EVIDENCE.md)
 
 <p align="center"><img src="assets/unreset-technical-banner.png" width="528" alt="Unreset · Building the most autonomous memory system of the Transformer era"></p>
 
@@ -14,7 +14,7 @@ In everyday life, your AI gets to know you a little better with every conversati
 
 ### $9.90 USD · Early-bird price · Pay once, no software subscription
 
-**Windows x64 · Apple silicon Mac · No Docker · No coding required**
+**Windows x64 · Apple silicon Mac (macOS 15+) · No Docker · No coding required**
 
 [**Buy Unreset ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[System requirements](https://unreset.app/en/#docs)　·　[License and delivery](https://unreset.app/en/#pricing)
 
@@ -51,7 +51,7 @@ Two further evaluations asked whether experience changes the next answer and whi
 - **What disappears when we withhold the experience?** On the four questions that depended most on it, the control scored **0/16**. All four configurations with the experience scored **16/16**.
 - **When everyone gets the facts right, which answer helps?** All four answers counted 12 turtles correctly. Only our current design applied the fact that four compartments shared one water system to the user’s purchase of filter accessories. Across 13 questions, the developer and two AI reviewers gave the current design **16 of 39 first-choice votes**, the most of any group. It also earned the highest mean answer rating from each reviewer.
 
-[Four evaluations and methods](research/ARTICLE.md) · [Evidence guide](research/EVIDENCE.md) · [Answers and scores](research/Memory-Core-评测证据附录.md) · [Data](research/data/) · [Checksums](research/SHA256.txt)
+[Four evaluations and methods](research/ARTICLE.md) · [Evidence guide](research/EVIDENCE.md) · [Answers and scores](research/Unreset-评测证据附录.md) · [Data](research/data/) · [Checksums](research/SHA256.txt)
 
 **[Download the bilingual articles and interactive evaluation pack](research/Unreset-Research-EN-ZH.zip?raw=1)**. Extract the ZIP and open `en.html` or `founder.html`. Answers, reviewer notes and recorded excerpts retain the Chinese used for evaluation.
 
@@ -79,7 +79,7 @@ That’s why we want an AI to remember its own experience.
 
 **Seven adapters included.** Codex, Claude Code, Hermes, Antigravity, DeepSeek Harness, Gemini App and Gemini Web CLI. [Check support for each client](https://unreset.app/en/#connections)
 
-**Other web chats.** Use the included template, then import on demand or schedule a daily sync. You can also bring in past chat exports from ChatGPT, Claude, DeepSeek and Gemini in batches.
+**Web chats and migration.** Windows x64 and Apple silicon Macs (macOS 15+) support manual Markdown imports using the included web chat template. Only Windows supports batch migration of chat exports, scheduled imports and automated health checks.
 
 ### What happens if I leave the chat?
 
@@ -103,7 +103,7 @@ See how [Codex handles a new message](adapters/codex/hook.py) or how [Claude Cod
 2. On Windows, open the installer. On an Apple silicon Mac running macOS 15 or later, unzip the package and open `Unreset.app` for the bilingual setup wizard. The same ZIP supports two installation methods: choose **Get started** for the graphical wizard, or use **Copy for AI** on the welcome screen and paste it into an assistant with local access. `Install.command` is an alternate way to open the app. Allow about 25 GB of free space and an internet connection for first setup. No Docker, manual Python setup, or Apple command-line developer tools are required. The Mac app is ad hoc signed, not notarized, so macOS may show a security prompt on first open. Follow the [setup guide](https://unreset.app/en/#docs) to install and activate Unreset.
 3. Create a role, connect your apps and follow the authorization prompts. All seven included adapters work without coding, Docker or other containers. Choose the same role when you connect another app.
 
-Use the included tools to import past conversations, create encrypted backups and restore them.
+For web chats, use the included Markdown template and importer. Batch migration of chat exports is available on Windows. Both platforms provide backup and restore tools.
 
 Our original adapter code and developer tools here are available under [Apache-2.0](adapters/LICENSE). [Third-party code](adapters/THIRD_PARTY.md) retains its original licenses. The full software, including the commercial core, is delivered separately after purchase. The personal license lets you modify the bundled adapters for personal, noncommercial use. [See what’s included](adapters/SCOPE.md)
 
@@ -113,4 +113,4 @@ Our original adapter code and developer tools here are available under [Apache-2
 
 **Companies change. Architectures evolve. We don’t have to get to know each other all over again.**
 
-[Why I built Unreset](research/FOUNDER.md) · [创始人自述](research/创始人自述.md) · [Website](https://unreset.app/en/) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
+[Why I built Unreset](research/FOUNDER.md) · [创始人自述](research/创始人自述.md) · [Website](https://unreset.app/en/) · [YouTube](https://unreset.app/go/youtube) · [X](https://unreset.app/go/x)

@@ -2,6 +2,8 @@
 
 [Back to the homepage](README.md) · [简体中文](FEATURES.zh-CN.md) · [Setup and requirements](https://unreset.app/en/#docs) · [Watch the demo](https://unreset.app/en/#demo)
 
+**Platform support**　Windows x64 and Apple silicon Macs (macOS 15+) support manual Markdown imports using the included web chat template. Only Windows supports batch migration of chat exports, scheduled imports and automated health checks.
+
 ## Try one conversation across two apps
 
 Create a role and connect two apps to it. Here’s a small test you can run.
@@ -49,7 +51,7 @@ The interval determines when a review becomes eligible. Sleep, stopped services 
 ## Bring your history with you
 
 - **Install locally.** The memory backend runs natively on Windows x64 and Apple silicon Macs. The Windows installer includes Python. On an Apple silicon Mac running macOS 15 or later, unzip the package and open `Unreset.app` and choose the bilingual graphical wizard or **Copy for AI** from the welcome screen. Both use the same ZIP; `Install.command` is an alternate way to open the app. All seven included adapters work without Docker or coding. Follow each app’s sign-in and authorization steps.
-- **Import conversations.** Use the included tools to migrate ChatGPT, Claude, DeepSeek or Gemini exports in resumable batches. For other web chats, use the supplied template and importer on demand or schedule a daily sync.
+- **Import conversations.** On Windows, export chats from ChatGPT, Claude, DeepSeek or Gemini, split them into batches and review each batch before saving. You can resume after an interruption. On Mac and for ordinary web chats, have the AI prepare a Markdown file using the included template, then import it for the selected role. Windows can also check the role’s inbox on a schedule.
 - **Back up and move.** Encrypted backup, restore and migration tools are included. You retain local access to read, search, export, back up, restore and migrate your data even if your license ends. Cloud AI providers still process the content sent to them.
 - **Connect another app.** Explore the [seven adapters](adapters/README.md) and [offline example](developer/README.md). Custom integrations require development. Automatic review depends on what the host exposes.
 

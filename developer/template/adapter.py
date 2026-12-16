@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Small, read-only client for the Memory Core V1 command-line interface."""
+"""Small, read-only client for the Unreset V1 command-line interface."""
 import argparse
 import json
 from pathlib import Path
