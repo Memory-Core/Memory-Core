@@ -96,7 +96,7 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 [![Buy Unreset · 立即购买](assets/buy-unreset.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
 
 1. [通过 Creem 购买 · 国际早鸟价 $9.90 USD](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)，获取许可密钥，并下载对应系统的安装包。适用税费以结账页为准。
-2. Windows 打开安装向导，Mac 解压后打开 `Install.command`。按[安装指南](https://unreset.app/zh-CN/#docs)完成安装和激活。
+2. Windows 打开安装向导，Apple 芯片 Mac（macOS 15 或更新版本）解压后打开 `Unreset.app`，同一个 ZIP 有两种安装方式：点「开始设置」走图形向导，或在欢迎页点「复制给 AI」，粘贴给能操作本机的助手。`Install.command` 是备用启动脚本。建议预留约 25 GB，首次安装需联网，无需 Docker、手动安装 Python 或安装 Apple 命令行开发工具。Mac 应用采用临时签名（ad hoc），未公证，首次打开可能出现系统安全提示。按[安装指南](https://unreset.app/zh-CN/#docs)完成安装和激活。
 3. 创建角色，接入常用应用并按提示授权。七款内置适配器都无需编写代码，也无需 Docker 或其他容器。以后接入新应用时，选回同一个角色即可。
 
 随附工具支持迁移历史对话、加密备份和恢复。

@@ -96,7 +96,7 @@ See how [Codex handles a new message](adapters/codex/hook.py) or how [Claude Cod
 [![Buy Unreset · 立即购买](assets/buy-unreset.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
 
 1. [Buy through Creem · $9.90 USD early-bird price](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej) to receive your license key and download the installer for your platform. Applicable taxes are calculated at checkout.
-2. On Windows, open the installer. On Mac, unzip the package and open `Install.command`. Follow the [setup guide](https://unreset.app/en/#docs) to install and activate Unreset.
+2. On Windows, open the installer. On an Apple silicon Mac running macOS 15 or later, unzip the package and open `Unreset.app` for the bilingual setup wizard. The same ZIP supports two installation methods: choose **Get started** for the graphical wizard, or use **Copy for AI** on the welcome screen and paste it into an assistant with local access. `Install.command` is an alternate way to open the app. Allow about 25 GB of free space and an internet connection for first setup. No Docker, manual Python setup, or Apple command-line developer tools are required. The Mac app is ad hoc signed, not notarized, so macOS may show a security prompt on first open. Follow the [setup guide](https://unreset.app/en/#docs) to install and activate Unreset.
 3. Create a role, connect your apps and follow the authorization prompts. All seven included adapters work without coding, Docker or other containers. Choose the same role when you connect another app.
 
 Use the included tools to import past conversations, create encrypted backups and restore them.
