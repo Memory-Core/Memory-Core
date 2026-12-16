@@ -14,7 +14,7 @@ Switch conversations, apps or accounts. Connect to the same role and pick up whe
 
 ### $9.90 USD · Early-bird price · Pay once, no software subscription
 
-**Windows x64 · Graphical installer · No Docker · No coding required**
+**Windows x64 · Apple silicon Mac · No Docker · No coding required**
 
 [**Buy Unreset ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[System requirements](https://unreset.app/en/#docs)　·　[License and delivery](https://unreset.app/en/#pricing)
 
@@ -95,9 +95,9 @@ See how [Codex handles a new message](adapters/codex/hook.py) or how [Claude Cod
 
 [![Buy Unreset · 立即购买](assets/buy-unreset.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
 
-1. [Buy through Creem · $9.90 USD early-bird price](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej) to receive the Windows x64 installer download link and your license key. Applicable taxes are calculated at checkout.
-2. Open the graphical installer. Python is included. Run the memory backend natively on Windows or connect to a compatible service you already use.
-3. Create a role, select your apps and follow the authorization prompts. All seven included adapters work without coding, Docker or other containers. Choose the same role when you connect another app.
+1. [Buy through Creem · $9.90 USD early-bird price](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej) to receive your license key and download the installer for your platform. Applicable taxes are calculated at checkout.
+2. On Windows, open the installer. On Mac, unzip the package and open `Install.command`. Follow the [setup guide](https://unreset.app/en/#docs) to install and activate Unreset.
+3. Create a role, connect your apps and follow the authorization prompts. All seven included adapters work without coding, Docker or other containers. Choose the same role when you connect another app.
 
 Use the included tools to import past conversations, create encrypted backups and restore them.
 

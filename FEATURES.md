@@ -4,7 +4,7 @@
 
 ## Try one conversation across two apps
 
-Create a role in the installer and connect two apps to it. Here’s a small test you can run.
+Create a role and connect two apps to it. Here’s a small test you can run.
 
 1. In the first app, say “We’ve moved the release from Friday to Saturday because we’re rehearsing a restore on Friday. Friday’s checks are still on. Please review this conversation and check the receipt when you’re done.”
 2. Once the write is verified, start a new chat with the same role in the second app. Ask “What’s still happening on Friday? Why did we move the release?”
@@ -44,11 +44,11 @@ Your assistant can preserve the words behind a small moment, connect recurring e
 
 The interval determines when a review becomes eligible. Sleep, stopped services and lost connections can delay it. Automatic reviews use your model and may consume quota or incur charges.
 
-**How do I know it was saved?** Ask for the receipt for the last review. Switch from the default summary to a detailed receipt to inspect writes, verification and source coverage. A completed check may find no new facts. If interrupted, resume the same batch in the original client. To change settings, rerun the graphical installer, select the existing directory, role and app, save and reload the client.
+**How do I know it was saved?** Ask for the receipt for the last review. Switch from the default summary to a detailed receipt to inspect writes, verification and source coverage. A completed check may find no new facts. If interrupted, resume the same batch in the original client. To change connections on Mac, follow the included `Connect.md`. On Windows, rerun the graphical installer, select the existing directory, role and app, save and reload the client.
 
 ## Bring your history with you
 
-- **Install locally.** The Windows x64 graphical installer includes Python. The memory backend runs natively on Windows. All seven included adapters work without Docker or coding. Follow each app’s sign-in and authorization steps.
+- **Install locally.** The memory backend runs natively on Windows x64 and Apple silicon Macs. The Windows installer includes Python. On Mac, unzip the package and open `Install.command`. All seven included adapters work without Docker or coding. Follow each app’s sign-in and authorization steps.
 - **Import conversations.** Use the included tools to migrate ChatGPT, Claude, DeepSeek or Gemini exports in resumable batches. For other web chats, use the supplied template and importer on demand or schedule a daily sync.
 - **Back up and move.** Encrypted backup, restore and migration tools are included. You retain local access to read, search, export, back up, restore and migrate your data even if your license ends. Cloud AI providers still process the content sent to them.
 - **Connect another app.** Explore the [seven adapters](adapters/README.md) and [offline example](developer/README.md). Custom integrations require development. Automatic review depends on what the host exposes.

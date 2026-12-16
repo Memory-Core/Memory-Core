@@ -14,7 +14,7 @@ Unreset 是一套运行在你自己电脑上的 AI 长期记忆软件。她能�
 
 ### $9.90 USD · 国际早鸟价 · 一次买断，无软件订阅费
 
-**Windows x64 · 图形化安装 · 无需 Docker · 无需编程**
+**Windows x64 · Apple 芯片 Mac· 无需 Docker · 无需编程**
 
 [**立即购买 Unreset ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[查看安装要求](https://unreset.app/zh-CN/#docs)　·　[许可与交付](https://unreset.app/zh-CN/#pricing)
 
@@ -95,9 +95,9 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 [![Buy Unreset · 立即购买](assets/buy-unreset.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
 
-1. [通过 Creem 购买 · 国际早鸟价 $9.90 USD](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)，获取 Windows x64 安装包下载链接和许可密钥。适用税费以结账页为准。
-2. 打开安装向导。安装包自带 Python，记忆后端可直接在 Windows 上运行，也可以连接已有的兼容服务。
-3. 创建角色，勾选常用应用并按提示授权。七款内置适配器都无需编写代码，也无需 Docker 或其他容器。以后接入新应用时，选回同一个角色即可。
+1. [通过 Creem 购买 · 国际早鸟价 $9.90 USD](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)，获取许可密钥，并下载对应系统的安装包。适用税费以结账页为准。
+2. Windows 打开安装向导，Mac 解压后打开 `Install.command`。按[安装指南](https://unreset.app/zh-CN/#docs)完成安装和激活。
+3. 创建角色，接入常用应用并按提示授权。七款内置适配器都无需编写代码，也无需 Docker 或其他容器。以后接入新应用时，选回同一个角色即可。
 
 随附工具支持迁移历史对话、加密备份和恢复。
 
