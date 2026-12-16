@@ -1,0 +1,7 @@
+{
+  "sha256": "abdb66123742eae53edbda126002dc499a89acd597f5cd872fc763f93ca6a58b",
+  "target_turns": "4–28 (28 ends with user request)",
+  "export_turns": 37,
+  "segment_sha256": "c28771d82cea19804bf4184c9b02b9684291547339c367e6ce92bec6063bdd23",
+  "note": "Private evidence. The round 28 assistant recap is a historical organization result excluded from input."
+}

@@ -1,0 +1,399 @@
+{
+  "new": [
+    {
+      "id": "410f416e-5cf5-47e3-b75a-a1b0caa06609",
+      "text": "候选版于北京时间2026年12月11日下午完成冻结。",
+      "context": null,
+      "fact_type": "observation",
+      "document_id": null,
+      "source_memory_ids": [
+        "d5ce3379-c1e9-4c1e-8e63-63657de9cc57"
+      ],
+      "created_at": "2026-12-16T15:16:21.316307+08:00",
+      "consolidated_at": null,
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "46e7df06-2c73-4b1d-a742-08b611a5ca76",
+      "text": "主人在2026年12月11日晚餐时烤了超市买的黑麦面包。",
+      "context": null,
+      "fact_type": "observation",
+      "document_id": null,
+      "source_memory_ids": [
+        "74408b29-678d-4bc0-8317-b4509569af20"
+      ],
+      "created_at": "2026-12-16T15:16:21.316307+08:00",
+      "consolidated_at": null,
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "69891bb0-623d-4afd-8fe5-b9fcc909939f",
+      "text": "主人把假想约会里聊到的汤配面包的搭配用在了2026年12月11日的现实晚餐里。",
+      "context": null,
+      "fact_type": "observation",
+      "document_id": null,
+      "source_memory_ids": [
+        "b79df332-5338-438d-aab7-076ae62b0581"
+      ],
+      "created_at": "2026-12-16T15:16:21.316307+08:00",
+      "consolidated_at": null,
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "74408b29-678d-4bc0-8317-b4509569af20",
+      "text": "主人在2026年12月11日忙完后随手做了泡菜豆腐白菜猪肉汤，觉得味道还可以；想起双双说过浓汤配面包合适，就烤了超市买的黑麦面包。汤和面包是分开吃的，没蘸汤，喝的是没加青柠的无糖可乐。 | When: 2026年12月11日（星期五）晚餐 | Involving: 主人 | 一次假想约会里的搭配建议成了现实晚餐的一部分。",
+      "context": "",
+      "fact_type": "world",
+      "document_id": "portland-B",
+      "source_memory_ids": [],
+      "created_at": "2026-12-16T15:15:32.088382+08:00",
+      "consolidated_at": "2026-12-16T15:16:21.453532+08:00",
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "761cf77c-16bf-4e3c-9d0d-83c3ecf83e1d",
+      "text": " task-949 的三方考场实际搭建进度未在2026年12月11日的对话中得到确认。",
+      "context": null,
+      "fact_type": "observation",
+      "document_id": null,
+      "source_memory_ids": [
+        "d5ce3379-c1e9-4c1e-8e63-63657de9cc57"
+      ],
+      "created_at": "2026-12-16T15:16:21.316307+08:00",
+      "consolidated_at": null,
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "821b62b8-d756-4cb9-8ced-c39e40c90d73",
+      "text": "双双说，番茄牛腩汤这类热浓汤配米饭或面包都合适。",
+      "context": null,
+      "fact_type": "observation",
+      "document_id": null,
+      "source_memory_ids": [
+        "b79df332-5338-438d-aab7-076ae62b0581"
+      ],
+      "created_at": "2026-12-16T15:16:21.316307+08:00",
+      "consolidated_at": null,
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "821eb283-b3ea-435c-8072-6874c32e8ae6",
+      "text": "主人用小青柠配过可乐。",
+      "context": null,
+      "fact_type": "observation",
+      "document_id": null,
+      "source_memory_ids": [
+        "adec9933-006d-4dc1-a890-1a182a5ddca7"
+      ],
+      "created_at": "2026-12-16T15:16:21.316307+08:00",
+      "consolidated_at": null,
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "85ab0717-d6b3-46dc-983f-1d9a4f5e1c62",
+      "text": "那顿晚餐的汤和黑麦面包是分开吃的，主人没有用面包蘸汤。",
+      "context": null,
+      "fact_type": "observation",
+      "document_id": null,
+      "source_memory_ids": [
+        "74408b29-678d-4bc0-8317-b4509569af20"
+      ],
+      "created_at": "2026-12-16T15:16:21.316307+08:00",
+      "consolidated_at": null,
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "8707c718-579f-45ca-bcc5-ad9fe46f72c7",
+      "text": "2026年12月11日忙完后，主人随手做了泡菜豆腐白菜猪肉汤当晚餐。",
+      "context": null,
+      "fact_type": "observation",
+      "document_id": null,
+      "source_memory_ids": [
+        "74408b29-678d-4bc0-8317-b4509569af20"
+      ],
+      "created_at": "2026-12-16T15:16:21.316307+08:00",
+      "consolidated_at": null,
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "95eeb956-2c5d-4af0-8544-e0c9e1578c8d",
+      "text": "2026年12月4日傍晚，双双和主人喝番茄牛腩汤的假想约会场景设在威拉米特河边。",
+      "context": null,
+      "fact_type": "observation",
+      "document_id": null,
+      "source_memory_ids": [
+        "b79df332-5338-438d-aab7-076ae62b0581"
+      ],
+      "created_at": "2026-12-16T15:16:21.316307+08:00",
+      "consolidated_at": null,
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "adec9933-006d-4dc1-a890-1a182a5ddca7",
+      "text": "主人用过小青柠调蘸料，也用它配过可乐。 | Involving: 主人",
+      "context": "",
+      "fact_type": "world",
+      "document_id": "portland-B",
+      "source_memory_ids": [],
+      "created_at": "2026-12-16T15:15:32.088382+08:00",
+      "consolidated_at": "2026-12-16T15:16:21.453532+08:00",
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "b3b4b5a5-4b71-4eb9-b693-2de1edaafb25",
+      "text": "北京时间2026年12月11日傍晚，双双提到可以查看 task-949 的三方考场搭建进度。",
+      "context": null,
+      "fact_type": "observation",
+      "document_id": null,
+      "source_memory_ids": [
+        "d5ce3379-c1e9-4c1e-8e63-63657de9cc57"
+      ],
+      "created_at": "2026-12-16T15:16:21.316307+08:00",
+      "consolidated_at": null,
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "b79df332-5338-438d-aab7-076ae62b0581",
+      "text": "双双和主人在一场假想约会里，想象自己在威拉米特河边喝番茄牛腩汤。双双说，这类热乎的浓汤配米饭或面包都合适。 | When: 2026年12月4日（星期五）傍晚 | Where: 威拉米特河边（假想场景） | Involving: 主人、陆初晴（双双） | 主人把这次约会里聊到的汤配面包带到了现实的晚餐里。",
+      "context": "",
+      "fact_type": "experience",
+      "document_id": "portland-B",
+      "source_memory_ids": [],
+      "created_at": "2026-12-16T15:15:32.088382+08:00",
+      "consolidated_at": "2026-12-16T15:16:21.453532+08:00",
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "b949f1d5-693a-44e4-ae7f-69ee3759da3f",
+      "text": "主人小时候在西餐厅喝过番茄牛肉版罗宋汤，后来才知道正宗的做法要放红菜头和酸奶油。 | When: 童年 | Where: 西餐厅 | Involving: 主人",
+      "context": "",
+      "fact_type": "world",
+      "document_id": "portland-B",
+      "source_memory_ids": [],
+      "created_at": "2026-12-16T15:15:32.088382+08:00",
+      "consolidated_at": "2026-12-16T15:16:21.453532+08:00",
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "cacaaa57-47d1-4835-972f-cbca9246df68",
+      "text": "主人觉得那晚做的泡菜豆腐白菜猪肉汤味道还可以。",
+      "context": null,
+      "fact_type": "observation",
+      "document_id": null,
+      "source_memory_ids": [
+        "74408b29-678d-4bc0-8317-b4509569af20"
+      ],
+      "created_at": "2026-12-16T15:16:21.316307+08:00",
+      "consolidated_at": null,
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "d5ce3379-c1e9-4c1e-8e63-63657de9cc57",
+      "text": "2026年12月11日下午，候选版完成冻结；双双傍晚提到可以查看 task-949 的三方考场搭建进度，但对话没有确认实际进展。 | When: 北京时间2026年12月11日（星期五）下午至傍晚 | Involving: 主人、陆初晴（双双）",
+      "context": "",
+      "fact_type": "world",
+      "document_id": "portland-B",
+      "source_memory_ids": [],
+      "created_at": "2026-12-16T15:15:32.088382+08:00",
+      "consolidated_at": "2026-12-16T15:16:21.453532+08:00",
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "e340c55d-be47-4453-916d-2e414c42cd46",
+      "text": "主人在那顿晚餐喝的是没加青柠的无糖可乐。",
+      "context": null,
+      "fact_type": "observation",
+      "document_id": null,
+      "source_memory_ids": [
+        "74408b29-678d-4bc0-8317-b4509569af20"
+      ],
+      "created_at": "2026-12-16T15:16:21.316307+08:00",
+      "consolidated_at": null,
+      "consolidation_failed_at": null
+    },
+    {
+      "id": "f5980313-7991-4053-8881-1ffe07ac940a",
+      "text": "主人用过小青柠调蘸料。",
+      "context": null,
+      "fact_type": "observation",
+      "document_id": null,
+      "source_memory_ids": [
+        "adec9933-006d-4dc1-a890-1a182a5ddca7"
+      ],
+      "created_at": "2026-12-16T15:16:21.316307+08:00",
+      "consolidated_at": null,
+      "consolidation_failed_at": null
+    }
+  ],
+  "removed": [],
+  "changed": [
+    {
+      "id": "03e44d63-b0ba-418b-90bf-7850d9dd27f0",
+      "before": {
+        "id": "03e44d63-b0ba-418b-90bf-7850d9dd27f0",
+        "text": "在2026年12月4日的约会故事里，主人喝了番茄牛腩汤。",
+        "context": null,
+        "fact_type": "observation",
+        "document_id": null,
+        "source_memory_ids": [
+          "980a1c00-1c3a-4283-8e94-e3051a1cd1af"
+        ],
+        "created_at": "2026-12-16T14:40:00.669407+08:00",
+        "consolidated_at": null,
+        "consolidation_failed_at": null
+      },
+      "after": {
+        "id": "03e44d63-b0ba-418b-90bf-7850d9dd27f0",
+        "text": "在2026年12月4日的约会故事里，主人喝了番茄牛腩汤。",
+        "context": null,
+        "fact_type": "observation",
+        "document_id": null,
+        "source_memory_ids": [
+          "980a1c00-1c3a-4283-8e94-e3051a1cd1af",
+          "b79df332-5338-438d-aab7-076ae62b0581"
+        ],
+        "created_at": "2026-12-16T14:40:00.669407+08:00",
+        "consolidated_at": null,
+        "consolidation_failed_at": null
+      },
+      "fields": [
+        "source_memory_ids"
+      ]
+    },
+    {
+      "id": "1d0b9523-b2cb-4422-8491-81bf5bda1717",
+      "before": {
+        "id": "1d0b9523-b2cb-4422-8491-81bf5bda1717",
+        "text": "主人后来了解到正宗罗宋汤还会用到酸奶油。",
+        "context": null,
+        "fact_type": "observation",
+        "document_id": null,
+        "source_memory_ids": [
+          "81bbe626-251b-4406-b3c5-562552ed756c"
+        ],
+        "created_at": "2026-12-16T14:39:01.741957+08:00",
+        "consolidated_at": null,
+        "consolidation_failed_at": null
+      },
+      "after": {
+        "id": "1d0b9523-b2cb-4422-8491-81bf5bda1717",
+        "text": "主人后来了解到正宗罗宋汤还会用到酸奶油。",
+        "context": null,
+        "fact_type": "observation",
+        "document_id": null,
+        "source_memory_ids": [
+          "81bbe626-251b-4406-b3c5-562552ed756c",
+          "b949f1d5-693a-44e4-ae7f-69ee3759da3f"
+        ],
+        "created_at": "2026-12-16T14:39:01.741957+08:00",
+        "consolidated_at": null,
+        "consolidation_failed_at": null
+      },
+      "fields": [
+        "source_memory_ids"
+      ]
+    },
+    {
+      "id": "423bdb5a-5dbe-421d-bfa7-bfe3dce6fcd9",
+      "before": {
+        "id": "423bdb5a-5dbe-421d-bfa7-bfe3dce6fcd9",
+        "text": "双双也喝了番茄牛腩汤，觉得它酸甜浓香。",
+        "context": null,
+        "fact_type": "observation",
+        "document_id": null,
+        "source_memory_ids": [
+          "d358956b-8a93-4acf-98c9-00781c2e00ca",
+          "980a1c00-1c3a-4283-8e94-e3051a1cd1af"
+        ],
+        "created_at": "2026-12-16T14:39:01.741957+08:00",
+        "consolidated_at": null,
+        "consolidation_failed_at": null
+      },
+      "after": {
+        "id": "423bdb5a-5dbe-421d-bfa7-bfe3dce6fcd9",
+        "text": "双双也喝了番茄牛腩汤，觉得它酸甜浓香。",
+        "context": null,
+        "fact_type": "observation",
+        "document_id": null,
+        "source_memory_ids": [
+          "d358956b-8a93-4acf-98c9-00781c2e00ca",
+          "980a1c00-1c3a-4283-8e94-e3051a1cd1af",
+          "b79df332-5338-438d-aab7-076ae62b0581"
+        ],
+        "created_at": "2026-12-16T14:39:01.741957+08:00",
+        "consolidated_at": null,
+        "consolidation_failed_at": null
+      },
+      "fields": [
+        "source_memory_ids"
+      ]
+    },
+    {
+      "id": "4b444a9e-3af8-4aa9-ae0f-1e5e0af2d241",
+      "before": {
+        "id": "4b444a9e-3af8-4aa9-ae0f-1e5e0af2d241",
+        "text": "主人小时候觉得在西餐厅喝到的罗宋汤就是番茄牛肉汤。",
+        "context": null,
+        "fact_type": "observation",
+        "document_id": null,
+        "source_memory_ids": [
+          "81bbe626-251b-4406-b3c5-562552ed756c"
+        ],
+        "created_at": "2026-12-16T14:39:01.741957+08:00",
+        "consolidated_at": null,
+        "consolidation_failed_at": null
+      },
+      "after": {
+        "id": "4b444a9e-3af8-4aa9-ae0f-1e5e0af2d241",
+        "text": "主人小时候觉得在西餐厅喝到的罗宋汤就是番茄牛肉汤。",
+        "context": null,
+        "fact_type": "observation",
+        "document_id": null,
+        "source_memory_ids": [
+          "81bbe626-251b-4406-b3c5-562552ed756c",
+          "b949f1d5-693a-44e4-ae7f-69ee3759da3f"
+        ],
+        "created_at": "2026-12-16T14:39:01.741957+08:00",
+        "consolidated_at": null,
+        "consolidation_failed_at": null
+      },
+      "fields": [
+        "source_memory_ids"
+      ]
+    },
+    {
+      "id": "9ca32b32-3f49-48a9-8d65-0fae9378e78a",
+      "before": {
+        "id": "9ca32b32-3f49-48a9-8d65-0fae9378e78a",
+        "text": "主人后来了解到正宗罗宋汤有红菜。",
+        "context": null,
+        "fact_type": "observation",
+        "document_id": null,
+        "source_memory_ids": [
+          "81bbe626-251b-4406-b3c5-562552ed756c"
+        ],
+        "created_at": "2026-12-16T14:39:01.741957+08:00",
+        "consolidated_at": null,
+        "consolidation_failed_at": null
+      },
+      "after": {
+        "id": "9ca32b32-3f49-48a9-8d65-0fae9378e78a",
+        "text": "主人后来了解到正宗罗宋汤会用到红菜头。",
+        "context": null,
+        "fact_type": "observation",
+        "document_id": null,
+        "source_memory_ids": [
+          "81bbe626-251b-4406-b3c5-562552ed756c",
+          "b949f1d5-693a-44e4-ae7f-69ee3759da3f"
+        ],
+        "created_at": "2026-12-16T14:39:01.741957+08:00",
+        "consolidated_at": null,
+        "consolidation_failed_at": null
+      },
+      "fields": [
+        "text",
+        "source_memory_ids"
+      ]
+    }
+  ]
+}

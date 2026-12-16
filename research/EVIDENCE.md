@@ -37,3 +37,8 @@ On GitHub, use the Markdown and CSV links below. For the interactive version, ex
 [Machine-readable archive](data/评测档案.json) · [SHA-256 inventory](SHA256.txt)
 
 Bracketed substitutions remove private details, operational settings and selected implementation wording. They preserve the distinctions used to assess errors and omissions. Readers can check the published arithmetic and compare the available evidence. The [replay reader](https://unreset.app/research/replay/) adds the redacted input conversations, all 72 short-test and 96 long-horizon responses, tool sequences, 405 reviewed items and 13 control answers. The [replay guide](replay/README.md) explains how to recompute the results and use alternative backgrounds. The original private bank and runtime are not distributed.
+
+
+## Video comparison evidence / 视频双场景核验
+
+- [Work dispatch and the Portland dinner case / 私聊派工与波特兰晚餐](cases/README.md)

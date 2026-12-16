@@ -1,0 +1,22 @@
+[
+  {
+    "relative_path": "输入/candidate-A.jsonl",
+    "sha256": "87623703431d0f1c835bb1593f7c10e874383be0edc223210e9bafb6e30cc5cb"
+  },
+  {
+    "relative_path": "原始证据/MemoryCore/a/native-memory-original.json",
+    "sha256": "3949b4de60ed829e2d15731bf2ce12a6520272076239565cd26a67fc1ecc8a06"
+  },
+  {
+    "relative_path": "原始证据/Hindsight/a/native-memory-units.json",
+    "sha256": "7c0a896b62bf46fb6a6ec2a8fdb2e99fb6a5251f49cf42317878348be6539389"
+  },
+  {
+    "relative_path": "原始证据/MemoryCore/a/pins.json",
+    "sha256": "7033d43e015184cde27cfdeaecdb440989b10fc06061f22ad5b182e2ff2a6c2f"
+  },
+  {
+    "relative_path": "原始证据/Hindsight/a/replay-pins.json",
+    "sha256": "68b5591d78af5172d7cd43959523b70fbcaa947cf19f63b385f38a5fb5d994a2"
+  }
+]

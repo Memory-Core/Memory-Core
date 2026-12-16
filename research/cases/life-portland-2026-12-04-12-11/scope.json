@@ -1,0 +1,14 @@
+{
+  "pilot": true,
+  "missing": [
+    "USER",
+    "CURRENT_STATE",
+    "MEMORY",
+    "SELF_NOTE"
+  ],
+  "background": "SOUL + 11/29 quoted utterances only; no generated units",
+  "model": "gpt-6.2-sol",
+  "reasoning": "high",
+  "version": "1.2.1",
+  "auto_consolidation": true
+}

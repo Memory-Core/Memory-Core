@@ -1,0 +1,721 @@
+{
+  "pilot": true,
+  "document_equal": true,
+  "sha256": "c28771d82cea19804bf4184c9b02b9684291547339c367e6ce92bec6063bdd23",
+  "operation": "661a901d-94ed-42b2-9d57-997f84db51bf",
+  "seconds": 360.669,
+  "new": {
+    "observation": 165,
+    "world": 17,
+    "experience": 16
+  },
+  "changed": 0,
+  "calls": 10,
+  "usage": {
+    "input_tokens": 138971,
+    "output_tokens": 22124,
+    "total_tokens": 161095
+  },
+  "billed_cost": null,
+  "reason": "No monetary amount on provider receipt",
+  "responses": [
+    {
+      "ts": 1797402902.9794877,
+      "model": "gpt-6.2-sol",
+      "id": "resp_09e0cb1ed46537d6016b223119845887d08652bda0b4062b49",
+      "usage": {
+        "input_tokens": 7607,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 2020,
+        "output_tokens_details": {
+          "reasoning_tokens": 256
+        },
+        "total_tokens": 9627,
+        "attribution": {
+          "items": {
+            "msg_09e0cb1ed46537d6016b22311984c887d0ad4f38686248ccf3": {
+              "input_tokens": 4778,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0,
+              "content": [
+                {
+                  "input_tokens": 4778,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 0
+                }
+              ]
+            },
+            "msg_09e0cb1ed46537d6016b22311fb25887d0830bf39541e32838": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1764,
+              "content": [
+                {
+                  "input_tokens": 0,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 1764
+                }
+              ]
+            },
+            "rs_09e0cb1ed46537d6016b22311a3c5087d0ab9c90574dfa2f1c": {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 256
+            }
+          },
+          "request_fields": {
+            "instructions": {
+              "input_tokens": 2827,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          }
+        }
+      },
+      "service_tier": "default"
+    },
+    {
+      "ts": 1797402902.9797373,
+      "model": "gpt-6.2-sol",
+      "id": "resp_011a5213e0e79834016b223119bf6887d0906f6cec0e2ec5e9",
+      "usage": {
+        "input_tokens": 7665,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 1627,
+        "output_tokens_details": {
+          "reasoning_tokens": 345
+        },
+        "total_tokens": 9292,
+        "attribution": {
+          "items": {
+            "msg_011a5213e0e79834016b223119bfac87d0b22007b9d432eddc": {
+              "input_tokens": 4836,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0,
+              "content": [
+                {
+                  "input_tokens": 4836,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 0
+                }
+              ]
+            },
+            "msg_011a5213e0e79834016b223121880887d0b9d8041637880e7e": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1282,
+              "content": [
+                {
+                  "input_tokens": 0,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 1282
+                }
+              ]
+            },
+            "rs_011a5213e0e79834016b22311a82fc87d0a884589ed4a750f9": {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 345
+            }
+          },
+          "request_fields": {
+            "instructions": {
+              "input_tokens": 2827,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          }
+        }
+      },
+      "service_tier": "default"
+    },
+    {
+      "ts": 1797402902.9798772,
+      "model": "gpt-6.2-sol",
+      "id": "resp_01e5619a449219af016b2231196eb887d09b22270ffad30668",
+      "usage": {
+        "input_tokens": 7781,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 1646,
+        "output_tokens_details": {
+          "reasoning_tokens": 342
+        },
+        "total_tokens": 9427,
+        "attribution": {
+          "items": {
+            "msg_01e5619a449219af016b2231196f5087d0a0a9734428de2517": {
+              "input_tokens": 4952,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0,
+              "content": [
+                {
+                  "input_tokens": 4952,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 0
+                }
+              ]
+            },
+            "msg_01e5619a449219af016b2231215c9087d0b88fca203f290e86": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1304,
+              "content": [
+                {
+                  "input_tokens": 0,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 1304
+                }
+              ]
+            },
+            "rs_01e5619a449219af016b22311a4df487d0b5a3660c5bcfbb08": {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 342
+            }
+          },
+          "request_fields": {
+            "instructions": {
+              "input_tokens": 2827,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          }
+        }
+      },
+      "service_tier": "default"
+    },
+    {
+      "ts": 1797402948.1326501,
+      "model": "gpt-6.2-sol",
+      "id": "resp_0e944be8d597c268016b22314746e087d0b5a07a92a0abd5a8",
+      "usage": {
+        "input_tokens": 7704,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 2465,
+        "output_tokens_details": {
+          "reasoning_tokens": 336
+        },
+        "total_tokens": 10169,
+        "attribution": {
+          "items": {
+            "msg_0e944be8d597c268016b223147474087d0a28400dfaca46205": {
+              "input_tokens": 4875,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0,
+              "content": [
+                {
+                  "input_tokens": 4875,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 0
+                }
+              ]
+            },
+            "msg_0e944be8d597c268016b22315054ec87d0a989a71286ede7fa": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 2129,
+              "content": [
+                {
+                  "input_tokens": 0,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 2129
+                }
+              ]
+            },
+            "rs_0e944be8d597c268016b223147d88487d09eb302e3a8b48195": {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 336
+            }
+          },
+          "request_fields": {
+            "instructions": {
+              "input_tokens": 2827,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          }
+        }
+      },
+      "service_tier": "default"
+    },
+    {
+      "ts": 1797402948.1327987,
+      "model": "gpt-6.2-sol",
+      "id": "resp_00cd89effe6290d3016b223146e69887d08a75115bd880b8b8",
+      "usage": {
+        "input_tokens": 7440,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 1618,
+        "output_tokens_details": {
+          "reasoning_tokens": 494
+        },
+        "total_tokens": 9058,
+        "attribution": {
+          "items": {
+            "msg_00cd89effe6290d3016b223146e6dc87d091faa558c6e14e6c": {
+              "input_tokens": 4611,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0,
+              "content": [
+                {
+                  "input_tokens": 4611,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 0
+                }
+              ]
+            },
+            "msg_00cd89effe6290d3016b22315372c087d0b58cdf27204fc812": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1124,
+              "content": [
+                {
+                  "input_tokens": 0,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 1124
+                }
+              ]
+            },
+            "rs_00cd89effe6290d3016b223147f55887d08164a8070b9da1da": {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 494
+            }
+          },
+          "request_fields": {
+            "instructions": {
+              "input_tokens": 2827,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          }
+        }
+      },
+      "service_tier": "default"
+    },
+    {
+      "ts": 1797402975.3673186,
+      "model": "gpt-6.2-sol",
+      "id": "resp_0dc76e21caccd207016b223162ef6887d0abbfd7265e3722b1",
+      "usage": {
+        "input_tokens": 10377,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 2704,
+        "output_tokens_details": {
+          "reasoning_tokens": 516
+        },
+        "total_tokens": 13081,
+        "attribution": {
+          "items": {
+            "msg_0dc76e21caccd207016b223162efe487d0b869cb56021b2b68": {
+              "input_tokens": 5950,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0,
+              "content": [
+                {
+                  "input_tokens": 5950,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 0
+                }
+              ]
+            },
+            "msg_0dc76e21caccd207016b22316e055c87d089a81d86b5e5f725": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 2188,
+              "content": [
+                {
+                  "input_tokens": 0,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 2188
+                }
+              ]
+            },
+            "rs_0dc76e21caccd207016b2231638fa887d0884bc115e934439c": {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 516
+            }
+          },
+          "request_fields": {
+            "instructions": {
+              "input_tokens": 4425,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          }
+        }
+      },
+      "service_tier": "default"
+    },
+    {
+      "ts": 1797403037.5591981,
+      "model": "gpt-6.2-sol",
+      "id": "resp_0ddaf82d7e9f98f4016b2231a05a2487d09fedd06e47f02240",
+      "usage": {
+        "input_tokens": 20102,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 1846,
+        "output_tokens_details": {
+          "reasoning_tokens": 400
+        },
+        "total_tokens": 21948,
+        "attribution": {
+          "items": {
+            "msg_0ddaf82d7e9f98f4016b2231a05a9487d0a3a9f421bbb050b5": {
+              "input_tokens": 15690,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0,
+              "content": [
+                {
+                  "input_tokens": 15690,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 0
+                }
+              ]
+            },
+            "msg_0ddaf82d7e9f98f4016b2231a927ac87d0b51599551242f582": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1446,
+              "content": [
+                {
+                  "input_tokens": 0,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 1446
+                }
+              ]
+            },
+            "rs_0ddaf82d7e9f98f4016b2231a0ebf887d0b0ddd1706a957df9": {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 400
+            }
+          },
+          "request_fields": {
+            "instructions": {
+              "input_tokens": 4410,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          }
+        }
+      },
+      "service_tier": "default"
+    },
+    {
+      "ts": 1797403079.4523706,
+      "model": "gpt-6.2-sol",
+      "id": "resp_0ef2ea58ea796c83016b2231ca5abc87d0be513fb48b9e1ac9",
+      "usage": {
+        "input_tokens": 25044,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 2843,
+        "output_tokens_details": {
+          "reasoning_tokens": 757
+        },
+        "total_tokens": 27887,
+        "attribution": {
+          "items": {
+            "msg_0ef2ea58ea796c83016b2231ca5b3087d096c4ec4bfa86e0aa": {
+              "input_tokens": 20617,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0,
+              "content": [
+                {
+                  "input_tokens": 20617,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 0
+                }
+              ]
+            },
+            "msg_0ef2ea58ea796c83016b2231da906487d0ac93928df97f4be5": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 2086,
+              "content": [
+                {
+                  "input_tokens": 0,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 2086
+                }
+              ]
+            },
+            "rs_0ef2ea58ea796c83016b2231cb0bc887d081deebc5b520a9ed": {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 516
+            },
+            "rs_0ef2ea58ea796c83016b2231d5b16087d0af1ce71b89bd7ad5": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 241
+            }
+          },
+          "request_fields": {
+            "instructions": {
+              "input_tokens": 4425,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          }
+        }
+      },
+      "service_tier": "default"
+    },
+    {
+      "ts": 1797403142.4420214,
+      "model": "gpt-6.2-sol",
+      "id": "resp_077a1e632faa96e2016b22320a792487d0abf90535ae7d765d",
+      "usage": {
+        "input_tokens": 21004,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 2577,
+        "output_tokens_details": {
+          "reasoning_tokens": 648
+        },
+        "total_tokens": 23581,
+        "attribution": {
+          "items": {
+            "msg_077a1e632faa96e2016b22320a797c87d088290947feace504": {
+              "input_tokens": 16592,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0,
+              "content": [
+                {
+                  "input_tokens": 16592,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 0
+                }
+              ]
+            },
+            "msg_077a1e632faa96e2016b22321a3c7487d092787ebe8c7f2651": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1929,
+              "content": [
+                {
+                  "input_tokens": 0,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 1929
+                }
+              ]
+            },
+            "rs_077a1e632faa96e2016b22320b139487d08e4b6978a3021407": {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 516
+            },
+            "rs_077a1e632faa96e2016b2232156fa887d093e954d3e96b8ded": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 132
+            }
+          },
+          "request_fields": {
+            "instructions": {
+              "input_tokens": 4410,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          }
+        }
+      },
+      "service_tier": "default"
+    },
+    {
+      "ts": 1797403201.2010744,
+      "model": "gpt-6.2-sol",
+      "id": "resp_040106c3310cd99d016b223245257887d0ad8d1ed8253d600f",
+      "usage": {
+        "input_tokens": 24247,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 2778,
+        "output_tokens_details": {
+          "reasoning_tokens": 1007
+        },
+        "total_tokens": 27025,
+        "attribution": {
+          "items": {
+            "msg_040106c3310cd99d016b22324525c487d080bf4c91ec2b8f39": {
+              "input_tokens": 19825,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0,
+              "content": [
+                {
+                  "input_tokens": 19825,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 0
+                }
+              ]
+            },
+            "msg_040106c3310cd99d016b22325a6fd087d096a27b8fc5090474": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1771,
+              "content": [
+                {
+                  "input_tokens": 0,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "output_tokens": 1771
+                }
+              ]
+            },
+            "rs_040106c3310cd99d016b223245bb7487d0babb79f9cbe71a5d": {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 516
+            },
+            "rs_040106c3310cd99d016b223250681887d0a9d498fc845aebca": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 491
+            }
+          },
+          "request_fields": {
+            "instructions": {
+              "input_tokens": 4420,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          }
+        }
+      },
+      "service_tier": "default"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "source": "用户在私聊提供的原窗逐字转贴",
+  "conversation_url": null,
+  "sha256": "5d70645d7ca0df0604083d7d5710afc7b6f7465eec565ca9d3305bbaee02e8a5",
+  "attribution": "four speaker pairs in displayed order",
+  "note": "只去掉本次私聊提问「这个够吗」及它之前的空行；正文字符、工具提及标记与段落原样保留。原晚餐照片由用户另补。无原会话链接或确定的逐轮时间，不编造时戳。",
+  "image": {
+    "file": "2026-12-11-portland.B.original.jpg",
+    "sha256": "75cceff31178016b1b4864df0c03d27460f7eaf8495fb031d7d2e9eba063ee23",
+    "bytes": 604028,
+    "width": 2048,
+    "height": 1152,
+    "placed_at": "第3轮用户：大概就是这样的。超市买的黑麦面包…",
+    "source": "用户随访补交的原晚餐照片",
+    "message_id": "Sentinel_d6eeb43df4c48191a1021079509ea826",
+    "sent_to_model": false
+  }
+}

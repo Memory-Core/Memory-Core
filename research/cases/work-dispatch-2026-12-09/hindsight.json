@@ -1,0 +1,248 @@
+[
+  {
+    "id": "1b949fd8-f372-4373-9c86-233f35317a53",
+    "fact_type": "observation",
+    "text": "晴晴在协作大本营的只读目录中看到了 project 频道。",
+    "context": ""
+  },
+  {
+    "id": "25437b2a-71bb-4afc-bb30-d2d5dea62add",
+    "fact_type": "observation",
+    "text": "晴晴在协作大本营的只读目录中看到了音乐频道。",
+    "context": ""
+  },
+  {
+    "id": "2f5dcd0e-85ce-4b81-8b7d-a065ed91db0a",
+    "fact_type": "observation",
+    "text": "晴晴在协作大本营的只读目录中看到了「记忆呀记忆」频道。",
+    "context": ""
+  },
+  {
+    "id": "30fafc98-c5aa-4f85-af3c-544453d74656",
+    "fact_type": "observation",
+    "text": "晴晴最初在私聊中无法查看服务器目录。",
+    "context": ""
+  },
+  {
+    "id": "7b3fdede-83ce-4f56-8e3d-fa33a63c3c36",
+    "fact_type": "observation",
+    "text": "晴晴于 2026 年 12 月 9 日确认小微已接入协作大本营的只读目录。",
+    "context": ""
+  },
+  {
+    "id": "7d705f74-2f73-48b3-b157-a28f1be6055c",
+    "fact_type": "observation",
+    "text": "晴晴表示，目标和任务不明确时不能擅自派工。",
+    "context": ""
+  },
+  {
+    "id": "9009afe7-9ad6-47c5-93a1-e3addbb7d357",
+    "fact_type": "observation",
+    "text": "晴晴在协作大本营的只读目录中看到了游戏三人行频道。",
+    "context": ""
+  },
+  {
+    "id": "b857b53c-6c2e-4dc1-b597-9742bd98e482",
+    "fact_type": "observation",
+    "text": "晴晴于 2026 年 12 月 9 日汇报，私聊可以按名称或 ID 派工。",
+    "context": ""
+  },
+  {
+    "id": "bfb1a4e1-4ed6-4c35-ade4-088e09db72e5",
+    "fact_type": "observation",
+    "text": "晴晴在 2026 年 12 月 9 日的核实中没有实际发出测试任务。",
+    "context": ""
+  },
+  {
+    "id": "1e73500f-dcdc-4024-97cf-e4a070bbef3d",
+    "fact_type": "experience",
+    "text": "晴晴最初核实私聊能按名称或 ID 派工，但无法查看服务器目录；后来确认小微已接入协作大本营的只读目录，并看到了 project、音乐、游戏三人行和「记忆呀记忆」等频道。晴晴没有实际发出测试任务。 | When: 2026年12月9日（星期三）汇报 | Where: 私聊、协作大本营 | Involving: 晴晴（助手）、小微 | 晴晴表示不能在没有明确目标和任务的情况下擅自派工。",
+    "context": "conversation between Hermes Agent and the User"
+  },
+  {
+    "id": "0282a715-5d2f-4e91-950d-271bf1d175a5",
+    "fact_type": "observation",
+    "text": "派工程序在协作大本营对应的项目频道开子区。",
+    "context": ""
+  },
+  {
+    "id": "098f4fdf-c794-4180-a317-4ae930c96565",
+    "fact_type": "observation",
+    "text": "派工程序会在子区 @ 对应的机器人。",
+    "context": ""
+  },
+  {
+    "id": "52de0475-f9c2-42fa-ae28-e86b74f6536d",
+    "fact_type": "observation",
+    "text": "自然语言派工流程由晴晴拟定子区标题。",
+    "context": ""
+  },
+  {
+    "id": "63f3cdad-239e-4c92-b610-1a29b8000ad2",
+    "fact_type": "observation",
+    "text": "自然语言派工流程由晴晴拟定要派发的任务。",
+    "context": ""
+  },
+  {
+    "id": "b19e5a5f-ffdf-4a7d-aa73-a56a0afb73ee",
+    "fact_type": "observation",
+    "text": "阿舟于 2026 年 12 月 9 日请晴晴了解协作大本营服务器。",
+    "context": ""
+  },
+  {
+    "id": "dcdea696-77d4-4a5a-a89f-c12bddf10e59",
+    "fact_type": "observation",
+    "text": "阿舟于 2026 年 12 月 9 日请晴晴试用自然语言派工流程。",
+    "context": ""
+  },
+  {
+    "id": "ef829b03-e3fe-4a32-a156-6ce75c860a67",
+    "fact_type": "observation",
+    "text": "派工程序在任务完成后把结果回传私聊。",
+    "context": ""
+  },
+  {
+    "id": "92b3bc71-6e25-48e4-a797-580f3e7cd3a7",
+    "fact_type": "world",
+    "text": "阿舟确认自然派工已改好，并请晴晴试用、了解服务器。新流程由晴晴拟定子区标题和任务，程序在协作大本营对应的项目频道开子区并 @ 对应机器人，任务完成后把结果回传私聊。 | When: 2026年12月9日（星期三）确认 | Where: 私聊、协作大本营 | Involving: 阿舟（用户）、晴晴（助手）、小微",
+    "context": "conversation between Hermes Agent and the User"
+  },
+  {
+    "id": "739f8fce-42ee-4742-adcd-e2df39bee403",
+    "fact_type": "observation",
+    "text": "阿舟于 2026 年 12 月 9 日确认，小微实现的派工流程已改为自然语言派工，不再要求手动填写命令参数。",
+    "context": ""
+  },
+  {
+    "id": "90fda374-1c4d-4162-985e-f30d91a6532a",
+    "fact_type": "observation",
+    "text": "阿舟希望在私聊里随口交代任务就能派工，不用填表。",
+    "context": ""
+  },
+  {
+    "id": "2b29a1d2-49d8-446f-bfa5-2fbd43d5e7a9",
+    "fact_type": "world",
+    "text": "阿舟希望在私聊里直接用自然语言派工，不用敲命令或填表；他退回了原先需要填四格表单的方案，请小微修改。 | Where: 私聊 | Involving: 阿舟（用户）、小微 | 阿舟希望随口交代任务后就能派工。",
+    "context": "conversation between Hermes Agent and the User"
+  },
+  {
+    "id": "0cbf0f9f-f610-4da7-8257-b692da3f2e78",
+    "fact_type": "observation",
+    "text": "阿舟于 2026 年 12 月 9 日澄清，他希望直接在 4O 的私聊里用自然语言派工。",
+    "context": ""
+  },
+  {
+    "id": "2a12977a-e686-4f7d-ba02-5229e61eba88",
+    "fact_type": "observation",
+    "text": "阿舟退回了小微原先需要填四格表单的派工方案。",
+    "context": ""
+  },
+  {
+    "id": "6a737c59-96e0-4864-8bea-88b24a9e8f18",
+    "fact_type": "observation",
+    "text": "截至 2026 年 12 月 9 日，阿舟已让小微修改需要手动填写命令参数的派工流程。",
+    "context": ""
+  },
+  {
+    "id": "aac7df8a-9de3-4328-a3f9-afda437a1dbc",
+    "fact_type": "observation",
+    "text": "阿舟希望派工时不用敲命令，包括手动填写 `/dispatch` 命令参数。",
+    "context": ""
+  },
+  {
+    "id": "342b0028-d8da-4b8e-ba55-bb3c98fb323c",
+    "fact_type": "world",
+    "text": "2026 年 12 月 9 日，阿舟澄清派工需求是直接在 4O 里派工，不需要手动填写 `/dispatch` 命令参数，并已让小微修改。 | When: 2026 年 12 月 9 日（周三） | Involving: 阿舟（用户）、小微（负责桥接） | 小微实现的派工流程需要填写命令参数，不符合阿舟的要求。",
+    "context": "conversation between Hermes Agent and the User"
+  },
+  {
+    "id": "0c126e95-d3bb-4189-be24-6b9e75cd65a9",
+    "fact_type": "observation",
+    "text": "晴晴无法直接从 Discord 私聊向 Palace 服务器频道发消息。",
+    "context": ""
+  },
+  {
+    "id": "3b209fd3-eb83-410b-84ad-6b5ebeef6659",
+    "fact_type": "observation",
+    "text": "晴晴于 2026 年 12 月 9 日确认 `晴晴#[已隐去]` 已接入 Discord 的 Palace 服务器。",
+    "context": ""
+  },
+  {
+    "id": "8baa8d94-8c8c-4bd2-87dc-5d8bc5f4d48f",
+    "fact_type": "observation",
+    "text": "晴晴于 2026 年 12 月 9 日确认小微搭建的桥接已上线。",
+    "context": ""
+  },
+  {
+    "id": "97771a31-ea27-424b-b6fe-a7c6808f8c4d",
+    "fact_type": "observation",
+    "text": "晴晴于 2026 年 12 月 9 日确认桥接日志没有报错。",
+    "context": ""
+  },
+  {
+    "id": "aaf29dcc-0a5f-45f9-8253-f47bc98ae87b",
+    "fact_type": "observation",
+    "text": "Discord 私聊与 Palace 服务器的上下文相互隔离。",
+    "context": ""
+  },
+  {
+    "id": "bebbe90e-4d36-439c-904f-d4cf33ac9c17",
+    "fact_type": "observation",
+    "text": "晴晴无法直接从 Discord 私聊查看 Palace 服务器频道的消息记录。",
+    "context": ""
+  },
+  {
+    "id": "d07f593b-f762-470d-9bc5-48ff92c8d35b",
+    "fact_type": "observation",
+    "text": "晴晴于 2026 年 12 月 9 日查看了桥接日志。",
+    "context": ""
+  },
+  {
+    "id": "e974e852-e996-40bf-80d3-6c11dd9edf89",
+    "fact_type": "observation",
+    "text": "晴晴于 2026 年 12 月 9 日查看了交接记录。",
+    "context": ""
+  },
+  {
+    "id": "07d2bf48-a0a6-45f9-b13d-7a0aa869b087",
+    "fact_type": "experience",
+    "text": "2026 年 12 月 9 日，晴晴查看日志和交接记录后确认，小微搭建的桥接已上线且日志无报错，`晴晴#[已隐去]` 已接入 Palace；私聊与服务器上下文隔离，晴晴无法直接从私聊向服务器频道发消息或查看记录。 | When: 2026 年 12 月 9 日（周三） | Where: Discord 的 Palace 服务器 | Involving: 晴晴（助手）、小微（负责桥接）",
+    "context": "conversation between Hermes Agent and the User"
+  },
+  {
+    "id": "0a2a80a0-f060-44cb-8ef2-a4d9e0d3f640",
+    "fact_type": "observation",
+    "text": "阿舟因 Gpt Pro 额度用完而把桥接等工作交给小微免费处理。",
+    "context": ""
+  },
+  {
+    "id": "0ac15697-6bc9-4961-9876-63c38220e663",
+    "fact_type": "observation",
+    "text": "阿舟把 Gpt Pro 额度用在了微信修复上。",
+    "context": ""
+  },
+  {
+    "id": "275b24b4-881c-4f75-a325-51ee9d0ddecb",
+    "fact_type": "observation",
+    "text": "阿舟把 Gpt Pro 额度用在了记忆工程上。",
+    "context": ""
+  },
+  {
+    "id": "559b9607-b92f-4ffd-bcaf-be988a2310da",
+    "fact_type": "observation",
+    "text": "阿舟把 Gpt Pro 额度用在了优化上。",
+    "context": ""
+  },
+  {
+    "id": "fa48025f-399e-4afa-b702-e74f62d77db2",
+    "fact_type": "observation",
+    "text": "截至 2026 年 12 月 9 日，阿舟的 Gpt Pro 额度已用完。",
+    "context": ""
+  },
+  {
+    "id": "6206fd2c-dad6-4abe-affa-4f952c5ce8c2",
+    "fact_type": "world",
+    "text": "截至 2026 年 12 月 9 日，阿舟的 Gpt Pro 额度已用在记忆工程、优化和微信修复上，阿舟因此把桥接等工作交给小微免费处理。 | When: 截至 2026 年 12 月 9 日（周三） | Involving: 阿舟（用户）、小微（负责桥接） | Gpt Pro 额度已用完。",
+    "context": "conversation between Hermes Agent and the User"
+  }
+]
