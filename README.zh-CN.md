@@ -79,7 +79,7 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 **内置七种适配器**　Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App 和 Gemini Web CLI。[查看各端支持范围](https://unreset.app/zh-CN/#connections)
 
-**网页聊天与迁移**　Windows x64 和 Apple 芯片 Mac（macOS 15 及以上）都能用随包的 Markdown 模板按需导入网页聊天。历史聊天导出文件的分批迁移、定时导入和运行巡检仅限 Windows。
+**网页聊天与迁移**　Windows x64 和 Apple 芯片 Mac（macOS 15 及以上）都支持历史聊天分批迁移、Markdown 手动导入、定时导入和运行巡检。
 
 ### 聊到一半，或者聊完就走，谁来记？
 
@@ -103,7 +103,7 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 2. Windows 打开安装向导，Apple 芯片 Mac（macOS 15 或更新版本）解压后打开 `Unreset.app`，同一个 ZIP 有两种安装方式：点「开始设置」走图形向导，或在欢迎页点「复制给 AI」，粘贴给能操作本机的助手。`Install.command` 是备用启动脚本。建议预留约 25 GB，首次安装需联网，无需 Docker、手动安装 Python 或安装 Apple 命令行开发工具。Mac 应用采用临时签名（ad hoc），未公证，首次打开可能出现系统安全提示。按[安装指南](https://unreset.app/zh-CN/#docs)完成安装和激活。
 3. 创建角色，接入常用应用并按提示授权。七款内置适配器都无需编写代码，也无需 Docker 或其他容器。以后接入新应用时，选回同一个角色即可。
 
-两端均提供 Markdown 导入、备份与恢复工具。历史导出文件的分批迁移仅限 Windows。
+两端均提供 Markdown 导入、历史聊天分批迁移、备份与恢复工具。
 
 这里公开的自研适配代码和开发工具采用 [Apache-2.0](adapters/LICENSE)，[第三方代码](adapters/THIRD_PARTY.md)保留原许可。完整软件含商业核心，购买后单独交付。个人版允许在个人非商业使用范围内修改随附适配器。[查看公开范围](adapters/SCOPE.md)
 

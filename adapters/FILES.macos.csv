@@ -17,7 +17,7 @@ adapters/antigravity/macos/setup.py,Apache-2.0,adapters/antigravity/setup.py,812
 adapters/claude-code/adapter.json,Apache-2.0,adapters/claude-code/adapter.json,be623eb25492e8b3bacd826d626696569831e13023f38b5ae26ff77c07525755
 adapters/claude-code/entry.py,Apache-2.0,adapters/claude-code/entry.py,20dd391a636a0ee620f617580f561e6db9aee4f5bb81883d7f83a4f15fc821b9
 adapters/claude-code/macos/launch.py,Apache-2.0,adapters/claude-code/launch.py,2f2feea9a3ba705bc1ef0bbe0e69fa5563e2e723b988ec01b6d463c08ede573e
-adapters/claude-code/native_session.py,Apache-2.0,adapters/claude-code/native_session.py,be8bc127124c62bf52312712d8174bded5377c5cced303627fb02edffc169d02
+adapters/claude-code/macos/native_session.py,Apache-2.0,adapters/claude-code/native_session.py,48fab3a4eec32e22ab7bd94125d5c813b3c70cea4414c8e11404d6dfef4bac36
 adapters/claude-code/server.py,Apache-2.0,adapters/claude-code/server.py,fd7011c10174b156b4aca76b3668ce767966f4ab1758912a84d6aa16ed39fd16
 adapters/claude-code/macos/setup.py,Apache-2.0,adapters/claude-code/setup.py,f78a1fd3d633843ff17cf2c2c04a60807839ff4f1c6e6f28395d1e21ccb25835
 adapters/codex/adapter.json,Apache-2.0,adapters/codex/adapter.json,37040b2ff2407e67abf6ff2f3c633a5a0784fc517dd6d5496906417864a78966

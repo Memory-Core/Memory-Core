@@ -79,7 +79,7 @@ That’s why we want an AI to remember its own experience.
 
 **Seven adapters included.** Codex, Claude Code, Hermes, Antigravity, DeepSeek Harness, Gemini App and Gemini Web CLI. [Check support for each client](https://unreset.app/en/#connections)
 
-**Web chats and migration.** Windows x64 and Apple silicon Macs (macOS 15+) support manual Markdown imports using the included web chat template. Only Windows supports batch migration of chat exports, scheduled imports and automated health checks.
+**Web chats and migration.** Windows x64 and Apple silicon Macs (macOS 15+) support chat export migration in batches, manual Markdown imports, scheduled inbox imports and automated health checks.
 
 ### What happens if I leave the chat?
 
@@ -103,7 +103,7 @@ See how [Codex handles a new message](adapters/codex/hook.py) or how [Claude Cod
 2. On Windows, open the installer. On an Apple silicon Mac running macOS 15 or later, unzip the package and open `Unreset.app` for the bilingual setup wizard. The same ZIP supports two installation methods: choose **Get started** for the graphical wizard, or use **Copy for AI** on the welcome screen and paste it into an assistant with local access. `Install.command` is an alternate way to open the app. Allow about 25 GB of free space and an internet connection for first setup. No Docker, manual Python setup, or Apple command-line developer tools are required. The Mac app is ad hoc signed, not notarized, so macOS may show a security prompt on first open. Follow the [setup guide](https://unreset.app/en/#docs) to install and activate Unreset.
 3. Create a role, connect your apps and follow the authorization prompts. All seven included adapters work without coding, Docker or other containers. Choose the same role when you connect another app.
 
-For web chats, use the included Markdown template and importer. Batch migration of chat exports is available on Windows. Both platforms provide backup and restore tools.
+For web chats, use the included Markdown template and importer. Both platforms can migrate chat exports in batches. Both platforms provide backup and restore tools.
 
 Our original adapter code and developer tools here are available under [Apache-2.0](adapters/LICENSE). [Third-party code](adapters/THIRD_PARTY.md) retains its original licenses. The full software, including the commercial core, is delivered separately after purchase. The personal license lets you modify the bundled adapters for personal, noncommercial use. [See what’s included](adapters/SCOPE.md)
 
