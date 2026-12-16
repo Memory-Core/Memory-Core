@@ -315,7 +315,7 @@ class SourceLedger:
                     by_anchor[anchor or witness["anchor"]] = row
             messages = []
             seen = set()
-            for native in visible:
+            for index, native in enumerate(visible):
                 if not isinstance(native, dict):
                     gaps += 1
                     continue
@@ -350,7 +350,12 @@ class SourceLedger:
                     continue
                 if row["terminal"] == 2 and not native.get("reply"):
                     continue
-                reply = self.selected_reply(db, row, native)
+                if (not gaps and native.get("reply") != row["native_reply"]
+                        and index + 1 < len(visible) and isinstance(visible[index + 1], dict)
+                        and visible[index + 1].get("generated")):
+                    reply = self.approval_reply(db, row, visible, index)
+                else:
+                    reply = self.selected_reply(db, row, native)
                 if reply is None:
                     gaps += 1
                     continue
@@ -400,6 +405,54 @@ class SourceLedger:
         version = self.get_version(db, row["turn"], original["ordinal"], "user", original["external_id"],
                                    revised, revised, {"count": None, "state": "unknown_after_edit"})
         return [version]
+
+    @staticmethod
+    def approval_reply(db, row, visible, index):
+        """Only recover the original terminal ID across the same resolved approval bubbles.
+
+        The caller has already verified the user message. Generated labels may
+        reflow; they are never cited, and their native IDs and order must match.
+        """
+        checkpoint = json.loads(row["branch"] or "null") or {}
+        anchor = checkpoint.get("bound_anchor")
+        first = visible[index]
+        prior = unique_branch_row(checkpoint, "anchor", anchor)
+        final = row["native_reply"]
+        if (row["terminal"] != 1 or not final or not anchor or first.get("anchor") != anchor
+                or checkpoint.get("gaps") is not False or not prior or prior.get("reply") != final
+                or prior.get("generated") or first.get("generated")
+                or not first.get("user") or first.get("user") != prior.get("user")
+                or first.get("user") != row["native_user"]
+                or unique_branch_row({"rows": visible}, "anchor", anchor) is not first):
+            return None
+        previous = checkpoint["rows"]
+        chain = previous[previous.index(prior) + 1:]
+        stop = index + 1 + len(chain)
+        if not chain or stop > len(visible):
+            return None
+        active = visible[index + 1:stop]
+        if any(not isinstance(v, dict) or v.get("generated") is not True or v.get("anchor")
+               or v.get("ambiguous") or v.get("truncated") or not v.get("user") for v in chain + active):
+            return None
+        if stop < len(visible) and (not isinstance(visible[stop], dict) or visible[stop].get("generated")):
+            return None
+        for old, live in zip(chain, active):
+            if (old["user"] != live["user"] or old.get("reply") != live.get("reply")
+                    or unique_branch_row({"rows": visible}, "user", live["user"]) is not live):
+                return None
+        tail = active[-1]
+        if (tail.get("reply") != final
+                or unique_branch_row({"rows": visible}, "reply", final) is not tail):
+            return None
+        stored = db.execute(
+            "SELECT * FROM gemini_source_messages WHERE turn=? AND role='assistant' AND version=1 "
+            "AND external_id=?", (row["turn"], final),
+        ).fetchone()
+        # Live observations include the answer. A saved checkpoint retains only IDs.
+        if stored is None or ("answer" in tail and tail["answer"] != stored["raw"]):
+            return None
+        return stored
+
 
     def selected_reply(self, db, row, native):
         identity, text = native.get("reply"), native.get("answer")
@@ -454,6 +507,25 @@ class SourceLedger:
             covered = db.execute("SELECT covered FROM gemini_review_coverage WHERE profile=? AND conversation=?",
                                  (profile, conversation)).fetchone()
             return activity[0], activity[1], covered[0] if covered else 0
+
+    def completed_retry(self, profile, tab, doc, turn):
+        """Identify only a failed CLI turn whose batch a later turn already finished."""
+        with self.db() as db:
+            row = db.execute(
+                "SELECT j.data FROM gemini_source_turns t JOIN gemini_review_jobs j "
+                "ON j.profile=t.profile AND j.conversation=t.conversation "
+                "WHERE t.turn=? AND t.profile=? AND t.origin='cli' AND t.native_user IS NOT NULL",
+                (turn, profile),
+            ).fetchone()
+        if not row:
+            return False
+        job = json.loads(row["data"])
+        receipt = (job.get("receipt") or {}).get("verified_receipt") or {}
+        return (job.get("phase") == "complete" and job.get("turn") not in (None, turn)
+                and job.get("tab") == tab and job.get("doc") == doc
+                and bool(job.get("batch")) and receipt.get("batch") == job["batch"]
+                and receipt.get("boundary") == turn and receipt.get("complete") is True
+                and receipt.get("coverage_complete") is True and receipt.get("source_gaps") == 0)
 
     def job(self, profile, conversation):
         with self.db() as db:

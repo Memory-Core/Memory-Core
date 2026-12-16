@@ -1,6 +1,6 @@
 # Codex
 
-[Adapters](../README.md) · [中文目录](../README.zh-CN.md) · [entry.py](entry.py) · [hook.py](hook.py) · [rotation.py](rotation.py) · [Codex I/O](support/codex_io.py)
+[Adapters](../README.md) · [中文目录](../README.zh-CN.md) · [entry.py](entry.py) · [hook.py](hook.py) · [rotation.py](rotation.py) · [Codex I/O](support/codex_io.py) · [Mac](macos/) · [Mac file map / 完整清单](../FILES.macos.csv)
 
 MCP, native events, notifications, rollout branches and usage samples. Keep injected context out of the transcript. The Core validates call identity and freezes source ranges. The reader ships in the memory_core package to preserve existing imports.
 

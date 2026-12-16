@@ -1,6 +1,6 @@
 # Antigravity
 
-[Adapters](../README.md) · [中文目录](../README.zh-CN.md) · [antigravity_host.py](antigravity_host.py) · [launcher.py](launcher.py) · [desktop_early.py](desktop_early.py) · [acp_transport.py](acp_transport.py)
+[Adapters](../README.md) · [中文目录](../README.zh-CN.md) · [antigravity_host.py](antigravity_host.py) · [launcher.py](launcher.py) · [desktop_early.py](desktop_early.py) · [acp_transport.py](acp_transport.py) · [Mac](macos/) · [Mac file map / 完整清单](../FILES.macos.csv)
 
 Journal reads, desktop context, native tool events, ACP messages and delivery UI. Desktop and CLI transcripts retain their native structure. Batch resumption, legacy identities and optional channel bindings depend on the product.
 

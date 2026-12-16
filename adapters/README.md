@@ -11,8 +11,16 @@ Choose a client to trace a callback or fix an integration. For a new client, sta
 | [DeepSeek Harness](dsh/README.md) | Cordis registration, original messages, tool routing and compression callbacks | [plugin.mjs](dsh/plugin.mjs) · [idle.mjs](dsh/idle.mjs) |
 | [Antigravity](antigravity/README.md) | Journal reads, desktop context, native tool events, ACP messages and delivery UI | [antigravity_host.py](antigravity/antigravity_host.py) |
 | [Hermes](hermes/README.md) | Provider registration, session callbacks, host changes, configuration and launch | [provider/host_events.py](hermes/provider/host_events.py) |
-| [Gemini App](gemini-app/README.md) | Windows service, role binding, OAuth discovery and shared Local Shell MCP | [transport.py](gemini-app/transport.py) |
+| [Gemini App](gemini-app/README.md) | Local service, role binding, OAuth discovery and shared Local Shell MCP | [transport.py](gemini-app/transport.py) |
 | [Gemini Web CLI](gemini-web-cli/README.md) | Browser session, shared MCP connection, source capture, CLI and callbacks | [bridge/features/native_review.py](gemini-web-cli/bridge/features/native_review.py) |
+
+## Windows and Mac
+
+All seven clients share one source tree. Look up the installed file in the [Windows x64](FILES.csv) or [Apple silicon Mac](FILES.macos.csv) map. Edit the file under `public_path`. The `product_path` column gives its location in the shipped package. Identical files share a source path. Each client’s `macos/` directory holds only files with different bytes, including line-ending differences.
+
+For example, Gemini Web CLI shares [transcript checks](gemini-web-cli/bridge/features/native_review_source.py) and [server acknowledgments](gemini-web-cli/bridge/server.py) across both platforms. Process management differs on [Windows](gemini-web-cli/service.py) and [Mac](gemini-web-cli/macos/service.py). The product supplies the offline Mac dependencies.
+
+Run `python -IB developer/tests/check_maps.py` from the repository root to verify both maps. Include the platform and client version you tested with your patch.
 
 ## Try it offline
 

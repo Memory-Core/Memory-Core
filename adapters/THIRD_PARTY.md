@@ -1,6 +1,6 @@
 # Source and licenses · 来源与许可
 
-[File map](FILES.csv) · [Scope](SCOPE.md) · [Apache License 2.0](LICENSE)
+[Windows](FILES.csv) · [Mac](FILES.macos.csv) · [Scope](SCOPE.md) · [Apache License 2.0](LICENSE)
 
 The Apache-2.0 grant covers original Unreset adapter source identified in the file map. Files derived from upstream projects retain their notices. Where both licenses are listed, Apache-2.0 covers the original Unreset contributions. The MIT notice accompanies any upstream portions and their adaptations. The two labels do not offer a choice of license for the entire file. Product binaries, other product directories and trademarks are outside this grant.
 
@@ -15,6 +15,6 @@ The Apache-2.0 grant covers original Unreset adapter source identified in the fi
 | Apache-2.0 + MIT-Hindsight | The local [schema mirror](hermes/provider/support/schema_mirror.py) implements the fields used from the Hindsight 1.2.1 document transfer format. 本地实现参考了 Hindsight 1.2.1 文档传输格式。 | [Apache](LICENSE) + [MIT](notices/Hindsight-MIT.txt) |
 | Apache-2.0 + MIT-Web | Adapter work on browser control, service, CLI, role binding, recall and review callbacks. 浏览器控制、服务、命令行、角色绑定、召回与整理接线。 | [Apache](LICENSE) + [MIT](gemini-web-cli/LICENSE) |
 
-Hermes' `agent/turn_context.py` credits [OpenAI Codex](https://github.com/openai/codex/pull/21069) for handling large hook outputs. See the [Codex notice](notices/Codex-NOTICE.txt) and [Apache license](LICENSE). Additional attribution for memory-control is included in its [MIT notice](notices/Memory-Control-Skill-MIT.txt). Gemini App and Gemini Web CLI can share [Local Shell MCP 6.0.9](https://github.com/fwerkor/local-shell-mcp/tree/v6.0.9) on Windows. The launcher downloads the upstream executable separately and verifies its SHA-256 digest. This source archive contains no upstream executable.
+Hermes' `agent/turn_context.py` credits [OpenAI Codex](https://github.com/openai/codex/pull/21069) for handling large hook outputs. See the [Codex notice](notices/Codex-NOTICE.txt) and [Apache license](LICENSE). Additional attribution for memory-control is included in its [MIT notice](notices/Memory-Control-Skill-MIT.txt). Gemini App and Gemini Web CLI can share [Local Shell MCP 6.0.9](https://github.com/fwerkor/local-shell-mcp/tree/v6.0.9) on Windows x64 and Apple silicon Macs. The launcher downloads the corresponding Windows or macOS arm64 executable separately and verifies its SHA-256 digest. This source archive contains no upstream executable.
 
-Hermes 的大体积钩子输出处理保留了 Codex 的来源说明。此处一并保留 memory-control 的 MIT 声明。Gemini App 和 Gemini Web CLI 可在 Windows 上共用 Local Shell MCP 6.0.9。启动器单独下载上游程序并核对 SHA-256，社区源码包不含该程序。
+Hermes 的大体积钩子输出处理保留了 Codex 的来源说明。此处一并保留 memory-control 的 MIT 声明。Gemini App 和 Gemini Web CLI 可在 Windows x64 和 Apple 芯片 Mac 上共用 Local Shell MCP 6.0.9。启动器按平台单独下载对应的上游程序并核对 SHA-256，社区源码包不含该程序。

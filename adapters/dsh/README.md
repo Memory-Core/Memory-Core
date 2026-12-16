@@ -1,6 +1,6 @@
 # DeepSeek Harness
 
-[Adapters](../README.md) · [中文目录](../README.zh-CN.md) · [plugin.mjs](plugin.mjs) · [bridge.py](bridge.py) · [control.py](control.py) · [rotation.mjs](rotation.mjs)
+[Adapters](../README.md) · [中文目录](../README.zh-CN.md) · [plugin.mjs](plugin.mjs) · [bridge.py](bridge.py) · [control.py](control.py) · [rotation.mjs](rotation.mjs) · [Mac](macos/) · [Mac file map / 完整清单](../FILES.macos.csv)
 
 Cordis registration, original messages, tool routing and compression callbacks. The host owns native event IDs and the OS lease. The Core handles evidence checks, rotation state and durable submissions. Tests inject a synthetic prompt and subprocess responses.
 

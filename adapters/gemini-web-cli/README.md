@@ -1,6 +1,6 @@
 # Gemini Web CLI
 
-[Adapters](../README.md) · [中文目录](../README.zh-CN.md) · [bridge/features/native_review.py](bridge/features/native_review.py) · [service.py](service.py) · [source](bridge/features/native_review_source.py) · [session](bridge/features/role_rotation.py)
+[Adapters](../README.md) · [中文目录](../README.zh-CN.md) · [bridge/features/native_review.py](bridge/features/native_review.py) · [service.py](service.py) · [source](bridge/features/native_review_source.py) · [session](bridge/features/role_rotation.py) · [Mac](macos/) · [Mac file map / 完整清单](../FILES.macos.csv)
 
 Local service, browser session, source capture, CLI and callbacks. The browser session and role-bound process run separately. The adapter tracks message delivery, local review jobs and the conversation range already processed. The commercial runtime verifies memory writes and decides when a review is complete. The browser extension and optional transport resources ship with the product. Keep generated credentials and browser profiles private.
 

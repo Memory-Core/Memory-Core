@@ -2852,6 +2852,20 @@ async def record_browser_submission(conn, msg, browser_turn) -> None:
 
 async def accept_late_browser_terminal(conn, msg) -> None:
     turn = state.internal_turns.get(msg["turnId"])
+    if turn is None and msg.get("type") == "TURN_ERROR":
+        # A service restart can strand a CLI error in the extension's replay queue.
+        # Only acknowledge the exact error frame after independent, successful resumption.
+        # The extension may relay a terminal from an earlier document of this tab.
+        # Compare the original document with the persisted job, never the new page.
+        if (conn.doc_id and isinstance(msg.get("docId"), str) and msg["docId"]
+                and msg.get("profileId") == conn.profile_id
+                and msg.get("tabId") == conn.tab_id and msg.get("connEpoch") == conn.conn_epoch
+                and type(msg.get("swReceivedAt")) is int and msg["swReceivedAt"] > 0
+                and await asyncio.to_thread(state.memory_review.sources.completed_retry,
+                                           conn.profile_id, conn.tab_id, msg["docId"], msg["turnId"])):
+            await send_browser_frame(conn, {"type": "TURN_ACK", **{key: msg[key] for key in
+                ("turnId", "profileId", "tabId", "docId", "connEpoch", "swReceivedAt")}})
+        return
     if (turn is None or not turn.terminal or not turn.browser_origin or not turn.submission.get("anchor")
             or turn.browser_origin != (conn.profile_id, conn.tab_id, msg.get("docId"))
             or msg.get("profileId") != conn.profile_id or msg.get("tabId") != conn.tab_id

@@ -56,7 +56,7 @@ adapters/gemini-web-cli/bridge/features/custom_commands.py,MIT-Web,adapters/gemi
 adapters/gemini-web-cli/bridge/features/goal_runner.py,MIT-Web,adapters/gemini-web-cli/bridge/features/goal_runner.py,780863042b1b25a15bf4062c6fe01c2949b9ab27a917e61bbd6eed3d0125d032
 adapters/gemini-web-cli/bridge/features/memory.py,MIT-Web,adapters/gemini-web-cli/bridge/features/memory.py,6acc114b6213442e5fe03bde570fae7b6258c79e8052ff5eb3ed2307dba34968
 adapters/gemini-web-cli/bridge/features/native_review.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/native_review.py,8e340176bc2d2a4cb6cfc3b42463d63623391a6ac39ea37d235da50d316ed026
-adapters/gemini-web-cli/bridge/features/native_review_source.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/native_review_source.py,0789cf357d302cc9cedcb9199ac4d3ddea9c94555cccc35fb9aad251e42117a4
+adapters/gemini-web-cli/bridge/features/native_review_source.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/native_review_source.py,9ebd8f7aff0fa8b1b5dd6565776113ed42190b7e2d5df124332bcbc8541c4a2d
 adapters/gemini-web-cli/bridge/features/plan_mode.py,MIT-Web,adapters/gemini-web-cli/bridge/features/plan_mode.py,d377501388d679b4bee982ef7f1d937c4105558cd9c5c3ecae28a689bf55093d
 adapters/gemini-web-cli/bridge/features/role_memory.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/role_memory.py,451aaa51bb86892bbd2f3f6513f1b1fcfa6a494d1c88a04dd52877be1ac10940
 adapters/gemini-web-cli/bridge/features/role_recall.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/role_recall.py,88ed77024b8e80d3a79bb229cf7661786d30d1008a8fa3db646d9d3c968522cf
@@ -70,7 +70,7 @@ adapters/gemini-web-cli/bridge/mac_proc.py,MIT-Web,adapters/gemini-web-cli/bridg
 adapters/gemini-web-cli/bridge/media_store.py,MIT-Web,adapters/gemini-web-cli/bridge/media_store.py,6fab27bedd6d36ca2a35e4886eb8f97939aaad8ef35fdc9f025212fe45893df2
 adapters/gemini-web-cli/bridge/protocols/__init__.py,MIT-Web,adapters/gemini-web-cli/bridge/protocols/__init__.py,72bf685430abb1f3757d0adf3e54f138039826a88d2e06feac8d785de5cb4b22
 adapters/gemini-web-cli/bridge/protocols/openai_chat.py,MIT-Web,adapters/gemini-web-cli/bridge/protocols/openai_chat.py,e802ed969e53ac6fbe2fcf6451f634dab1b7c0b9d0e40581afc3371a1078c0b3
-adapters/gemini-web-cli/bridge/server.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/server.py,5c305951160c238e7d40a84dc1f8490f5af41347e9104aaab02725ba8976c4e0
+adapters/gemini-web-cli/bridge/server.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/server.py,18c62d931b8b2326edbfa85454f3ed0f0507a25708956ad788e8aaafb6c15b69
 adapters/gemini-web-cli/bridge/static/app.js,MIT-Web,adapters/gemini-web-cli/bridge/static/app.js,e0c2dc243714b1973b241afb6466127f974dc8b447f6375c7da2591bd35a2a00
 adapters/gemini-web-cli/bridge/static/index.html,MIT-Web,adapters/gemini-web-cli/bridge/static/index.html,3fd08c970541dd46969ef944ca966da6007d5019031c377779c000c962f28deb
 adapters/gemini-web-cli/bridge/static/style.css,MIT-Web,adapters/gemini-web-cli/bridge/static/style.css,60d7433edabbfdc94471ee8ff7c5443dd40dd8f3d80258822adee6a5229edb20

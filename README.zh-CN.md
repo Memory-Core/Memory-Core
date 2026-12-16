@@ -87,7 +87,7 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 你可以直接看 [Codex 怎样接收新消息](adapters/codex/hook.py)，或 [Claude Code 怎样追溯会话分支](adapters/claude-code/native_session.py)。也可以先跑[离线示例](developer/README.zh-CN.md)，试试把发版日从周五改到周六后，助手还能不能记得周五照常检查。示例使用虚构数据，无需购买或登录。
 
-[七端适配器源码](adapters/README.zh-CN.md) · [接入新客户端](developer/README.zh-CN.md) · [社区适配器](adapters/community/README.md) · [反馈兼容问题](https://github.com/Unreset/Unreset/issues/new?template=adapter-bug.md) · [贡献指南](CONTRIBUTING.md)
+[七端适配器源码](adapters/README.zh-CN.md) · [Windows](adapters/FILES.csv) · [Mac](adapters/FILES.macos.csv) · [接入新客户端](developer/README.zh-CN.md) · [社区适配器](adapters/community/README.md) · [反馈兼容问题](https://github.com/Unreset/Unreset/issues/new?template=adapter-bug.md) · [贡献指南](CONTRIBUTING.md)
 
 **社区贡献奖励**　为新客户端开发适配器，或修复客户端升级造成的重大兼容问题，PR 经审核合并后，我们会送你一份 Unreset V1 个人版授权。[领取方式](CONTRIBUTING.md#社区贡献奖励)
 

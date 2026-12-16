@@ -1,6 +1,6 @@
 # Claude Code
 
-[Adapters](../README.md) · [中文目录](../README.zh-CN.md) · [entry.py](entry.py) · [native_session.py](native_session.py) · [server.py](server.py)
+[Adapters](../README.md) · [中文目录](../README.zh-CN.md) · [entry.py](entry.py) · [native_session.py](native_session.py) · [server.py](server.py) · [Mac](macos/) · [Mac file map / 完整清单](../FILES.macos.csv)
 
 Tool events, transcript branches, compaction callbacks and status line. The adapter identifies subagents, prompts and compaction events. The Core reconciles unfinished batches and consumes each bound call once.
 

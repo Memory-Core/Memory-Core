@@ -1,6 +1,6 @@
 # Hermes
 
-[Adapters](../README.md) · [中文目录](../README.zh-CN.md) · [provider/host_events.py](provider/host_events.py) · [setup.py](setup.py) · [run_hermes.py](run_hermes.py) · [native installer](native_host/install.py)
+[Adapters](../README.md) · [中文目录](../README.zh-CN.md) · [provider/host_events.py](provider/host_events.py) · [setup.py](setup.py) · [run_hermes.py](run_hermes.py) · [native installer](native_host/install.py) · [Mac](macos/) · [Mac file map / 完整清单](../FILES.macos.csv)
 
 Provider registration, session callbacks, host changes, configuration and launch. Based on the pinned Hermes v0.23.1 revision. Some modules are loaders for commercial extensions. The host manifest covers those binaries too. Do not apply it directly to an existing checkout.
 

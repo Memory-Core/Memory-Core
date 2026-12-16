@@ -1,0 +1,2 @@
+# Preserve shipped bytes for the two SHA-256 maps, including mixed platform line endings.
+* -text

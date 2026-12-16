@@ -11,8 +11,16 @@
 | [DeepSeek Harness](dsh/README.md) | Cordis 注册、消息来源、工具转发和原生压缩回调 | [plugin.mjs](dsh/plugin.mjs) · [idle.mjs](dsh/idle.mjs) |
 | [Antigravity](antigravity/README.md) | 桌面日志、上下文、原生工具授权事件、ACP 消息和回执显示 | [antigravity_host.py](antigravity/antigravity_host.py) |
 | [Hermes](hermes/README.md) | 插件注册、会话回调、宿主改动、配置、安装与启动 | [provider/host_events.py](hermes/provider/host_events.py) |
-| [Gemini App](gemini-app/README.md) | Windows 原生服务、角色绑定、OAuth 发现和共用 Local Shell MCP | [transport.py](gemini-app/transport.py) |
+| [Gemini App](gemini-app/README.md) | 本地服务、角色绑定、OAuth 发现和共用 Local Shell MCP | [transport.py](gemini-app/transport.py) |
 | [Gemini Web CLI](gemini-web-cli/README.md) | 浏览器会话、共用 MCP 连接、原文读取、命令行与回调 | [bridge/features/native_review.py](gemini-web-cli/bridge/features/native_review.py) |
+
+## Windows 和 Mac
+
+七个客户端共用一套目录。按 [Windows x64](FILES.csv) 或 [Apple 芯片 Mac](FILES.macos.csv) 清单查找产品文件，`public_path` 指向可修改的源码，`product_path` 是它在发行包中的位置。两端字节相同的文件共用一份。每个客户端的 `macos/` 目录只放 Mac 版有差异的文件，部分仅换行符不同。
+
+例如，两个平台共用 Gemini Web CLI 的[原文核对](gemini-web-cli/bridge/features/native_review_source.py)和[服务端回执](gemini-web-cli/bridge/server.py)，而启动与进程管理分别在 [Windows](gemini-web-cli/service.py) 和 [Mac](gemini-web-cli/macos/service.py) 实现。Mac 的离线依赖随产品提供。
+
+在仓库根目录运行 `python -IB developer/tests/check_maps.py` 核对两份清单。提交修复时请注明验证过的平台和客户端版本。
 
 ## 离线试用
 

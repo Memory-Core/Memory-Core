@@ -87,7 +87,7 @@ As a long chat fills up, **context-threshold review** prompts your assistant to 
 
 See how [Codex handles a new message](adapters/codex/hook.py) or how [Claude Code follows a conversation branch](adapters/claude-code/native_session.py). Or try the [offline example](developer/README.md). If the release moves to Saturday, does your assistant remember that Friday’s checks are still on? The example uses fictional data and requires no purchase or sign-in.
 
-[Browse all seven adapters](adapters/README.md) · [Connect a client](developer/README.md) · [Community adapters](adapters/community/README.md) · [Report a compatibility issue](https://github.com/Unreset/Unreset/issues/new?template=adapter-bug.md) · [Contribute](CONTRIBUTING.md)
+[Browse all seven adapters](adapters/README.md) · [Windows](adapters/FILES.csv) · [Mac](adapters/FILES.macos.csv) · [Connect a client](developer/README.md) · [Community adapters](adapters/community/README.md) · [Report a compatibility issue](https://github.com/Unreset/Unreset/issues/new?template=adapter-bug.md) · [Contribute](CONTRIBUTING.md)
 
 **Contributor reward.** Add an adapter for a new client or fix a major compatibility issue caused by a client update. Once we review and merge your PR, you’ll receive a free Unreset V1 personal license. [How to claim it](CONTRIBUTING.md#contributor-reward)
 
