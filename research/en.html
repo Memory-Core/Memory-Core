@@ -497,6 +497,52 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <p>Suppose you say in a chat, “Let’s hold off on releasing this week.” The assistant records “Project releases are on hold.” The next day it postpones checks in your coding tool and puts a delay into the plan in your weekly report. When you notice, all you want to say is “I said this week.” Should you have to open every tool and track down every decision it made on the strength of that misunderstanding?</p>
 <p>That is why we made extensive changes to the memory backend. <strong>The assistant reconsiders its judgments. The system finds every related judgment it can trace through recorded links.</strong> This has to work even when several apps read and write at once. Another app may change a record just after the assistant reads it. Even if the assistant misses the change, the backend blocks an overwrite based on the stale version.</p>
 <p>We kept the storage, indexing and hybrid retrieval capabilities of Hindsight <code>1.2.1</code>. We added permission, version and dependency checks to the backend, extended per-role authentication and per-bank model selection, and verify each customization at build time. The following seven sections trace how a judgment is remembered, revised and brought back into a conversation.</p>
+<div class="tab" tabindex="0" role="region" aria-label="Architecture responsibilities, scroll horizontally"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What does it need to do?</th>
+<th>Implementation and origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client integration</td>
+<td>How does the same role pick up in another app?</td>
+<td>Unreset maintains seven open-source adapters for client events and tools. Some code comes from or adapts upstream projects.</td>
+</tr>
+<tr>
+<td>Memory review</td>
+<td>Was that a proposal, a promise or a decision?</td>
+<td>Unreset lets the model in the conversation record facts, form observations and revise its judgments as evidence changes.</td>
+</tr>
+<tr>
+<td>Facts, observations and entities</td>
+<td>Which conclusions need another look after a correction? Do two names refer to the same person?</td>
+<td>Unreset adds version and dependency checks to the backend. Its reversible alias links allow exceptions for individual facts.</td>
+</tr>
+<tr>
+<td>Persistent context and transcripts</td>
+<td>Which agreements belong in every session? Where can the assistant check the original wording?</td>
+<td>Unreset maintains four persistent memory files, preserves transcripts and checks quotations against their sources.</td>
+</tr>
+<tr>
+<td>Automatic recall and active search</td>
+<td>What should the assistant see at the outset, and when should it dig deeper?</td>
+<td>Unreset coordinates first-turn recall and local reranking. The model can then look up facts, observations and original messages.</td>
+</tr>
+<tr>
+<td>Storage, indexing and hybrid retrieval</td>
+<td>How do we find relevant candidates across a long history?</td>
+<td>Unreset builds on vector, keyword, graph and temporal retrieval in Hindsight 1.2.1, adding passage-level transcript search and per-role authentication.</td>
+</tr>
+<tr>
+<td>Database and models</td>
+<td>Where do records live, and how are candidates ranked?</td>
+<td>PostgreSQL stores records. An embedding model produces vectors. The Hindsight team’s hs-rerank-1 reranks candidates locally.</td>
+</tr>
+</tbody>
+</table></div>
 <h3>3.1 Correct one fact and find every recorded judgment that depends on it</h3>
 <p>An engineering discussion shows why memory has to stay open to revision. We once added a cloud review step to automatic recall. At first the local candidates were noisy, so the assistant suggested returning nothing if cloud review timed out. A better local reranker changed the picture. The user pointed out that discarding everything would now lose useful agreements. We changed the policy to preserve high-scoring local results on timeout. Later, after considering end-to-end latency, we turned off cloud review in production and settled on a single local cutoff.</p>
 <p>That experience contains at least three kinds of knowledge with different lifetimes.</p>

@@ -159,6 +159,16 @@ That is why we made extensive changes to the memory backend. **The assistant rec
 
 We kept the storage, indexing and hybrid retrieval capabilities of Hindsight `1.2.1`. We added permission, version and dependency checks to the backend, extended per-role authentication and per-bank model selection, and verify each customization at build time. The following seven sections trace how a judgment is remembered, revised and brought back into a conversation.
 
+| Layer | What does it need to do? | Implementation and origin |
+|---|---|---|
+| Client integration | How does the same role pick up in another app? | Unreset maintains seven open-source adapters for client events and tools. Some code comes from or adapts upstream projects. |
+| Memory review | Was that a proposal, a promise or a decision? | Unreset lets the model in the conversation record facts, form observations and revise its judgments as evidence changes. |
+| Facts, observations and entities | Which conclusions need another look after a correction? Do two names refer to the same person? | Unreset adds version and dependency checks to the backend. Its reversible alias links allow exceptions for individual facts. |
+| Persistent context and transcripts | Which agreements belong in every session? Where can the assistant check the original wording? | Unreset maintains four persistent memory files, preserves transcripts and checks quotations against their sources. |
+| Automatic recall and active search | What should the assistant see at the outset, and when should it dig deeper? | Unreset coordinates first-turn recall and local reranking. The model can then look up facts, observations and original messages. |
+| Storage, indexing and hybrid retrieval | How do we find relevant candidates across a long history? | Unreset builds on vector, keyword, graph and temporal retrieval in Hindsight 1.2.1, adding passage-level transcript search and per-role authentication. |
+| Database and models | Where do records live, and how are candidates ranked? | PostgreSQL stores records. An embedding model produces vectors. The Hindsight team’s hs-rerank-1 reranks candidates locally. |
+
 ### 3.1 Correct one fact and find every recorded judgment that depends on it
 
 An engineering discussion shows why memory has to stay open to revision. We once added a cloud review step to automatic recall. At first the local candidates were noisy, so the assistant suggested returning nothing if cloud review timed out. A better local reranker changed the picture. The user pointed out that discarding everything would now lose useful agreements. We changed the policy to preserve high-scoring local results on timeout. Later, after considering end-to-end latency, we turned off cloud review in production and settled on a single local cutoff.
