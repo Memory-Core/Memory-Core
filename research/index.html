@@ -498,6 +498,16 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <p><a href="stills/relay-4.png"><img src="stills/relay-4.png" alt="Antigravity 写出的发布预告"></a>
 <a href="stills/relay-5.png"><img src="stills/relay-5.png" alt="同一回答中对临时加入云同步的意见"></a></p>
 <p><strong>改的是发布时间，保留下来的是周五的检查和这周的工作边界。</strong> 这几张图按顺序节选自同一次跨端演示，点击可看原尺寸局部。下文的对照实验另行计分。</p>
+<h3>在 Codex 里教过的工作方法，换到 Hermes 还记得吗？</h3>
+<p>会用 Git 的 AI 很多。可它怎么知道，我们习惯把同一批改动合成一次提交，推送之后还要从公开页面看一眼，确认读者看到的确实是新版？</p>
+<p>2026 年 12 月 17 日凌晨，我们正在给 Unreset 发 Mac 版更新。我让 Codex 把平时怎么编辑文稿、同步文章、提交 GitHub、发布官网，分别记了下来。几分钟后，我把合包交给另一个 Codex 会话，提了一句流程已经记过，没再交代步骤。它自动找回了与这次工作有关的三条，随后把更新推到了 <a href="https://github.com/Unreset/Unreset/commit/31eee700351d2fde0c4bbc7a3084e2ead3474be4">GitHub</a>，又读回了远端主分支的提交号。</p>
+<p>我又换到 Hermes，问了一句：</p>
+<blockquote>
+<p>我打算之后让你在这里提交GitHub以及修改网页啥的，你应该会了吧</p>
+</blockquote>
+<p>第一次请求没能完成。再问一遍，Hermes 说出了「同一批修改尽量一次提交」，还动手检查了本地仓库、远端配置和中英文主页文件。两次提问的召回日志里，都能找到十几分钟前 Codex 写下的同一条记忆。</p>
+<p><strong>通用工具教会 AI 怎么用 Git。一起做过的事，让它知道我们怎么用 Git。</strong> 这套工作习惯没有单独写成 Skill。Hermes 用了已有的 GitHub 技能和本机终端，做到本地核对为止。实际推送由另一个 Codex 会话完成。</p>
+<p><a href="https://github.com/Unreset/Unreset/tree/main/research/cases/workflow">查看三张截图、召回记录和工具回执</a></p>
 <hr>
 </section><section id="sec-04"><h2><small>03</small>AI 自主，怎样让模型对自己的记忆负责？</h2>
 <p><strong>一个能够长期学习的 AI，也必须能够重新认识自己的过去。</strong> 助手从一次经历里学会一条规则，往后就能少犯许多次错。可如果它当初理解错了呢？它越善于举一反三，就越可能把这条错记的规则用到别处。</p>

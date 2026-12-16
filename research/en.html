@@ -490,6 +490,16 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <p><a href="stills/relay-4.png"><img src="stills/relay-4.png" alt="Release announcement drafted in Antigravity"></a>
 <a href="stills/relay-5.png"><img src="stills/relay-5.png" alt="The same reply defers a last-minute request for cloud sync"></a></p>
 <p><strong>The release date changed. Friday’s checks and the limits on that week’s work stayed in place.</strong> These excerpts appear in sequence from a single cross-app demonstration. Click to see each crop at full size. The controlled experiments below were scored separately.</p>
+<h3>Would Hermes remember a workflow we taught in Codex?</h3>
+<p>Plenty of AI assistants know Git. How would one know that we like to group related changes into a single commit, then open the public page to check that readers can see the update?</p>
+<p>In the early hours of December 17, 2026, we were shipping a Mac update for Unreset. I asked Codex to remember four routines separately — how we edit drafts, sync articles, push to GitHub and publish the website. A few minutes later, I handed the Mac build to another Codex session. I mentioned that we had saved the steps, without repeating them. It automatically retrieved the three routines relevant to the job, <a href="https://github.com/Unreset/Unreset/commit/31eee700351d2fde0c4bbc7a3084e2ead3474be4">pushed the update to GitHub</a> and checked the commit ID on the remote main branch.</p>
+<p>Then I switched to Hermes and asked:</p>
+<blockquote>
+<p>I’m planning to have you handle GitHub commits and website changes here. You know how to do that by now, right?</p>
+</blockquote>
+<p>The first request failed. When I asked again, Hermes recalled our preference for one commit per batch. It also checked the local repository, the configured remote and both README files. The recall logs for both attempts show the same memory that Codex had written about twelve minutes earlier.</p>
+<p><strong>A general-purpose tool can teach an AI how to use Git. Working together teaches it how we use Git.</strong> We never packaged our routine as a custom skill. Hermes used its existing GitHub skill and terminal for the local checks. The other Codex session made the actual push.</p>
+<p><a href="https://github.com/Unreset/Unreset/tree/main/research/cases/workflow">See the three screenshots, recall logs and tool results</a></p>
 <hr>
 </section><section id="sec-04"><h2><small>03</small>Model autonomy and the responsibility to correct a memory</h2>
 <p><strong>An AI that can keep learning must also be able to reconsider its past.</strong> A rule learned from one experience can save an assistant from repeating a mistake many times. But what if it misunderstood the experience? The better it is at generalizing, the further that mistaken rule can spread.</p>

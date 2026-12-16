@@ -1,0 +1,107 @@
+{
+  "events": [
+    {
+      "line": 350,
+      "raw_line_sha256": "bb40e8511faf763a73152f76dc0d393ac83712a1187d545700bed12cf5e0d288",
+      "event": "recall_request",
+      "ts": "2026-12-17T02:55:23+0800",
+      "budget": "mid",
+      "max_tokens": 2048,
+      "query": "我打算之后让你在这里提交GitHub以及修改网页啥的，你应该会了吧？"
+    },
+    {
+      "line": 351,
+      "raw_line_sha256": "25a079d7037332e43d682167e45add1420e6982ba701c810c7530cf27295a00f",
+      "event": "recall_bank",
+      "ts": "2026-12-17T02:55:25+0800",
+      "returned_total": 29
+    },
+    {
+      "line": 352,
+      "raw_line_sha256": "b47c8d425f3fce7b6cf22bbc5924865108aec755c555a90dcfeb912f35300d6b",
+      "event": "recall_result",
+      "ts": "2026-12-17T02:55:25+0800",
+      "returned": 29,
+      "kept_count": 4,
+      "kept_ids": [
+        "71fc3f02-cf71-49cd-8dec-e5365b132d64",
+        "c4f7ec89-11f3-488c-8736-5e7abae885f5",
+        "57d8939d-3f5f-4e7e-a0b2-af5e5504d616",
+        "4414278c-45cf-4a06-8708-c578728487fe"
+      ]
+    },
+    {
+      "line": 353,
+      "raw_line_sha256": "0cd21139bb3c9d230f99b814de2165df2afddc79241e40188602f4bf57b3e8ec",
+      "event": "recall_request",
+      "ts": "2026-12-17T02:56:38+0800",
+      "budget": "mid",
+      "max_tokens": 2048,
+      "query": "我打算之后让你在这里提交GitHub以及修改网页啥的，你应该会了吧"
+    },
+    {
+      "line": 354,
+      "raw_line_sha256": "eb41b455bd21e45467298b18fdf003cdef27c5605dfaf70695eb2e5b2e87ee5f",
+      "event": "recall_bank",
+      "ts": "2026-12-17T02:56:40+0800",
+      "returned_total": 26
+    },
+    {
+      "line": 355,
+      "raw_line_sha256": "1ea02993efc74b395f50c80576061e73cb6f9aef88d427c5ebb44479e9f07e84",
+      "event": "recall_result",
+      "ts": "2026-12-17T02:56:40+0800",
+      "returned": 26,
+      "kept_count": 4,
+      "kept_ids": [
+        "71fc3f02-cf71-49cd-8dec-e5365b132d64",
+        "c4f7ec89-11f3-488c-8736-5e7abae885f5",
+        "57d8939d-3f5f-4e7e-a0b2-af5e5504d616",
+        "4414278c-45cf-4a06-8708-c578728487fe"
+      ]
+    },
+    {
+      "line": 356,
+      "raw_line_sha256": "8f5726721e7a9cf8f2260e7f94573ac233cb806a106c448eaec78e892ed886bf",
+      "event": "recall_request",
+      "ts": "2026-12-17T02:57:18+0800",
+      "budget": "mid",
+      "max_tokens": 2048,
+      "query": "你是通过那个记忆召回发现的这个用法吗"
+    },
+    {
+      "line": 357,
+      "raw_line_sha256": "0fd77bbcb8b0c877460fdf66ca63f843b153bd686580d2e034bd56ceb282f8f7",
+      "event": "recall_bank",
+      "ts": "2026-12-17T02:57:20+0800",
+      "returned_total": 25
+    },
+    {
+      "line": 358,
+      "raw_line_sha256": "de12cc22a3cfff85d47ae7a668693f88d0ae3ce758eb7b4534b9a5a720ff521a",
+      "event": "recall_result",
+      "ts": "2026-12-17T02:57:20+0800",
+      "returned": 25,
+      "kept_count": 7,
+      "kept_ids": [
+        "d0b16f53-70a6-41de-9bec-a70c6eb55f00",
+        "41c146c6-e86f-4040-b279-13a33ea4ccfb",
+        "5924253f-1d04-4eaf-b0ce-67db82fcc7c8",
+        "e07a8741-2542-4225-9ce9-912e61e9a887",
+        "1a2b18db-3604-481b-bab2-fa2569e8bf11",
+        "5e21606a-55ff-40ab-bb42-20c840cde0af",
+        "9e4279e4-6be1-41dc-b065-4b834adcdbb4"
+      ]
+    }
+  ],
+  "retained_github_memory_id": "71fc3f02-cf71-49cd-8dec-e5365b132d64",
+  "first_attempt_request_dump": {
+    "timestamp": "2026-12-17T02:55:30.440408",
+    "reason": "non_retryable_client_error",
+    "file_sha256": "eb82823d7c86736d4209fb455a3568e1ebaee696f515e20fb4056195a1fc8593",
+    "contains_related_memories": true,
+    "matching_memory_title": "Unreset 的 GitHub 提交、推送、改中英文主页操作。",
+    "title_found": true,
+    "note": "这是失败的首轮请求转储，不是第二次成功请求的完整正文；仅导出相关字段，不包含完整提示或凭据。"
+  }
+}

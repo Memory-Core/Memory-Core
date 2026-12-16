@@ -1,0 +1,33 @@
+{
+  "written_memory": {
+    "id": "71fc3f02-cf71-49cd-8dec-e5365b132d64",
+    "title": "Unreset 的 GitHub 提交、推送、改中英文主页操作。",
+    "receipt": "202 submitted then read back",
+    "write_request_line": 22034,
+    "submit_receipt_line": 22037,
+    "readback_line": 22054,
+    "text_sha256": "24efb93a37304c144b25e3d64a053e7e8df31d32364d51a9e9109b845f467f36"
+  },
+  "other_codex_session_auto_recall_line": 2240,
+  "context_line_sha256": "297676d4cfa2bf6e7d0e84d8c043cf4294ed67c8efeb1615ea4c91335b610895",
+  "push": {
+    "line": 2419,
+    "timestamp_utc": "2026-12-16T18:56:41.494Z",
+    "source_line_sha256": "b5de5b4ddb1541032d55ee5ed9fe0293debeb923aea312467238580d0f1c3869",
+    "selected_original_lines": [
+      "[release 31eee70] Document Mac migration, scheduling and snapshots and sync the Mac session reader",
+      "   3eb6084..31eee70  HEAD -> main",
+      "31eee700351d2fde0c4bbc7a3084e2ead3474be4"
+    ]
+  },
+  "remote_main_readback": {
+    "line": 2438,
+    "timestamp_utc": "2026-12-16T18:57:21.718Z",
+    "source_line_sha256": "895a44bf6ce0541475d6683f287cff603f35e648ba8d7e07dce62d163f125a4b",
+    "selected_original_lines": [
+      "31eee700351d2fde0c4bbc7a3084e2ead3474be4\trefs/heads/main"
+    ]
+  },
+  "public_commit": "https://github.com/Unreset/Unreset/commit/31eee700351d2fde0c4bbc7a3084e2ead3474be4",
+  "verified_parent": "3eb6084767ea68f47058f915aae9c17ad5b86e63"
+}

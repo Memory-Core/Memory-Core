@@ -145,6 +145,22 @@ The release date changed. The original record of the export formats was wrong. T
 
 **The release date changed. Friday’s checks and the limits on that week’s work stayed in place.** These excerpts appear in sequence from a single cross-app demonstration. Click to see each crop at full size. The controlled experiments below were scored separately.
 
+### Would Hermes remember a workflow we taught in Codex?
+
+Plenty of AI assistants know Git. How would one know that we like to group related changes into a single commit, then open the public page to check that readers can see the update?
+
+In the early hours of December 17, 2026, we were shipping a Mac update for Unreset. I asked Codex to remember four routines separately — how we edit drafts, sync articles, push to GitHub and publish the website. A few minutes later, I handed the Mac build to another Codex session. I mentioned that we had saved the steps, without repeating them. It automatically retrieved the three routines relevant to the job, [pushed the update to GitHub](https://github.com/Unreset/Unreset/commit/31eee700351d2fde0c4bbc7a3084e2ead3474be4) and checked the commit ID on the remote main branch.
+
+Then I switched to Hermes and asked:
+
+> I’m planning to have you handle GitHub commits and website changes here. You know how to do that by now, right?
+
+The first request failed. When I asked again, Hermes recalled our preference for one commit per batch. It also checked the local repository, the configured remote and both README files. The recall logs for both attempts show the same memory that Codex had written about twelve minutes earlier.
+
+**A general-purpose tool can teach an AI how to use Git. Working together teaches it how we use Git.** We never packaged our routine as a custom skill. Hermes used its existing GitHub skill and terminal for the local checks. The other Codex session made the actual push.
+
+[See the three screenshots, recall logs and tool results](https://github.com/Unreset/Unreset/tree/main/research/cases/workflow)
+
 ---
 
 ## 03 · Model autonomy and the responsibility to correct a memory
