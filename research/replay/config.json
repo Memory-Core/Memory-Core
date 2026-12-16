@@ -1,0 +1,137 @@
+{
+  "format": 1,
+  "short": {
+    "date": "2026-12-09",
+    "host": "Hermes v0.23.1",
+    "model": "GPT-6.2 Sol",
+    "reasoning": "medium",
+    "background": "empty per arm and scene",
+    "arms": [
+      "Unreset",
+      "Hindsight",
+      "Mem0"
+    ],
+    "native_extraction": "same model via API",
+    "sessions": {
+      "A": {
+        "user": 17,
+        "assistant": 23
+      },
+      "B": {
+        "user": 24,
+        "assistant": 44
+      }
+    },
+    "max_points": 2
+  },
+  "long": {
+    "judge_date": "2026-12-12",
+    "host": "Hermes",
+    "model": "GPT-6.2 Sol",
+    "reasoning": "medium",
+    "judge": "GPT-6.2 Astra High",
+    "rubric": "v2",
+    "max_points": 4,
+    "zone": "UTC+08:00",
+    "embedding": "qwen3-embedding:4b",
+    "reranker": "hs-rerank-1",
+    "shared_snapshot": {
+      "label": "V4",
+      "memory": 7056,
+      "document": 501,
+      "chunk": 6347,
+      "fixed": true,
+      "post_T1_records": true,
+      "private": true
+    },
+    "batches": [
+      51,
+      37,
+      45,
+      54,
+      76
+    ],
+    "arms": {
+      "default": {
+        "review": "single"
+      },
+      "two": {
+        "review": "facts then integration"
+      },
+      "native": {
+        "hindsight": "1.2.1",
+        "recall_sync": false,
+        "host_hot_memory": false
+      },
+      "sync": {
+        "hindsight": "1.2.1",
+        "recall_sync": true,
+        "host_hot_memory": false
+      }
+    },
+    "reference_usd_per_million": {
+      "uncached_input": 2,
+      "cached_input": 0.2,
+      "output": 8
+    },
+    "tools": {
+      "Unreset": [
+        "hindsight_recall",
+        "search_history",
+        "read_document"
+      ],
+      "Hindsight": [
+        "hindsight_recall",
+        "hindsight_reflect"
+      ]
+    }
+  },
+  "ablation": {
+    "version": "1.2.1",
+    "model": "GPT-6.2 Sol",
+    "reasoning": "medium",
+    "schedule": "ablation/plan.json",
+    "conditions": {
+      "A": [
+        "dialogue",
+        "single"
+      ],
+      "B": [
+        "dialogue",
+        "two-stage"
+      ],
+      "C": [
+        "archive",
+        "single"
+      ],
+      "D": [
+        "archive",
+        "two-stage"
+      ]
+    },
+    "control": "initial state without new material",
+    "judges": [
+      "GPT-6.2 Astra High",
+      "Gemini 4 Neon High"
+    ],
+    "experimental_output_limit": null
+  },
+  "checks": {
+    "retrieval": {
+      "model": "GPT-6.3 Astra",
+      "reasoning": "medium",
+      "arms": {
+        "A": "full automatic + active",
+        "B": "three hints + active",
+        "C": "active only"
+      }
+    },
+    "rerank": {
+      "device": "cpu",
+      "dtype": "float32",
+      "threads": 4,
+      "threshold_inclusive": 0.5,
+      "labels": "relevant"
+    }
+  }
+}

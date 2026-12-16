@@ -194,7 +194,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 <h1>Unreset<span><b>构建 Transformer 架构下</b><b>最自主的记忆系统</b></span></h1>
 <p class="lead"><strong>用户自由，AI 自主。</strong>我们的假说是，当用户掌握记忆库，亲历对话的模型能持续查证、修正自己的判断时，AI 会记得更准，也更善于把经验用在下一次合作里。</p>
 <div class="metrics"><a href="#long"><b>92 <em>比</em> 79</b><span>50 天语料 · 满分 96</span></a><a href="#long"><b>10<em> 胜 </em>14<em> 平 </em>0<em> 负</em></b><span>逐题对阵 · 24 题</span></a><a href="#efficiency"><b>40.9 <em>比</em> 68.1</b><span>问答 P90 · 秒</span></a><a href="#costs"><b><em>↓ </em>61.4<em>%</em></b><span>参考费 · $3.45 比 $8.95</span></a><a href="#preference"><b>16 <em>/ 39 票</em></b><span>首选第一 · 41.0%</span></a></div><p class="basis">前四项比较 Unreset 默认方案与原生 Hindsight 首轮同步召回方案。两组用同一模型答 24 题，按同一套冻结细则盲评。慢题的等待时间缩短了，单题中位数分别为 23.8 秒和 21.0 秒。费用按统一 API 费率折算。最后一项来自另一轮比较，项目开发者和两位 AI 各评同一批 13 题，共投 39 票。</p>
-<article><div class="pack"><a href="创始人自述.html">创始人自述 ↗</a><a href="en.html" lang="en">English ↗</a><b>评测档案</b><a href="评测档案.html#short">空库短测</a><a href="评测档案.html#long/Q03">长卷逐题对照</a><a href="评测档案.html#pref">三方评阅</a><a href="评测档案.html#files">下载数据 ↗</a></div><section id="sec-01"><h2><small>引言</small>当模型的权重固定，什么还能随经历改变？</h2>
+<article><div class="pack"><a href="replay/index.html">原话与复现</a><a href="创始人自述.html">创始人自述 ↗</a><a href="en.html" lang="en">English ↗</a><b>评测档案</b><a href="评测档案.html#short">空库短测</a><a href="评测档案.html#long/Q03">长卷逐题对照</a><a href="评测档案.html#pref">三方评阅</a><a href="评测档案.html#files">下载数据 ↗</a></div><section id="sec-01"><h2><small>引言</small>当模型的权重固定，什么还能随经历改变？</h2>
 <p>一次对话结束后，刚才那半小时通常不会写进 Transformer 的模型权重。下一次推理时，模型能直接利用的，是眼前这段上下文，以及它能通过工具取回的材料。</p>
 <p>这给长期协作留下了一个难题。你花了半小时向助手讲清楚，先前的建议在旧条件下完全合理，可换掉一个组件以后，照旧做反而会丢掉最关键的信息。当场它明白了。明天另开一个窗口，或者几周后有人换个说法重新提出旧方案，昨天的纠正还能起作用吗？</p>
 <p>即使上下文窗口扩展到百万 Token，把半年的讨论都放进来，问题依然在。<strong>你推翻过三版方案，今天该听哪一句，为什么？</strong></p>
@@ -811,6 +811,7 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 </section><section id="sec-05"><h2><small>04</small>四轮实证，从记住一件事到用好一段经历</h2>
 <p>我们先从空库出发，看助手能否主动用上刚学到的经验。接着给它们相同的长期背景，考察它们能否分清几次决定的先后。第三轮拿掉一批经历，测量回答会失去什么。最后，沿用第三轮的答卷，看看四份回答覆盖的要点相同时，使用者更愿意采纳哪一份，跟哪个助手继续往下聊。</p>
 <p>前两轮比较不同系统，后两轮考察 Unreset 内部的整理方式与使用体验。<a href="Memory-Core-评测证据附录.html">评测证据附录</a>收录了长卷逐题得分、13 题首选分布、评分方法和同一道菜在两轮测试中的脱敏回答。 <a href="data/08-%E9%95%BF%E5%8D%B7%E5%8F%8C%E7%BB%84%E7%AD%94%E5%8D%B7.csv">逐题对照长卷的 48 份脱敏原答</a>，可先隐藏评分与评语，再按同一套细则核对。</p>
+<p><a href="replay/index.html">查阅脱敏对话、四组原答和评分</a> · <a href="replay/README.md">下载后复算与回放</a></p>
 <h3>第一轮｜空库三方横向短测：用户还没提醒时，助手会不会主动避坑？</h3>
 <p>2026 年 12 月 9 日，在同一 Hermes 环境、相同模型（<code>GPT-6.2 Sol Medium</code>）与脱敏角色下，三套系统从各自独立空库出发，完成 17 轮生活对话与 24 轮工作对话：</p>
 <div class="tab" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
@@ -1128,6 +1129,10 @@ article img[src*="stills/"]{display:block;width:100%;height:auto;border:1px soli
 </table></div>
 <p>Unreset 记录整理的实际经过时间，原生两组记录服务端执行耗时，客户端并行轮询的等待时间不重复相加。计量包括恢复或重试产生的相应开销。</p>
 <p><strong>为什么主动查了更多次，模型调用反而更少？</strong> Unreset 调了 74 次工具，其中 22 次直接读原文。数据库查询和原文读取本身无需额外调用大语言模型。同步召回组用了 31 次工具，其中 10 次 <code>hindsight_reflect</code> 在后端又发起了 48 次模型调用。把后端也算进去，两组问答合计分别调用模型 <strong>68 次和 97 次</strong>。</p>
+<p><strong>一次推理的价值，可以延续多久？</strong> 我们在长卷里问过一个问题。给召回结果做第二轮筛选时，如果迟迟等不到答复，该怎么办？我们曾经主张把候选全部丢掉。后来换了重排器，第一轮留下来的结果已经干净得多，再照旧处理，就会把真正有用的记忆一起丢掉。几周后再讨论类似的取舍，真正值得带到桌上的，是当初为什么改了主意。</p>
+<p><a href="https://github.com/vectorize-io/hindsight/blob/v1.2.1/hindsight-api-slim/hindsight_api/engine/memory_engine.py#L16098-L16099">Hindsight 1.2.1 的普通 Reflect</a> 会根据已有记忆推理并交回答案。这次调用本身只读，形成的新判断不会自动写回记忆库。Hindsight 另有 <a href="https://hindsight.ai/oss/1.2/developer/api/mental-models">Mental Models</a>，可以为选定的问题保存综合结论。</p>
+<p>在 Unreset 里，亲历讨论的模型可以在整理时就把这次改口的原因写进长期观察，把眼下仍然有效的约定放进常驻记忆。以后换一个对话、换一个应用，助手可以从这层理解继续往下想，也能翻回原话，重新判断当初的理由今天是否还成立。</p>
+<p><strong>我们希望，今天为理解一个问题付出的计算成本，也能成为明天解决其他问题的积累。</strong> 这轮长卷的四组在答题时都只读。下表统计五批整理和 24 次问答的实际用量，跨窗口反复复用还能节省多少，要另行测量。</p>
 <p id="costs"><strong>让前沿模型亲自整理，究竟贵不贵？</strong> 回到引言里的那笔工程账，我们把写下经历和日后用到经历的费用分开算。两笔费用，Unreset 都更低。</p>
 <div class="tab bill" tabindex="0" role="region" aria-label="数据表，内容较宽时可左右滑动"><table>
 <thead>

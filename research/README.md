@@ -12,6 +12,8 @@ Unreset 原名 Memory Core。表格中的产品名称已更新，分数、答卷
 | Founder · 创始人 | [Why I built Unreset](FOUNDER.md) | [我为什么要做 Unreset](创始人自述.md) |
 | Evidence · 评测 | [Evidence guide](EVIDENCE.md) | [评测证据附录](Memory-Core-评测证据附录.md) · [方法与数据字典](评测方法与数据字典.md) |
 
+[Replication guide · 复算与回放](replay/README.md) · [Browse transcripts and answers · 原话与评分](https://unreset.app/research/replay/) · [Settings · 实验配置](replay/config.json)
+
 [Download the bilingual pack · 下载双语离线包](https://github.com/Unreset/Unreset/raw/refs/heads/main/research/Unreset-Research-EN-ZH.zip) · [SHA-256](SHA256.txt)
 
 After extraction, open **en.html** or **founder.html**. Keep all folders together. The interactive archive opens locally. Answers, reviewer notes, screenshots and source excerpts retain their original Chinese wording.

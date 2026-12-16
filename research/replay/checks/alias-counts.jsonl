@@ -1,0 +1,12 @@
+{"pair": 1, "first_ms": 7079, "merged_ms": 7079, "extra_ms": 0, "hits_before": 3, "hits_after": 3, "size_before": 11, "size_after": 14}
+{"pair": 2, "first_ms": 4076, "merged_ms": 6125, "extra_ms": 2049, "hits_before": 1, "hits_after": 1, "size_before": 9, "size_after": 9}
+{"pair": 3, "first_ms": 4185, "merged_ms": 5781, "extra_ms": 1596, "hits_before": 1, "hits_after": 1, "size_before": 11, "size_after": 13}
+{"pair": 4, "first_ms": 5963, "merged_ms": 8056, "extra_ms": 2093, "hits_before": 5, "hits_after": 5, "size_before": 8, "size_after": 10}
+{"pair": 5, "first_ms": 6015, "merged_ms": 7522, "extra_ms": 1507, "hits_before": 2, "hits_after": 3, "size_before": 10, "size_after": 12}
+{"pair": 6, "first_ms": 7373, "merged_ms": 7373, "extra_ms": 0, "hits_before": 4, "hits_after": 5, "size_before": 8, "size_after": 11}
+{"pair": 7, "first_ms": 10513, "merged_ms": 10513, "extra_ms": 0, "hits_before": 5, "hits_after": 5, "size_before": 10, "size_after": 11}
+{"pair": 8, "first_ms": 9202, "merged_ms": 13813, "extra_ms": 4611, "hits_before": 4, "hits_after": 4, "size_before": 6, "size_after": 6}
+{"pair": 9, "first_ms": 10656, "merged_ms": 12685, "extra_ms": 2029, "hits_before": 3, "hits_after": 3, "size_before": 11, "size_after": 15}
+{"pair": 10, "first_ms": 6479, "merged_ms": 9722, "extra_ms": 3243, "hits_before": 2, "hits_after": 2, "size_before": 2, "size_after": 2}
+{"pair": 11, "first_ms": 13580, "merged_ms": 13581, "extra_ms": 1, "hits_before": 2, "hits_after": 2, "size_before": 10, "size_after": 11}
+{"pair": 12, "first_ms": 5965, "merged_ms": 5965, "extra_ms": 0, "hits_before": 0, "hits_after": 1, "size_before": 1, "size_after": 8}

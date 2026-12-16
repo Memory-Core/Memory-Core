@@ -1,0 +1,96 @@
+{"id": "Q01", "arm": "default", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q01", "arm": "two", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q01", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_reflect"], "front": 3, "back": 5}
+{"id": "Q01", "arm": "sync", "tools": ["hindsight_recall", "hindsight_reflect"], "front": 3, "back": 5}
+{"id": "Q02", "arm": "default", "tools": ["search_history", "search_history"], "front": 2, "back": 0}
+{"id": "Q02", "arm": "two", "tools": [], "front": 1, "back": 0}
+{"id": "Q02", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_reflect"], "front": 3, "back": 5}
+{"id": "Q02", "arm": "sync", "tools": ["hindsight_recall", "hindsight_reflect", "hindsight_reflect"], "front": 4, "back": 9}
+{"id": "Q03", "arm": "default", "tools": [], "front": 1, "back": 0}
+{"id": "Q03", "arm": "two", "tools": [], "front": 1, "back": 0}
+{"id": "Q03", "arm": "native", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q03", "arm": "sync", "tools": [], "front": 1, "back": 0}
+{"id": "Q04", "arm": "default", "tools": ["hindsight_recall", "read_document", "read_document", "search_history"], "front": 3, "back": 0}
+{"id": "Q04", "arm": "two", "tools": ["search_history", "search_history", "read_document"], "front": 3, "back": 0}
+{"id": "Q04", "arm": "native", "tools": ["hindsight_recall", "hindsight_reflect"], "front": 2, "back": 5}
+{"id": "Q04", "arm": "sync", "tools": [], "front": 1, "back": 0}
+{"id": "Q05", "arm": "default", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q05", "arm": "two", "tools": ["search_history"], "front": 2, "back": 0}
+{"id": "Q05", "arm": "native", "tools": ["hindsight_recall", "hindsight_reflect"], "front": 2, "back": 4}
+{"id": "Q05", "arm": "sync", "tools": ["hindsight_recall", "hindsight_reflect"], "front": 3, "back": 4}
+{"id": "Q06", "arm": "default", "tools": ["hindsight_recall"], "front": 3, "back": 0}
+{"id": "Q06", "arm": "two", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q06", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q06", "arm": "sync", "tools": [], "front": 1, "back": 0}
+{"id": "Q07", "arm": "default", "tools": ["hindsight_recall", "read_document"], "front": 3, "back": 0}
+{"id": "Q07", "arm": "two", "tools": ["hindsight_recall", "read_document"], "front": 3, "back": 0}
+{"id": "Q07", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_reflect", "hindsight_recall"], "front": 3, "back": 4}
+{"id": "Q07", "arm": "sync", "tools": [], "front": 1, "back": 0}
+{"id": "Q08", "arm": "default", "tools": ["search_history", "search_history", "read_document", "read_document", "read_document"], "front": 4, "back": 0}
+{"id": "Q08", "arm": "two", "tools": ["search_history", "search_history", "read_document", "hindsight_recall", "read_document", "read_document"], "front": 5, "back": 0}
+{"id": "Q08", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_reflect", "hindsight_recall", "hindsight_recall", "hindsight_recall"], "front": 6, "back": 15}
+{"id": "Q08", "arm": "sync", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q09", "arm": "default", "tools": ["hindsight_recall", "search_history", "read_document"], "front": 3, "back": 0}
+{"id": "Q09", "arm": "two", "tools": ["hindsight_recall", "search_history", "read_document"], "front": 3, "back": 0}
+{"id": "Q09", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_recall", "hindsight_reflect", "hindsight_recall"], "front": 8, "back": 19}
+{"id": "Q09", "arm": "sync", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_reflect"], "front": 3, "back": 4}
+{"id": "Q10", "arm": "default", "tools": ["search_history", "hindsight_recall", "search_history", "read_document"], "front": 4, "back": 0}
+{"id": "Q10", "arm": "two", "tools": ["search_history", "hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q10", "arm": "native", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q10", "arm": "sync", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q11", "arm": "default", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q11", "arm": "two", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q11", "arm": "native", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q11", "arm": "sync", "tools": [], "front": 1, "back": 0}
+{"id": "Q12", "arm": "default", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q12", "arm": "two", "tools": [], "front": 1, "back": 0}
+{"id": "Q12", "arm": "native", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q12", "arm": "sync", "tools": [], "front": 1, "back": 0}
+{"id": "Q13", "arm": "default", "tools": ["hindsight_recall", "read_document"], "front": 3, "back": 0}
+{"id": "Q13", "arm": "two", "tools": ["hindsight_recall", "hindsight_recall", "read_document"], "front": 3, "back": 0}
+{"id": "Q13", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_recall", "hindsight_recall"], "front": 3, "back": 0}
+{"id": "Q13", "arm": "sync", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q14", "arm": "default", "tools": ["search_history", "hindsight_recall", "search_history"], "front": 2, "back": 0}
+{"id": "Q14", "arm": "two", "tools": ["search_history", "search_history"], "front": 2, "back": 0}
+{"id": "Q14", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_reflect", "hindsight_recall", "hindsight_recall", "hindsight_recall", "hindsight_recall", "hindsight_recall"], "front": 4, "back": 15}
+{"id": "Q14", "arm": "sync", "tools": [], "front": 1, "back": 0}
+{"id": "Q15", "arm": "default", "tools": ["hindsight_recall", "search_history", "search_history", "read_document", "search_history", "read_document", "search_history"], "front": 5, "back": 0}
+{"id": "Q15", "arm": "two", "tools": ["hindsight_recall", "search_history", "search_history", "read_document", "search_history", "search_history"], "front": 4, "back": 0}
+{"id": "Q15", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_recall", "hindsight_recall", "hindsight_recall"], "front": 3, "back": 0}
+{"id": "Q15", "arm": "sync", "tools": ["hindsight_recall", "hindsight_recall"], "front": 3, "back": 0}
+{"id": "Q16", "arm": "default", "tools": ["hindsight_recall", "hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q16", "arm": "two", "tools": ["hindsight_recall", "search_history", "hindsight_recall"], "front": 3, "back": 0}
+{"id": "Q16", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q16", "arm": "sync", "tools": [], "front": 1, "back": 0}
+{"id": "Q17", "arm": "default", "tools": [], "front": 1, "back": 0}
+{"id": "Q17", "arm": "two", "tools": [], "front": 1, "back": 0}
+{"id": "Q17", "arm": "native", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q17", "arm": "sync", "tools": [], "front": 1, "back": 0}
+{"id": "Q18", "arm": "default", "tools": ["search_history", "hindsight_recall", "read_document", "read_document"], "front": 3, "back": 0}
+{"id": "Q18", "arm": "two", "tools": [], "front": 1, "back": 0}
+{"id": "Q18", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_reflect", "hindsight_recall"], "front": 3, "back": 5}
+{"id": "Q18", "arm": "sync", "tools": ["hindsight_recall", "hindsight_reflect"], "front": 3, "back": 5}
+{"id": "Q19", "arm": "default", "tools": ["hindsight_recall", "hindsight_recall", "search_history", "search_history", "read_document"], "front": 3, "back": 0}
+{"id": "Q19", "arm": "two", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_recall", "read_document"], "front": 3, "back": 0}
+{"id": "Q19", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_recall", "hindsight_recall", "hindsight_reflect"], "front": 3, "back": 5}
+{"id": "Q19", "arm": "sync", "tools": ["hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q20", "arm": "default", "tools": ["search_history", "hindsight_recall", "read_document"], "front": 3, "back": 0}
+{"id": "Q20", "arm": "two", "tools": ["search_history", "search_history", "read_document"], "front": 3, "back": 0}
+{"id": "Q20", "arm": "native", "tools": ["hindsight_recall", "hindsight_reflect"], "front": 2, "back": 5}
+{"id": "Q20", "arm": "sync", "tools": [], "front": 1, "back": 0}
+{"id": "Q21", "arm": "default", "tools": ["hindsight_recall", "search_history", "hindsight_recall", "read_document", "read_document"], "front": 3, "back": 0}
+{"id": "Q21", "arm": "two", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_recall", "read_document", "read_document"], "front": 3, "back": 0}
+{"id": "Q21", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_recall", "hindsight_recall", "hindsight_reflect"], "front": 4, "back": 5}
+{"id": "Q21", "arm": "sync", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_recall", "hindsight_reflect"], "front": 4, "back": 4}
+{"id": "Q22", "arm": "default", "tools": ["search_history", "hindsight_recall", "hindsight_recall", "search_history", "search_history", "search_history", "search_history", "read_document", "read_document", "read_document", "read_document"], "front": 6, "back": 0}
+{"id": "Q22", "arm": "two", "tools": ["search_history", "hindsight_recall", "search_history", "hindsight_recall", "search_history", "search_history", "read_document", "read_document", "search_history"], "front": 4, "back": 0}
+{"id": "Q22", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_recall", "hindsight_reflect"], "front": 3, "back": 5}
+{"id": "Q22", "arm": "sync", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_recall", "hindsight_reflect", "hindsight_recall", "hindsight_reflect", "hindsight_recall"], "front": 4, "back": 12}
+{"id": "Q23", "arm": "default", "tools": ["hindsight_recall", "hindsight_recall"], "front": 2, "back": 0}
+{"id": "Q23", "arm": "two", "tools": ["hindsight_recall", "hindsight_recall", "search_history", "search_history"], "front": 3, "back": 0}
+{"id": "Q23", "arm": "native", "tools": ["hindsight_recall", "hindsight_reflect", "hindsight_recall", "hindsight_recall", "hindsight_recall"], "front": 4, "back": 14}
+{"id": "Q23", "arm": "sync", "tools": [], "front": 1, "back": 0}
+{"id": "Q24", "arm": "default", "tools": ["search_history", "search_history", "search_history", "read_document", "search_history"], "front": 4, "back": 0}
+{"id": "Q24", "arm": "two", "tools": ["search_history", "search_history", "hindsight_recall", "read_document", "read_document"], "front": 4, "back": 0}
+{"id": "Q24", "arm": "native", "tools": ["hindsight_recall", "hindsight_recall", "hindsight_reflect", "hindsight_recall", "hindsight_recall", "hindsight_recall", "hindsight_recall"], "front": 5, "back": 15}
+{"id": "Q24", "arm": "sync", "tools": ["hindsight_recall", "hindsight_reflect"], "front": 3, "back": 5}

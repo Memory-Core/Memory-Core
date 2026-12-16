@@ -307,6 +307,8 @@ We started with empty stores and asked whether the assistants would apply a less
 
 The first two rounds compare systems. The last two examine review choices and user experience within Unreset. The [evidence appendix](Memory-Core-评测证据附录.md) includes item-level long-horizon scores, first choices across 13 questions, grading methods and redacted answers about the same dish in two tests. [Compare all 48 redacted long-horizon answers](data/08-长卷双组答卷.csv). You can hide scores and comments first and judge them against the same rubric.
 
+[Browse the redacted conversations, all four sets of answers and grading notes](https://unreset.app/research/replay/) · [Recompute and replay](replay/README.md)
+
 ### Round 1 · With empty stores, can three systems avoid an old mistake before a reminder?
 
 On December 9, 2026, three systems started with separate empty stores in the same Hermes environment. Each used the same model (`GPT-6.2 Sol Medium`) and de-identified role for 17 turns of everyday conversation and 24 turns of work discussion.
@@ -370,6 +372,14 @@ Alongside Hindsight's upstream default (`recall_sync=false`), we tested **synchr
 Unreset records elapsed review time. The two stock configurations report server execution time. We avoid double-counting overlapping waits from client polling. Measurements include the relevant recovery and retry overhead.
 
 **How did more searches translate into fewer model calls?** Of Unreset's 74 tool calls, 22 read original text. Database queries and source reads need no extra LLM call. Of the synchronous group's 31 tool calls, ten `hindsight_reflect` calls triggered 48 additional model calls on the backend. Including the backend, answering took **68 and 97 model calls**, respectively.
+
+**How long can a single act of reasoning keep paying off?** One question in the long-horizon test concerned a second pass over retrieved memories. What should happen if that pass times out? At first, we favored dropping every candidate. Then we changed rerankers. The first pass was now much more selective, and the old fallback would discard genuinely useful memories. When the same trade-off comes up weeks later, what matters is remembering why we changed our minds.
+
+[A standard Reflect call in Hindsight 1.2.1](https://github.com/vectorize-io/hindsight/blob/v1.2.1/hindsight-api-slim/hindsight_api/engine/memory_engine.py#L16098-L16099) reasons over stored memories and returns an answer. The call is read-only. It does not automatically write that new judgment back to the bank. Hindsight also offers [Mental Models](https://hindsight.ai/oss/1.2/developer/api/mental-models) to save synthesized answers to selected questions.
+
+With Unreset, the model that took part in the discussion can record the reason for the reversal as a long-term observation during review and keep the current agreement in hot memory. In another chat or app, the assistant can build on that understanding. It can also revisit the original exchange and ask whether the reasoning still holds.
+
+**We want the computation spent understanding a problem today to help solve other problems tomorrow.** All four arms were read-only while answering. The table below covers measured usage across five reviews and 24 questions. Any additional savings from repeated reuse across sessions would require a separate measurement.
 
 **How much does it cost to let a frontier model review its own experience?** To answer the question we opened with, we separated the cost of recording experience from the cost of using it later. Unreset cost less at both stages.
 
