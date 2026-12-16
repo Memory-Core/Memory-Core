@@ -2,15 +2,15 @@
 
 <p align="center"><img src="assets/unreset-technical-banner.png" width="528" alt="Unreset · Building the most autonomous memory system of the Transformer era"></p>
 
-# New chat. Still us.
+# Switch anything. Reset nothing.
 
-**Companies change. Architectures evolve. We don’t have to get to know each other all over again.**
+**Your AI should grow with the times—not get reset by them.**
 
-Unreset is long-term memory software that runs on your own computer. Your assistant can remember what you’ve been through together, her own decisions and mistakes, and what she learned from them.
+With Unreset, you own your memories. The AI you talk to decides what to remember, how to make sense of it, and when to revise a conclusion. Your history stays on your computer. You choose the platform, account, agent, and model.
 
-Switch conversations, apps or accounts. Connect to the same role and pick up where you left off.
+In everyday life, your AI gets to know you a little better with every conversation. At work, the mistake you caught last time is one your AI can catch for you next time.
 
-**Stored locally · Works across apps · Written by your AI · Owned by you**
+**We want every advance in AI to help the same companion grow with you.**
 
 ### $9.90 USD · Early-bird price · Pay once, no software subscription
 
@@ -22,6 +22,15 @@ V1 perpetual license for one user · Personal, noncommercial use · Up to two de
 Unlimited clients, AI accounts, models and roles. Public V1 updates are included. Third-party AI fees are separate.
 
 > You shouldn’t have to rent your own past every month.
+
+**In our tests, Unreset gave more accurate answers, responded faster on average, and cost less in API fees.**
+
+| Memory score out of 96 | Estimated API cost | Average time per answer |
+| :---: | :---: | :---: |
+| **92 vs. 79** | **61.4% lower** | **30.4% less time** |
+| 10 wins, 14 ties, 0 losses | $8.95 → $3.45 | 37.1s → 25.8s |
+
+24 blind-graded questions drawn from 50 days of conversations. We compared Unreset with stock Hindsight using synchronous recall and estimated costs at the same API rates. [See the evaluation](research/ARTICLE.md)
 
 ## One memory, six apps
 
@@ -35,12 +44,7 @@ In Codex, you make dinner plans and agree to avoid late nights. In Claude Code, 
 
 ## What does better memory look like?
 
-| Conversations spanning 50 days | Known pitfalls avoided on the first try | Lower estimated cost on the long test |
-| :---: | :---: | :---: |
-| **92 / 96** | **5 / 5** | **61.4%** |
-| Stock Hindsight with synchronous recall scored 79 / 96 | Short test with empty stores, no extra reminder | USD 8.95 to 3.45 at the same API rates |
-
-Across 24 questions, Unreset recorded **10 wins, 14 ties and 0 losses** against stock Hindsight with synchronous first-turn recall. The 50 days refer to the span of the conversations.
+In a separate test that started with empty stores, Unreset avoided **5/5 known engineering pitfalls** in the first draft without another reminder.
 
 Two further evaluations asked whether experience changes the next answer and which answer someone would actually use.
 
@@ -107,6 +111,6 @@ Our original adapter code and developer tools here are available under [Apache-2
 
 ---
 
-**With every advance in AI, we want the AI you have come to know to keep growing with you.**
+**Companies change. Architectures evolve. We don’t have to get to know each other all over again.**
 
 [Why I built Unreset](research/FOUNDER.md) · [创始人自述](research/创始人自述.md) · [Website](https://unreset.app/en/) · [YouTube](https://www.youtube.com/@MemoryCoreAI) · [X](https://x.com/MemoryCoreAI)
