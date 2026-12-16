@@ -113,4 +113,4 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 **公司会更替，架构会演进。我们不必从头认识彼此。**
 
-[我为什么要做 Unreset](research/创始人自述.md) · [Founder’s story](research/FOUNDER.md) · [官网](https://unreset.app/zh-CN/) · [YouTube](https://unreset.app/go/youtube) · [X](https://unreset.app/go/x)
+[我为什么要做 Unreset](research/创始人自述.md) · [Founder’s story](research/FOUNDER.md) · [官网](https://unreset.app/zh-CN/) · [YouTube](https://unreset.app/go/youtube) · [X](https://x.com/UnresetAI)

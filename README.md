@@ -113,4 +113,4 @@ Our original adapter code and developer tools here are available under [Apache-2
 
 **Companies change. Architectures evolve. We don’t have to get to know each other all over again.**
 
-[Why I built Unreset](research/FOUNDER.md) · [创始人自述](research/创始人自述.md) · [Website](https://unreset.app/en/) · [YouTube](https://unreset.app/go/youtube) · [X](https://unreset.app/go/x)
+[Why I built Unreset](research/FOUNDER.md) · [创始人自述](research/创始人自述.md) · [Website](https://unreset.app/en/) · [YouTube](https://unreset.app/go/youtube) · [X](https://x.com/UnresetAI)
