@@ -33,3 +33,8 @@
 ## 中文速查
 Unreset 让参与对话的 AI 整理、检索、核实原文和修正记忆。每个角色有独立的常驻资料与长期库，用户掌握数据。50 天对话的 24 题内部盲评中，默认单阶段方案得 92/96，原生 Hindsight 开启首轮同步召回后得 79/96。相同 API 单价下，估算成本分别为 3.45 与 8.95 美元。结果仅代表这组测试。
 Windows x64 和 Apple 芯片 Mac（macOS 15 及以上）都支持按 Markdown 模板导入网页聊天。两端都能分批迁入历史聊天，按角色核对回执，中断后可继续。两端都支持定时导入和运行巡检。V1 个人非商业许可国际早鸟价为 9.90 美元，一次买断。许可失效后，已有记忆仍可读取、检索、导出、备份和恢复。
+
+## Retrieval setup and hardware
+
+- Ordinary fresh Windows installs: allow 15 GB for default local models or 5 GB for external embedding and TEI reranking APIs. External API mode needs no dedicated GPU; the empty Windows baseline was about 2 GB on disk and 0.5 GB idle backend RAM. Third-party retrieval APIs receive the text they process. Local embedding and reranking models can be replaced with compatible ones; changing embeddings may require reindexing.
+- [Installation and hardware](https://unreset.app/en/#hardware-requirements) · [安装与硬件](https://unreset.app/zh-CN/#hardware-requirements)

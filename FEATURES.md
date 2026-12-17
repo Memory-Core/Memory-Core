@@ -48,6 +48,14 @@ The interval determines when a review becomes eligible. Sleep, stopped services 
 
 **How do I know it was saved?** Ask for the receipt for the last review. Switch from the default summary to a detailed receipt to inspect writes, verification and source coverage. A completed check may find no new facts. If interrupted, resume the same batch in the original client. To change connections on Mac, follow the included `Connect.md`. On Windows, rerun the graphical installer, select the existing directory, role and app, save and reload the client.
 
+## Retrieval modes and disk space
+
+- **Local retrieval · 15 GB free space recommended:** Run the default 4B embedding model and a reranker locally, on CPU or with compatible GPU acceleration. Retrieval stays on your device. The default 4B embedding weights are about 2.50 GB, reranker weights about 0.26 GB, and the Ollama download about 1.60 GB.
+- **External APIs · 5 GB free space recommended:** Use compatible embedding and reranking endpoints without a dedicated GPU. Empty Windows baseline: about 2 GB on disk for the app, runtime and empty database, and about 0.5 GB idle backend RAM. The memory database can stay local; your provider receives the text it processes.
+- **Local models are replaceable, too:** Choose compatible embedding and reranking models. Changing the embedding model may require rebuilding the index.
+
+For ordinary fresh Windows installs. Allow more space for bulk imports or long-term backups.
+
 ## Bring your history with you
 
 - **Install locally.** The memory backend runs natively on Windows x64 and Apple silicon Macs. The Windows installer includes Python. On an Apple silicon Mac running macOS 15 or later, unzip the package and open `Unreset.app` and choose the bilingual graphical wizard or **Copy for AI** from the welcome screen. Both use the same ZIP; `Install.command` is an alternate way to open the app. All seven included adapters work without Docker or coding. Follow each app’s sign-in and authorization steps.
