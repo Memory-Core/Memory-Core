@@ -42,6 +42,20 @@ In Codex, you make dinner plans and agree to avoid late nights. In Claude Code, 
 
 **Dinner changed. Does the promise about late nights still stand?** Hermes checks the original conversation. When a last-minute feature comes up in Antigravity, your assistant remembers the promise and factors it into the plan. Finally, in a fresh Gemini App chat, she still remembers a health detail you mentioned earlier.
 
+## Workflows in Shared Memory (No More Bloated SKILL.md)
+
+An agent shouldn’t be an amnesiac clutching a thick employee handbook. Do a task together once — your AI distills the habits, carries them across clients, and updates rules in place when things change.
+
+<table><tr>
+<td width="50%"><a href="research/cases/workflow/cards/en/01.png"><img src="research/cases/workflow/cards/en/01.png" alt="Workflow step 1" width="100%"></a></td>
+<td width="50%"><a href="research/cases/workflow/cards/en/02.png"><img src="research/cases/workflow/cards/en/02.png" alt="Workflow step 2" width="100%"></a></td>
+</tr><tr>
+<td width="50%"><a href="research/cases/workflow/cards/en/03.png"><img src="research/cases/workflow/cards/en/03.png" alt="Workflow step 3" width="100%"></a></td>
+<td width="50%"><a href="research/cases/workflow/cards/en/04.png"><img src="research/cases/workflow/cards/en/04.png" alt="Workflow step 4" width="100%"></a></td>
+</tr></table>
+
+Illustrated from real sessions · [Inspect the 5-step raw screenshots, revision receipts & SHA-256 evidence →](research/cases/workflow/README.en.md)
+
 ## What does better memory look like?
 
 In a separate test that started with empty stores, Unreset avoided **5/5 known engineering pitfalls** in the first draft without another reminder.

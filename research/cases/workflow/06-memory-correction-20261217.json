@@ -1,0 +1,65 @@
+{
+  "codex_thread_id": "01a268d1-f98a-7a91-bd2f-d7dbc8afd34e",
+  "source_log": "rollout-2026-12-12T13-55-21-01a268d1-f98a-7a91-bd2f-d7dbc8afd34e.jsonl",
+  "line_numbering": "1-based",
+  "user_quotes": [
+    {
+      "line": 22879,
+      "text": "用edge浏览器就是了，看来那个记忆有点错误。运营那个运营浏览器里只有社媒这个这个什么Cloudflare，你就直接用那个edge浏览器就是了。它里边有的，你就直接用扩展弄一下就是了"
+    },
+    {
+      "line": 22888,
+      "text": "你弄好了之后，把那个记忆也记得改一下"
+    }
+  ],
+  "receipts": [
+    {
+      "request_line": 23051,
+      "receipt_line": 23054,
+      "receipt_time_utc": "2026-12-16T19:23:50.833Z",
+      "tool": "correct_fact",
+      "alias": "M492",
+      "http_status": 200,
+      "status": "verified",
+      "ok": true,
+      "before_revision": "a2789c5db9187f9e517b424f2eed466decc44200c31ecc182fcae942d2446584",
+      "after_revision": "ed75f1effd36fecd99341e38bb28bafd5d68af0f6c0a8d77fca984fdd4aaec09",
+      "before_text": "主人明确禁止在普通浏览器或普通环境登录或使用其社交运营账号。即便普通浏览器已有登录态，也不要打开或使用该社交会话。运营验收只能进入主人指定的指纹浏览器及对应隔离环境，先核对环境，缺少正确入口就停下该项。",
+      "after_text": "Unreset 浏览器分工。社交媒体运营账号只在主人指定的 MoreLogin 指纹浏览器及对应隔离环境里使用。即使普通浏览器已有社媒登录态，也不打开或使用该社交会话。Cloudflare 官网维护用 Microsoft Edge 的 Codex 浏览器扩展和已有登录态。GitHub 提交沿用本机 Git 与加密令牌，无需网页登录。按具体任务分别使用入口。",
+      "evidence": "2026-12-17 主人澄清「运营那个运营浏览器里只有社媒」「Cloudflare，你就直接用那个edge浏览器就是了。它里边有的，你就直接用扩展弄一下就是了」，明确要求修正记忆。实际通过 Edge 扩展进入 unreset-official，核实绑定 unreset.app；GitHub 已用本机 Git 推送。",
+      "verified_at": "2026-12-16T19:23:50.806706+00:00"
+    },
+    {
+      "request_line": 23123,
+      "receipt_line": 23126,
+      "receipt_time_utc": "2026-12-16T19:25:28.608Z",
+      "tool": "correct_fact",
+      "alias": "M471",
+      "http_status": 200,
+      "status": "verified",
+      "ok": true,
+      "before_revision": "43ffdbfac8c7a60692daed7b140edab30914f2b86563c164917ef5c5c109049a",
+      "after_revision": "f0faa6a379276684dfd3fe0ae1df69069f924aa5326cfea9fbb795dd8f813af6",
+      "before_text": "Unreset 官网更新、网站提交、上线和同步方法。2026-12-16 主域名 https://unreset.app/ 已迁到 Cloudflare Pages 项目 unreset-official。单发 ChatGPT Sites 不能更新主域名。<local-workspace> 记载迁移。2026-12-17 核到的本地站点包为 <local-workspace>，同目录有 dist 和打包脚本，作为历史基线。每次先对照最新生产部署和维护者手里的新版，再合并获准的静态站点差异，保留 _redirects、多语言页面、评测下载、视频和更新页。正式发布用已有权限向 unreset-official 生产环境部署整份核过的公开站点，独立许可下载服务 memcore-license-v1 另管。读回主域名实际改动页、链接及下载后再确认上线。主人本轮将官网交给薇薇时，我负责交付文案，不重复部署。",
+      "after_text": "Unreset 官网更新、上线和同步方法。主人指定通过 Microsoft Edge 的 Codex 浏览器扩展使用已登录的 Cloudflare 控制台。运营指纹浏览器只管社媒。若 Wrangler 未登录，官网可直接用 Edge 进入 Workers & Pages → unreset-official，核实 Production main 绑定 unreset.app，核对线上部署和最新整站包，再 Create deployment → Production → file 上传审核过的整站 ZIP，等文件全部成功后 Save and deploy。刷新核实部署号，主域名读回正文、实际链接和下载。保留 _redirects、多语种、评测、视频、更新页和其他维护者的最新改动。2026-12-17 已用此法部署跨端工作实录 c32079a7-3145-4d18-a7be-11d109af6b95，137 项，包为 <local-workspace>。每次先核对最新版本。旧 ChatGPT Sites 不接管主域，独立许可服务 memcore-license-v1 另管。主人另派薇薇发布时不重复部署。",
+      "evidence": "主人明确说 Cloudflare 直接用 Edge 扩展，要求更新记忆。此次实际通过 Edge 从 b54b6313 部署至 c32079a7，控制台返回成功，unreset.app 中英文案例、三图和 21 项变动均完成公开读回。",
+      "verified_at": "2026-12-16T19:25:28.595437+00:00"
+    },
+    {
+      "request_line": 23150,
+      "receipt_line": 23153,
+      "receipt_time_utc": "2026-12-16T19:25:54.452Z",
+      "tool": "correct_fact",
+      "alias": "M473",
+      "http_status": 200,
+      "status": "verified",
+      "ok": true,
+      "before_revision": "bce6257ff65b933350b3faf7e5c758a8abd3a4e85723161fbc95d6941ce71892",
+      "after_revision": "0631a553c7d3bf497fbc40f9c82b41db663307328e2724fd197459787ce3a72e",
+      "before_text": "Unreset 技术文章、创始人自述和功能指南的中英文原稿，统一在 <local-workspace> 维护。四篇在 research 下（技术正文.md、ARTICLE.md、创始人自述.md、FOUNDER.md），两篇在库根（FEATURES.zh-CN.md、FEATURES.md）。双击「打开页间」选稿，保存后进「Unreset · 预览与发布」。一键同步工具位于 <local-workspace>，看 PUBLISH.md、sync.py、receipt.json。用 py -3.13 -IB -X utf8 sync.py 本地预览，articles-only 子命令会写两端本地工作副本的文章、指南及评测包，本身不上传。核对六篇变动、双语、链接、图表与 Unreset-Research-EN-ZH.zip。README 主页另管。旧工具仍指向 Sites，官网现用 Cloudflare Pages，发布前另核对当前生产源和授权范围，分端读回后再记回执。",
+      "after_text": "Unreset 技术文章、创始人自述和功能指南的中英文原稿，统一在 <local-workspace> 维护。四篇在 research 下（技术正文.md、ARTICLE.md、创始人自述.md、FOUNDER.md），两篇在库根（FEATURES.zh-CN.md、FEATURES.md）。双击「打开页间」选稿，保存后进「Unreset · 预览与发布」。同步工具位于 <local-workspace>。sync.py 生成本地预览，delivery.py 对接 GitHub 和 Cloudflare Pages 项目 unreset-official，baselines 与 pages-state.json 保存发布基线和读回状态。自动发布需 Wrangler 授权。主人指定官网使用 Edge 扩展，Wrangler 未登录时可经已登录的 Edge 上传核对后的整站 ZIP。GitHub 走本机 Git 加密令牌。README 主页、非文章新资源和官网首页独立核对，保留他人改动。每次对照最新生产版，查双语、链接、图表与评测包，分端读回后同步基线。2026-12-17 跨端案例的 GitHub dda6195a 和官网 c32079a7 已同步，预览无待发布差异。",
+      "evidence": "主人要求更正官网入口。本机查阅 sync.py、delivery.py，实际经本机 Git 和 Edge 扩展发布，完整核对 137 项站点包、读回主域名变更与 GitHub 15 项，更新本地发布基线后 preview/plan 返回零待发布差异。",
+      "verified_at": "2026-12-16T19:25:54.439142+00:00"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "确认更新官网常用浏览器",
+  "codex_thread": "01a28954-00c1-7b41-aaee-fdff40a2efee",
+  "user_message": "01a28954-2814-7400-92e9-104e42c6b6f4",
+  "question": "更新官网我平时用哪个浏览器",
+  "answer": "主人，更新 Unreset 官网平时用 **Microsoft Edge**，通过 Codex 浏览器扩展操作已登录的 Cloudflare 控制台。\n\nMoreLogin 指纹浏览器专门用于社交媒体运营。",
+  "time_beijing": "2026-12-18 21:25:23–21:25:26",
+  "log_lines": {
+    "answer": 19,
+    "recall": 16,
+    "question": 14
+  },
+  "matches": [
+    {
+      "record": "M492",
+      "revision": "ed75f1ef",
+      "exact_text": true
+    },
+    {
+      "record": "M471",
+      "revision": "f0faa6a3",
+      "exact_text": true
+    }
+  ],
+  "screenshot": {
+    "bytes": 128558,
+    "sha256": "8dff157a4c730f5acba52181686f5557f6c9569e4867c6127767585b1f5b9afb",
+    "file": "04-codex-fresh-recall-after-fix.png"
+  }
+}

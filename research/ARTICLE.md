@@ -149,17 +149,19 @@ The release date changed. The original record of the export formats was wrong. T
 
 Plenty of AI assistants know Git. How would one know that we like to group related changes into a single commit, then open the public page to check that readers can see the update?
 
-In the early hours of December 17, 2026, we were shipping a Mac update for Unreset. I asked Codex to remember four routines separately — how we edit drafts, sync articles, push to GitHub and publish the website. A few minutes later, I handed the Mac build to another Codex session. I mentioned that we had saved the steps, without repeating them. It automatically retrieved the three routines relevant to the job, [pushed the update to GitHub](https://github.com/Unreset/Unreset/commit/31eee700351d2fde0c4bbc7a3084e2ead3474be4) and checked the commit ID on the remote main branch.
+In the early hours of December 17, 2026, we were shipping a Mac update for Unreset. I asked Codex to remember four routines separately — how we edit drafts, sync articles, push to GitHub and publish the website. A few minutes later, I handed the Mac build to another Codex session. I mentioned that we had saved the steps, without repeating them. Codex automatically retrieved the three routines relevant to the job, [pushed the update to GitHub](https://github.com/Unreset/Unreset/commit/31eee700351d2fde0c4bbc7a3084e2ead3474be4) and checked the commit ID on the remote main branch.
 
 Then I switched to Hermes and asked:
 
 > I’m planning to have you handle GitHub commits and website changes here. You know how to do that by now, right?
 
-The first request failed. When I asked again, Hermes recalled our preference for one commit per batch. It also checked the local repository, the configured remote and both README files. The recall logs for both attempts show the same memory that Codex had written about twelve minutes earlier.
+The first request failed. When I asked again, Hermes recalled our preference for one commit per batch. Hermes also checked the local repository, the configured remote and both README files. The recall logs for both attempts show the same memory that Codex had written about twelve minutes earlier.
 
-**A general-purpose tool can teach an AI how to use Git. Working together teaches it how we use Git.** We never packaged our routine as a custom skill. Hermes used its existing GitHub skill and terminal for the local checks. The other Codex session made the actual push.
+**A general-purpose tool can teach an AI how to use Git. Working together shows your AI how we use Git.** We never packaged our routine as a custom skill. Hermes used the existing GitHub skill and terminal for the local checks. The other Codex session made the actual push.
 
-[See the three screenshots, recall logs and tool results](https://github.com/Unreset/Unreset/tree/main/research/cases/workflow)
+On December 17, I corrected our browser setup: Microsoft Edge for the website, MoreLogin for social media. Codex checked the old versions and revised three memories in place. The next day, a fresh Codex session automatically recalled two revised records and gave the right answer without hearing the rule again. The follow-up did not publish the site again or test recall of the revision in Hermes.
+
+[Inspect the five-step evidence](https://github.com/Unreset/Unreset/blob/main/research/cases/workflow/README.en.md)
 
 ---
 

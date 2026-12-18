@@ -42,6 +42,20 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 **晚餐改了，不熬夜的约定还算数吗？** Hermes 翻回原话核对，Antigravity 在讨论临时加功能时，主动把这条约定考虑了进去。最后，在 Gemini App 的全新对话里，她还记得你之前提过的身体状况。
 
+## 把工作流养进共享记忆，不再反复维护 SKILL.md
+
+以前的 Agent 像端着厚工作条例的健忘症患者；现在一起做过一次，你的 AI 就能自主提炼习惯，跨客户端接着用，规则变了说一句就原地修订。
+
+<table><tr>
+<td width="50%"><a href="research/cases/workflow/cards/zh/01.png"><img src="research/cases/workflow/cards/zh/01.png" alt="Workflow step 1" width="100%"></a></td>
+<td width="50%"><a href="research/cases/workflow/cards/zh/02.png"><img src="research/cases/workflow/cards/zh/02.png" alt="Workflow step 2" width="100%"></a></td>
+</tr><tr>
+<td width="50%"><a href="research/cases/workflow/cards/zh/03.png"><img src="research/cases/workflow/cards/zh/03.png" alt="Workflow step 3" width="100%"></a></td>
+<td width="50%"><a href="research/cases/workflow/cards/zh/04.png"><img src="research/cases/workflow/cards/zh/04.png" alt="Workflow step 4" width="100%"></a></td>
+</tr></table>
+
+根据真实记录重绘 · [查看 5 步原始截图、修订回执与 SHA-256 核验原件 →](research/cases/workflow/README.md)
+
 ## 记得更好，究竟好在哪里？
 
 另一轮从空库开始的短测中，用户没有再次提醒，Unreset 就在第一份工程方案里避开了 **5/5 个已知的坑**。
