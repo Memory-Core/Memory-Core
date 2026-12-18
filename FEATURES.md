@@ -29,6 +29,12 @@ Your assistant can preserve the words behind a small moment, connect recurring e
 
 ## When does a review happen?
 
+### Which model reviews the conversation?
+
+The primary model that took part in the original conversation reviews and organizes its memories. This applies whether you ask for a review or a supported client triggers one after inactivity or as the context window fills up, provided the relevant trigger is enabled.
+
+Hindsight primarily handles storage, indexing, and retrieval. It does not take over routine conversation reviews, so **routine use does not require a separate memory extraction model**. Importing raw conversation history, optional extraction from raw text, and Reflect are separate, optional workflows. None is required for routine review.
+
 **On request, anytime.** Say “Please review this conversation.” This also works with automatic review enabled.
 
 **As a chat fills up, on by default.** In supported clients, Unreset preserves the original text and prompts the model to review before the chat is compressed. The usual early warning is around 70% of the context window. Actual timing depends on the client’s usage readings, estimates and compression policy.
